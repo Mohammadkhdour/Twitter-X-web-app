@@ -1,13 +1,18 @@
 package com.khdour;
 
 import java.time.ZonedDateTime;
+
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class Account {
+    private int Aid;
     private String username;
     private String password;
     private String email;
-    private int Aid;
     private ZonedDateTime created_at;
 }

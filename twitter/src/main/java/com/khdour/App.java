@@ -1,16 +1,9 @@
 package com.khdour;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
-
+import java.time.ZonedDateTime;
 import com.google.inject.Guice;
 import com.google.inject.Injector;
 
-import io.javalin.Javalin;
-import io.javalin.http.staticfiles.Location;
 
 /**
  * Hello world!
@@ -23,49 +16,22 @@ public class App {
         flywayMigration migration = injector.getInstance(flywayMigration.class);
         migration.migrateDatabase();
 
-        Javalin app = Javalin.create(config -> {
-            config.staticFiles.add("/webapp", Location.CLASSPATH);
-        });
+        AccountService accountService = injector.getInstance(AccountService.class);
+        accountService.createAccount(new Account(1, "user1", "pass1", "user1@example.com", ZonedDateTime.now()));
+        accountService.createAccount(new Account(2, "user2", "pass2", "user2@example.com", ZonedDateTime.now()));
+        accountService.createAccount(new Account(3, "user3", "pass3", "user3@example.com", ZonedDateTime.now()));
 
-        app.get("/", ctx -> {
-            ctx.redirect("/home.html");
-            // Map<String, Object> context = new HashMap<>();
-            // pebbleController pebble = new pebbleController("templates/pebble/test.peb");
-            // String output = pebble.render(context);
-            // ctx.status(200);
-            // ctx.html(output);
-        });
+        System.out.println(accountService.getAccount(1));
+        System.out.println(accountService.getAccountByUsername("user2"));
+        accountService.updateAccount(new Account(3, "user3_updated", "pass3_updated", "user3_updated@example.com", ZonedDateTime.now()));
 
-        app.get("/tweets", ctx -> {
-            // Get page parameter, default to 1
-            String pageParam = ctx.queryParam("page");
-            int page = pageParam != null ? Integer.parseInt(pageParam) : 1;
-            
-            // Simulate loading delay to see spinner
-            try {
-                Thread.sleep(1000); // 1 second delay
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-            
-            Map<String, Object> context = new HashMap<>();
-            context.put("page", page);
-            
-            pebbleController pebble = new pebbleController("templates/pebble/tweet.peb");
-            String output = pebble.render(context);
-            ctx.status(200);
-            ctx.html(output);
-        });
+        accountService.deleteAccount(2);
 
-        app.get("/users/username", ctx ->{
-            Map<String, Object> context = new HashMap<>();
-            context.put("username", "username");
+        accountService.getAllAccounts().forEach(acc -> System.out.println("print account:"+acc));
 
-            pebbleController pebble = new pebbleController("templates/pebble/userProfile.peb");
-            String output = pebble.render(context);
-            ctx.status(200);
-            ctx.html(output);
-        });
-        app.start(8090);
+        twitterController twitterController = injector.getInstance(twitterController.class);
+        twitterController.registerRoutes();
+
+       
     }
 }

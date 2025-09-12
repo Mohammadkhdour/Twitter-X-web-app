@@ -6,8 +6,6 @@ import java.util.HashMap;
 import java.util.Map;
 import io.pebbletemplates.pebble.loader.ClasspathLoader;
 
-import com.google.inject.Inject;
-import com.google.inject.name.Named;
 
 import io.pebbletemplates.pebble.PebbleEngine;
 import io.pebbletemplates.pebble.template.PebbleTemplate;

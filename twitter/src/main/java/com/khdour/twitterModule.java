@@ -2,12 +2,25 @@ package com.khdour;
 
 import javax.sql.DataSource;
 
+import org.jdbi.v3.core.Jdbi;
+import org.jdbi.v3.sqlobject.SqlObjectPlugin;
+
 import com.google.inject.AbstractModule;
+import com.google.inject.Provides;
+import com.google.inject.Singleton;
 
 public class twitterModule extends AbstractModule {
     @Override
     protected void configure() {
         bind(DataSource.class).toInstance(DataSourceConfig.getDataSource("jdbc:mysql://localhost:3306/twitter","root","mohammad1234"));
+        bind(Jdbi.class).toInstance(Jdbi.create("jdbc:mysql://localhost:3306/twitter", "root", "mohammad1234").installPlugin(new SqlObjectPlugin()));
+
     }
-    
+
+    @Singleton
+    @Provides
+    public DaoAccount provideDaoAccount(Jdbi jdbi) {
+        return jdbi.onDemand(DaoAccount.class);
+    }
+
 }

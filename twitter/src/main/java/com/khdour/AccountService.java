@@ -1,0 +1,32 @@
+package com.khdour;
+
+import java.util.List;
+
+import com.google.inject.Inject;
+
+public class AccountService {
+    private final DaoAccount daoAccount;
+
+    @Inject
+    public AccountService(DaoAccount daoAccount) {
+        this.daoAccount = daoAccount;
+    }
+    public void createAccount(Account account) {
+        daoAccount.createAccount(account);
+    }
+    public Account getAccount(int Aid) {
+        return daoAccount.getAccount(Aid);
+    }
+    public Account getAccountByUsername(String username) {
+        return daoAccount.getAccountByUsername(username);
+    }
+    public void updateAccount(Account account) {
+        daoAccount.updateAccount(account);
+    }
+    public void deleteAccount(int Aid) {
+        daoAccount.deleteAccount(Aid);
+    }
+    public List<Account> getAllAccounts() {
+        return daoAccount.getAllAccounts();
+    }
+}
