@@ -22,6 +22,9 @@ public interface DaoAccount {
     @SqlQuery("SELECT * FROM Account")
     List<Account> getAllAccounts();
 
+    @SqlQuery("SELECT * FROM Account WHERE username LIKE CONCAT('%', :username, '%')")
+    List<Account> searchAccounts(@Bind("username") String username);
+
     @SqlUpdate("UPDATE Account SET username = :username, password = :password, email = :email WHERE Aid = :aid")
     void updateAccount(@BindBean Account account);
 

@@ -29,4 +29,8 @@ public class AccountService {
     public List<Account> getAllAccounts() {
         return daoAccount.getAllAccounts();
     }
+
+    public List<Account> searchAccounts(String username) {
+        return daoAccount.searchAccounts(username);
+    }
 }

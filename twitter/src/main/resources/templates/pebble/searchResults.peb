@@ -1,0 +1,11 @@
+<div>
+<ul>
+{%for account in accounts%}
+
+<li>{{account.username}}</li>
+
+
+{%endfor%}
+
+
+</div>

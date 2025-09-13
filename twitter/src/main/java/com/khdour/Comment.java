@@ -5,7 +5,7 @@ import java.time.ZonedDateTime;
 import lombok.Data;
 
 @Data
-public class Comment {
+public class comment {
     private int Cid;
     private int Aid;
     private int Tid;

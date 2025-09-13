@@ -1,6 +1,7 @@
 package com.khdour;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import com.google.inject.Inject;
@@ -61,6 +62,22 @@ public class twitterController {
             ctx.status(200);
             ctx.html(output);
         });
+
+        app.get("/searchAccount", ctx -> {
+    String query = ctx.queryParam("username");
+
+    List<Account> accounts = accountService.searchAccounts(query != null ? query : "");
+    // Thread.sleep(2000); // Simulate loading delay
+    accounts.forEach(acc -> System.out.println("here is account"+acc.toString()));
+    Map<String, Object> context = new HashMap<>();
+    context.put("accounts", accounts);
+
+    pebbleController pebble = new pebbleController("templates/pebble/searchResults.peb");
+    String output = pebble.render(context);
+    ctx.status(200);
+    ctx.html(output);
+});
+
         app.start(8090);
     }
 }
