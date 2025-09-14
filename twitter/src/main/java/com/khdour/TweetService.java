@@ -1,0 +1,34 @@
+package com.khdour;
+
+import java.util.List;
+
+import com.google.inject.Inject;
+
+public class TweetService {
+    private final DaoTweet daoTweet;
+
+    @Inject
+    public TweetService(DaoTweet daoTweet) {
+        this.daoTweet = daoTweet;
+    }
+
+    public void createTweet(Tweet tweet) {
+        daoTweet.createTweet(tweet);
+    }
+
+    public String getUsernameById(int Aid) {
+        return daoTweet.getUsernamebyID(Aid);
+    }
+
+    public void deleteTweet(int Tid) {
+        daoTweet.deleteTweet(Tid);
+    }
+    
+    public List<Tweet> getAllTweets() {
+        return daoTweet.getAllTweets();
+    }
+
+    public List<Tweet> getTweetsByUserId(int Aid) {
+        return daoTweet.getTweetsByUserId(Aid);
+    }
+}

@@ -1,0 +1,27 @@
+package com.khdour;
+
+import java.util.List;
+
+import org.jdbi.v3.sqlobject.config.RegisterBeanMapper;
+import org.jdbi.v3.sqlobject.customizer.Bind;
+import org.jdbi.v3.sqlobject.customizer.BindBean;
+import org.jdbi.v3.sqlobject.statement.SqlQuery;
+import org.jdbi.v3.sqlobject.statement.SqlUpdate;
+@RegisterBeanMapper(Tweet.class)
+interface DaoTweet {
+    @SqlUpdate("INSERT INTO Tweet (content, Aid, created_at) VALUES (:content, :aid, :created_at)")
+    public void createTweet(@BindBean Tweet tweet);
+
+    @SqlQuery("SELECT a.username FROM Account a WHERE a.Aid = :Aid")
+    public String getUsernamebyID(@Bind("Aid") int Aid);
+
+    @SqlUpdate("DELETE FROM Tweet WHERE Tid = :Tid")
+    public void deleteTweet(@Bind("Tid") int Tid);
+
+    @SqlQuery("SELECT * FROM Tweet WHERE Aid = :Aid")
+    public List<Tweet> getTweetsByUserId(@Bind("Aid") int Aid);
+
+    @SqlQuery("SELECT * FROM Tweet")
+    public List<Tweet> getAllTweets();
+
+}

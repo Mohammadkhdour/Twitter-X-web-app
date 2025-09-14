@@ -1,11 +1,10 @@
-<div>
-<ul>
-{%for account in accounts%}
+<div class="d-flex flex-column align-items-center">
+<ul class="list-group mb-3">
+{% for account in accounts %}
 
-<li>{{account.username}}</li>
+<li class="list-group-item"><a hx-get="/users/username?name={{account.username}}" hx-target="#feed" hx-swap="innerHTML" hx-push-url="true">{{account.username}}</a></li>
 
-
-{%endfor%}
+{% endfor %}
 
 
 </div>

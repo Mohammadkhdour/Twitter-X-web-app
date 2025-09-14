@@ -1,19 +1,24 @@
-      {% for n in 1..30 %}
-          <div class="card border-4 my-3">
-            <div class="card-body tweet" style="min-width: 300px;overflow: scroll;">
-                <h4 class="card-title" hx-get="/users/username" hx-target="#feed" hx-swap="innerHTML" hx-push-url="true">
-                <i class="bi bi-person-circle pe-1"></i>
-                <a class="link-secondary text-decoration-none">username</a>
-                </h4>
-                <p class="card-text">Some example text. Some example text.</p>
-                <a href="#" class="card-link">Card link</a>
-                <a href="#" class="card-link">Another link</a>
-            </div>
-            <div class="btn-group">
-                        <button class="btn btn-sm btn-outline-secondary">Like</button>
-                        <button class="btn btn-sm btn-outline-secondary">Retweet</button>
-                        <button class="btn btn-sm btn-outline-secondary">Reply</button>
-              </div>
-        </div>
-      {% endfor %}
+{% for tweet in tweets %}
+	<div class="card border-4 my-3" hx-get="/users/username?name" hx-target="#feed" hx-swap="innerHTML" hx-push-url="true">
+		<div class="card-body tweet" style="min-width: 300px;overflow: scroll;">
+			<h4 class="card-title">
+				<i class="bi bi-person-circle pe-1"></i>
+				<a class="link-secondary text-decoration-none">{{tweet.getAccountUsername()}}</a>
+				<p class="text-muted small">{{tweet.getCreated_at()}}</p>
+			</h4>
+			<p class="card-text">{{tweet.getContent()}}</p>
+		</div>
+		<div class="btn-group">
+			<button class="btn btn-sm btn-outline-secondary">Like</button>
+			<button class="btn btn-sm btn-outline-secondary">Retweet</button>
+			<button class="btn btn-sm btn-outline-secondary">Reply</button>
+		</div>
+	</div>
+{% endfor %}
 
+<div hx-get="/tweets?page=2" hx-trigger="revealed" hx-swap="outerHTML" hx-target="this">
+	<div class="text-center p-3 htmx-indicator">
+		<div class="spinner-border text-primary"></div>
+		<div class="mt-2">Loading...</div>
+	</div>
+</div>

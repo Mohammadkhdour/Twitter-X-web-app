@@ -32,28 +32,15 @@
         cursor: pointer;
     }
 
-      .dropdown {
-    position: absolute;
-    background: white;
-    border: 1px solid #ccc;
-    width: 200px;
-    max-height: 150px;
-    overflow-y: auto;
-    display: none;
-  }
-  .dropdown div {
-    padding: 8px;
-    cursor: pointer;
-  }
-  .dropdown div:hover {
-    background: #f0f0f0;
-  }
-  .htmx-indicator {
-    display: none;
-  }
-  .htmx-request .htmx-indicator {
-    display: block;
-  }
+    .dropdown {
+        position: absolute;
+        background: white;
+        border: 1px solid #ccc;
+        width: 200px;
+        max-height: 150px;
+        overflow-y: auto;
+        display: none;
+    }
 </style>
 
 <body class="">
@@ -108,9 +95,12 @@
                 <h4 class="p-3">Feed</h4>
                 <div class="border-top"></div>
 
+               <!-- <div hx-get="/posts" hx-target="this" hx-swap="innerHTML" hx-trigger="load" hx-indicator="#divloading">
+                </div> -->
+
                 <div class="card border-4 my-3">
                     <div class="card-body tweet" style="min-width: 300px;overflow: scroll;">
-                        <h4 class="card-title" hx-get="/users/username" hx-target="#feed" hx-swap="innerHTML"
+                        <h4 class="card-title" hx-get="/users/username?name=user4" hx-target="#feed" hx-swap="innerHTML"
                             hx-push-url="true"><i class="bi bi-person-circle pe-1"></i>
                             <a class="link-secondary text-decoration-none">username</a>
                         </h4>
@@ -128,12 +118,12 @@
                 <!-- Sample static tweets -->
                 <div class="card border-4 my-3">
                     <div class="card-body tweet" style="min-width: 300px;overflow: scroll;">
-                        <h4 class="card-title">Card title</h4>
+                        <h4 class="card-title">Card title <p class="text-muted small">time</p></h4>
                         <p class="card-text">Some example text. Some example text.</p>
                         <a href="#" class="card-link">Card link</a>
                         <a href="#" class="card-link">Another link</a>
                     </div>
-                    <div class="btn-group">
+                    <div class="btn-group"> 
                         <button class="btn btn-sm btn-outline-secondary" hx-post="/tweets/like" hx-on::after-request="this.classList.toggle('btn-outline-secondary'); 
                                                this.classList.toggle('btn-primary');">Like</button>
                         <button class="btn btn-sm btn-outline-secondary" hx-post="/tweets/retweet"
@@ -157,25 +147,27 @@
                     </div>
                 </div>
 
-                <div id="tweet-list"></div>
-                <!-- Infinite scroll trigger -->
-                <div hx-get="/tweets?page=2" hx-trigger="revealed" hx-swap="beforeend" hx-target="#tweet-list">
-                    <div class="text-center p-3 htmx-indicator">
-                        <div class="spinner-border text-primary" role="status"></div>
-                        <div class="mt-2">Loading...</div>
+                <div id="tweet-list">
+                    <!-- Infinite scroll trigger -->
+                    <div hx-get="/tweets?page=2" hx-trigger="revealed" hx-swap="outerHTML" hx-target="this">
+                        <div class="text-center p-3 htmx-indicator">
+                            <div class="spinner-border text-primary"></div>
+                            <div class="mt-2">Loading...</div>
+                        </div>
                     </div>
                 </div>
+
             </div>
 
             <!-- Right Sidebar -->
             <div class="col-auto sidebar d-md-flex flex-column align-items-start bg-white border-start py-3">
-                <input type="text" id="searchBox" name="username" class="form-control mb-3 d-lg-inline d-none" placeholder="Search user..." hx-get="/searchAccount"
-                    hx-trigger="keyup changed delay:300ms" hx-target="#results"
-                    autocomplete="off">
+                <input type="text" id="searchBox" name="username" class="form-control mb-3 d-lg-inline d-none"
+                    placeholder="Search user..." hx-get="/searchAccount" hx-trigger="keyup changed delay:200ms"
+                    hx-target="#results" hx-indicator="#loading" autocomplete="off" />
 
-                <!-- <div id="loading" class="text-center p-3 htmx-indicator">
-                        <div class="spinner-border text-primary" role="status"></div>
-                        <div class="mt-2">Loading...</div>
+               <!-- <div id="loading" class="text-center p-3 htmx-indicator">
+                    <div class="spinner-border text-primary" role="status"></div>
+                    <div class="mt-2">Loading...</div>
                 </div> -->
                 <div id="results" class=""></div>
 
