@@ -28,13 +28,18 @@ public class App {
         // tweetService.createTweet(new Tweet(5, 1, "More Tweets", ZonedDateTime.now()));
         // tweetService.createTweet(new Tweet(6, 2, "Tweet Tweet", ZonedDateTime.now()));
         // tweetService.createTweet(new Tweet(7, 3, "Last Tweet", ZonedDateTime.now()));
-        TweetMedia tweetMedia = new TweetMedia();
-        tweetMedia.setMedia_type(TweetMedia.MediaType.IMAGE);
-        tweetMedia.setMedia_url("http://example.com/image.jpg");
-        tweetMedia.setTid(1);
 
-        TweetMedia tweetMedia2 = new TweetMedia(2, TweetMedia.MediaType.VIDEO, "http://example.com/video.mp4", 2);
-        tweetMedia.seeTweetMedia();
+        // TweetMedia tweetMedia = new TweetMedia();
+        // tweetMedia.setMedia_type(TweetMedia.MediaType.IMAGE);
+        // tweetMedia.setMedia_url("http://example.com/image.jpg");
+        // tweetMedia.setTid(1);
+
+        // TweetMedia tweetMedia2 = new TweetMedia(2, TweetMedia.MediaType.VIDEO, "http://example.com/video.mp4", 2);
+        // tweetMedia.seeTweetMedia();
+
+        // TweetMediaService tweetMediaService = injector.getInstance(TweetMediaService.class);
+        // tweetMediaService.createTweetMedia(tweetMedia);
+        // tweetMediaService.createTweetMedia(tweetMedia2);
 
         System.out.println(accountService.getAccount(1));
         System.out.println(accountService.getAccountByUsername("user2"));

@@ -12,7 +12,8 @@ public class AccountService {
         this.daoAccount = daoAccount;
     }
     public void createAccount(Account account) {
-        daoAccount.createAccount(account);
+       int generatedId = daoAccount.createAccount(account);
+       account.setAid(generatedId);
     }
     public Account getAccount(int Aid) {
         return daoAccount.getAccount(Aid);

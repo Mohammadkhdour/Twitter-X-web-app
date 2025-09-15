@@ -1,0 +1,8 @@
+<div class="justify-content-start align-items-center p-3">
+    <h3>Uploaded Media</h3>
+    {% for filename in filenames %}
+    {# <p>Filename: {{filename}}</p> #}
+    <img src="/img/{{filename}}" class="img-fluid card-img-bottom media-preview" alt="media">
+
+    {% endfor %}
+</div>

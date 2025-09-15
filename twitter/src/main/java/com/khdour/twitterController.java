@@ -1,6 +1,7 @@
 package com.khdour;
 
 import java.time.ZonedDateTime;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -14,11 +15,13 @@ import io.javalin.util.FileUtil;
 public class twitterController {
     private AccountService accountService;
     private TweetService tweetService;
+    private TweetMediaService tweetMediaService;
 
     @Inject
-    public twitterController(AccountService accountService, TweetService tweetService) {
+    public twitterController(AccountService accountService, TweetService tweetService, TweetMediaService tweetMediaService) {
         this.accountService = accountService;
         this.tweetService = tweetService;
+        this.tweetMediaService = tweetMediaService;
     }
 
     public void registerRoutes() {
@@ -58,7 +61,13 @@ public class twitterController {
             Map<String, Object> context = new HashMap<>();
             context.put("username", name);
             context.put("tweets", tweetService.getTweetsByUsername(name));
-            tweetService.getTweetsByUsername(userParam).forEach(tweet -> System.out.println("this is tweet:" + tweet));
+            Map<Integer, List<TweetMedia>> tweetMediaMap = new HashMap<>();
+            for (Tweet tweet : tweetService.getTweetsByUsername(name)) {
+                List<TweetMedia> mediaList = tweetMediaService.getTweetMediaByTweetId(tweet.getTid());
+                System.out.println("Media for tweet ID " + tweet.getTid() + ": " + mediaList);
+                tweetMediaMap.put(tweet.getTid(), mediaList);
+            }
+            context.put("tweetMediaMap", tweetMediaMap);
             pebbleController pebble = new pebbleController("templates/pebble/userProfile.peb");
             String output = pebble.render(context);
             ctx.status(200);
@@ -124,11 +133,19 @@ public class twitterController {
         });
 
         app.post("/uploads", ctx -> {
+            Map<String, Object> context = new HashMap<>();
+            List<String> filenames = new ArrayList<>();
             ctx.uploadedFiles("media").forEach(uploadedFile -> {
-                FileUtil.streamToFile(uploadedFile.content(), "upload/" + uploadedFile.filename());
+                FileUtil.streamToFile(uploadedFile.content(), "twitter/src/main/resources/webapp/img/" + uploadedFile.filename());
                 System.out.println(uploadedFile.filename());
+                filenames.add(uploadedFile.filename());
             });
-            ctx.html("Files uploaded successfully");
+            context.put("filenames", filenames);
+            pebbleController template = new pebbleController("templates/pebble/mediaPreview.peb");
+            String output = template.render(context);
+            ctx.html(output);
+
+            //ctx.html("Files uploaded successfully");
 
         });
 
@@ -149,19 +166,29 @@ public class twitterController {
             // System.out.println("this is file path:" + filePath);
 
             Tweet newTweet = new Tweet();
-
-            ctx.uploadedFiles("media").forEach(uploadedFile -> {
-                FileUtil.streamToFile(uploadedFile.content(), "upload/" + uploadedFile.filename());
-                System.out.println(uploadedFile.filename());
-            });
             newTweet.setAid(currentUser.getAid());
             newTweet.setContent(content);
             newTweet.setCreated_at(ZonedDateTime.now());
             tweetService.createTweet(newTweet);
+            
+            List<TweetMedia> tweetMedias = new ArrayList<>();
+
+            ctx.uploadedFiles("media").forEach(uploadedFile -> {
+                FileUtil.streamToFile(uploadedFile.content(), "twitter/src/main/resources/webapp/img/" + uploadedFile.filename());
+                System.out.println("filename: " + uploadedFile.filename());
+                TweetMedia tweetMedia = new TweetMedia();
+                tweetMedia.setMedia_type(TweetMedia.MediaType.IMAGE); // Assuming all uploads are images for simplicity
+                tweetMedia.setMedia_url("/img/" + uploadedFile.filename());
+                tweetMedia.setTid(newTweet.getTid()); // Set after tweet is created
+                tweetMedias.add(tweetMedia);
+                tweetMediaService.createTweetMedia(tweetMedia);
+
+            });
             Map<String, Object> context = new HashMap<>();
             context.put("username", currentUser.getUsername());
             context.put("content", content);
             context.put("created_at", newTweet.getCreated_at().toString());
+            context.put("mediaList", tweetMedias);
             // context.put("media_url", filePath);
             pebbleController template = new pebbleController("templates/pebble/post.peb");
             ctx.status(201).html(template.render(context));

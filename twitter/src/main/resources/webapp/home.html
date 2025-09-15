@@ -16,32 +16,11 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 
+    <link rel="stylesheet" href="styles.css">
+
 
 </head>
 
-<style>
-    /* Force min width for sidebars */
-    .sidebar {
-        min-width: 10%;
-        max-width: 250px;
-        /* optional */
-    }
-
-    .tweet:hover {
-        background-color: #f5f8fa;
-        cursor: pointer;
-    }
-
-    .dropdown {
-        position: absolute;
-        background: white;
-        border: 1px solid #ccc;
-        width: 200px;
-        max-height: 150px;
-        overflow-y: auto;
-        display: none;
-    }
-</style>
 
 <body class="">
     <div class="container-fluid bg-secondary">
@@ -95,7 +74,7 @@
                 <!-- post new tweet -->
                 <div class="border-bottom m-3">
                     <form hx-post="/newTweet" hx-target="#newTweet" hx-swap="afterbegin" hx-params="*"
-                        hx-on="htmx:afterRequest: this.reset()">
+                        hx-on="htmx:afterRequest: this.reset()" enctype="multipart/form-data">
                         <textarea class="form-control" rows="4" placeholder="What's happening?"
                             name="content"></textarea>
 
@@ -109,10 +88,10 @@
                             <button type="button" class="btn btn-light"
                                 onclick="document.getElementById('fileInput').click()"><i
                                     class="bi bi-paperclip"></i></button>
-                            <button type="submit" class="btn btn-primary">Tweet</button>
                         </div>
                         <input type="file" name="file" id="fileInput" accept=".pdf" style="display:none;" hx-post="/uploads" hx-trigger="change" hx-target="#mediaPreview" hx-swap="innerHTML" hx-encoding="multipart/form-data" multiple>
                         <input type="file" name="media" id="mediaInput" accept="image/*,video/*,audio/*" style="display:none;" hx-post="/uploads" hx-trigger="change" hx-target="#mediaPreview" hx-swap="innerHTML" hx-encoding="multipart/form-data" multiple>
+                        <button type="submit" class="btn btn-primary m-2">Tweet</button>
 
                     </form>
                     

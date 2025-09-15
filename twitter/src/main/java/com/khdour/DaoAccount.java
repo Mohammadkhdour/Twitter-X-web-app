@@ -5,13 +5,15 @@ import java.util.List;
 import org.jdbi.v3.sqlobject.config.RegisterBeanMapper;
 import org.jdbi.v3.sqlobject.customizer.Bind;
 import org.jdbi.v3.sqlobject.customizer.BindBean;
+import org.jdbi.v3.sqlobject.statement.GetGeneratedKeys;
 import org.jdbi.v3.sqlobject.statement.SqlQuery;
 import org.jdbi.v3.sqlobject.statement.SqlUpdate;
 
 @RegisterBeanMapper(Account.class)
 public interface DaoAccount {
     @SqlUpdate("INSERT INTO Account (username, password, email) VALUES (:username, :password, :email)")
-    void createAccount(@BindBean Account account);
+    @GetGeneratedKeys("Aid")
+    int createAccount(@BindBean Account account);
 
     @SqlQuery("SELECT * FROM Account WHERE Aid = :Aid")
     Account getAccount(@Bind("Aid") int Aid);

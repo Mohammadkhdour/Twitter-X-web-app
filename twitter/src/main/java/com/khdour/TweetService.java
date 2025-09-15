@@ -13,7 +13,8 @@ public class TweetService {
     }
 
     public void createTweet(Tweet tweet) {
-        daoTweet.createTweet(tweet);
+        int generatedId = daoTweet.createTweet(tweet);
+        tweet.setTid(generatedId);
     }
 
     public String getUsernameById(int Aid) {

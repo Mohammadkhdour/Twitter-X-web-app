@@ -16,9 +16,4 @@ public class TweetMedia {
     public enum MediaType {
         IMAGE, VIDEO, AUDIO, FILE
     }
-    public void seeTweetMedia(){
-        System.out.println("Media Type: " + media_type);
-        System.out.println("Media URL: " + media_url);
-        System.out.println("Tweet ID: " + Tid);
-    }
 }

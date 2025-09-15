@@ -29,4 +29,10 @@ public class twitterModule extends AbstractModule {
         return jdbi.onDemand(DaoTweet.class);
     }
 
+    @Singleton
+    @Provides
+    public DaoTweetMedia provideDaoTweetMedia(Jdbi jdbi) {
+        return jdbi.onDemand(DaoTweetMedia.class);
+    }
+
 }

@@ -5,12 +5,14 @@ import java.util.List;
 import org.jdbi.v3.sqlobject.config.RegisterBeanMapper;
 import org.jdbi.v3.sqlobject.customizer.Bind;
 import org.jdbi.v3.sqlobject.customizer.BindBean;
+import org.jdbi.v3.sqlobject.statement.GetGeneratedKeys;
 import org.jdbi.v3.sqlobject.statement.SqlQuery;
 import org.jdbi.v3.sqlobject.statement.SqlUpdate;
 @RegisterBeanMapper(Tweet.class)
 interface DaoTweet {
     @SqlUpdate("INSERT INTO Tweet (content, Aid, created_at) VALUES (:content, :aid, :created_at)")
-    public void createTweet(@BindBean Tweet tweet);
+    @GetGeneratedKeys("Tid")
+    public int createTweet(@BindBean Tweet tweet);
 
     @SqlQuery("SELECT a.username FROM Account a WHERE a.Aid = :Aid")
     public String getUsernamebyID(@Bind("Aid") int Aid);

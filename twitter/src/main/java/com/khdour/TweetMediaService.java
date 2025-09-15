@@ -13,11 +13,12 @@ public class TweetMediaService {
     }
 
     public void createTweetMedia(TweetMedia tweetMedia) {
-        daoTweetMedia.createTweetMedia(tweetMedia);
+        int generatedId = daoTweetMedia.createTweetMedia(tweetMedia);
+        tweetMedia.setMid(generatedId);
     }
 
-    public List<TweetMedia> getTweetMedia(int Mid) {
-        return daoTweetMedia.getTweetMediaByTweetId(Mid);
+    public List<TweetMedia> getTweetMediaByTweetId(int tweetId) {
+        return daoTweetMedia.getTweetMediaByTweetId(tweetId);
     }
 
     public void updateTweetMedia(TweetMedia tweetMedia) {
