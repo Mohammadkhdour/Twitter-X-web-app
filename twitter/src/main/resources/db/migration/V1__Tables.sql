@@ -14,4 +14,3 @@ create table tweet (
     foreign key (Aid) references account(Aid)
 );
 
-insert into account (Aid, username, email, password) values (1, 'testuser', 'testuser@example.com', 'password123');

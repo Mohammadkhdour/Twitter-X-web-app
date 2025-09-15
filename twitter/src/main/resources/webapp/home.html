@@ -51,7 +51,7 @@
             <div class="liftside col-auto sidebar d-lg-flex flex-column align-items-start bg-white py-3">
                 <ul class="list-group sticky-top" style="top: 20px;">
                     <li class="list-group-item">
-                        <a href="#" class="list-group-item-action">
+                        <a href="/home.html" class="list-group-item-action">
                             <i class="bi bi-house-door fs-4"></i>
                             <span class="ms-2 d-none d-lg-inline">Home</span>
                         </a>
@@ -89,15 +89,18 @@
             <div id="feed" class="col bg-white border rounded-3 px-4 m-3">
                 <!-- post new tweet -->
                 <div class="border-bottom m-3">
-                    <textarea class="form-control" rows="4" placeholder="What's happening?"></textarea>
-                    <button class="btn btn-primary mt-2">Tweet</button>
+                    <form hx-post="/newTweet" hx-target="#newTweet" hx-swap="afterbegin">
+                        <textarea class="form-control" rows="4" placeholder="What's happening?" name="content"></textarea>
+                        <button class="btn btn-primary mt-2">Tweet</button>
+                    </form>
                 </div>
+
                 <h4 class="p-3">Feed</h4>
                 <div class="border-top"></div>
 
                <!-- <div hx-get="/posts" hx-target="this" hx-swap="innerHTML" hx-trigger="load" hx-indicator="#divloading">
                 </div> -->
-
+                <div id ="newTweet"></div>
                 <div class="card border-4 my-3">
                     <div class="card-body tweet" style="min-width: 300px;overflow: scroll;">
                         <h4 class="card-title" hx-get="/users/username?name=user4" hx-target="#feed" hx-swap="innerHTML"

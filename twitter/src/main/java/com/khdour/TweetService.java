@@ -31,4 +31,8 @@ public class TweetService {
     public List<Tweet> getTweetsByUserId(int Aid) {
         return daoTweet.getTweetsByUserId(Aid);
     }
+    
+    public List<Tweet> getTweetsByUsername(String username) {
+        return daoTweet.getTweetsByUsername(username);
+    }
 }

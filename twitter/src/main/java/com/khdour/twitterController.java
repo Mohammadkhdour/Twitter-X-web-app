@@ -1,5 +1,6 @@
 package com.khdour;
 
+import java.time.ZonedDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -26,7 +27,7 @@ public class twitterController {
         });
 
         app.get("/", ctx -> {
-            ctx.redirect("/home.html");
+            ctx.redirect("/login_signup.html");
             // Map<String, Object> context = new HashMap<>();
             // pebbleController pebble = new pebbleController("templates/pebble/test.peb");
             // String output = pebble.render(context);
@@ -53,9 +54,10 @@ public class twitterController {
 
         app.get("/users/username", ctx -> {
             String userParam = ctx.queryParam("name");
+            String name = userParam != null ? userParam : "Guest";
             Map<String, Object> context = new HashMap<>();
-            context.put("username", userParam);
-            context.put("tweets", tweetService.getTweetsByUserId(accountService.getAccountByUsername(userParam).getAid()));
+            context.put("username", name);
+            context.put("tweets", tweetService.getUsernameById(3));
 
             pebbleController pebble = new pebbleController("templates/pebble/userProfile.peb");
             String output = pebble.render(context);
@@ -88,6 +90,60 @@ public class twitterController {
             String output = pebble.render(context);
             ctx.status(200);
             ctx.html(output);
+        });
+
+        app.post("/login", ctx -> {
+            String username = ctx.formParam("username");
+            String password = ctx.formParam("password");
+
+            Account account = accountService.getAccountByUsername(username);
+            if (account != null && account.getPassword().equals(password)) {
+                ctx.sessionAttribute("currentUser", account);
+                //ctx.redirect("/users/username?name=" + username);
+                ctx.redirect("/home.html");
+            } else {
+                ctx.status(401).html("Invalid credentials");
+            }
+        });
+
+        app.post("/signup", ctx -> {
+            String username = ctx.formParam("username");
+            String password = ctx.formParam("password");
+            String email = ctx.formParam("email");
+
+            if (accountService.getAccountByUsername(username) != null) {
+                ctx.status(400).html("Username already exists");
+                return;
+            }
+
+            Account newAccount = new Account(username, password, email, null);
+            accountService.createAccount(newAccount);
+            ctx.sessionAttribute("currentUser", newAccount);
+            //ctx.redirect("/users/username?name=" + username);
+            ctx.redirect("/home.html");
+        });
+
+        app.post("/newTweet", ctx -> {
+            Account currentUser = ctx.sessionAttribute("currentUser");
+            if (currentUser == null) {
+                ctx.status(401).html("Please log in to post a tweet.");
+                return;
+            }
+
+            String content = ctx.formParam("content");
+            if (content == null || content.trim().isEmpty()) {
+                ctx.status(400).html("Tweet content cannot be empty.");
+                return;
+            }
+
+            Tweet newTweet = new Tweet(6, currentUser.getAid(), content, ZonedDateTime.now());
+            tweetService.createTweet(newTweet);
+            Map<String, Object> context = new HashMap<>();
+            context.put("username", currentUser.getUsername());
+            context.put("content", content);
+            context.put("created_at", newTweet.getCreated_at().toString());
+            pebbleController template = new pebbleController("templates/pebble/post.peb");
+            ctx.status(201).html(template.render(context));
         });
 
 

@@ -1,9 +1,9 @@
 {% for tweet in tweets %}
-	<div class="card border-4 my-3" hx-get="/users/username?name" hx-target="#feed" hx-swap="innerHTML" hx-push-url="true">
+	<div class="card border-4 my-3">
 		<div class="card-body tweet" style="min-width: 300px;overflow: scroll;">
-			<h4 class="card-title">
+			<h4 class="card-title"  hx-get="/users/username?name=user2" hx-target="#feed" hx-swap="innerHTML" hx-push-url="true">
 				<i class="bi bi-person-circle pe-1"></i>
-				<a class="link-secondary text-decoration-none">{{tweet.getAccountUsername()}}</a>
+				<a class="link-secondary text-decoration-none">user</a>
 				<p class="text-muted small">{{tweet.getCreated_at()}}</p>
 			</h4>
 			<p class="card-text">{{tweet.getContent()}}</p>

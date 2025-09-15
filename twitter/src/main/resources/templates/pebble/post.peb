@@ -1,9 +1,9 @@
-<div class="card border-4 my-3" hx-get="/users/username" hx-target="#feed" hx-swap="innerHTML" hx-push-url="true">
+<div class="card border-4 my-3">
 	<div class="card-body tweet" style="min-width: 300px;overflow: scroll;">
 		<h4 class="card-title">
 			<i class="bi bi-person-circle pe-1"></i>
 			<a class="link-secondary text-decoration-none">{{username}}</a>
-			<p class="text-muted small">time</p>
+			<p class="text-muted small">{{created_at}}</p>
 		</h4>
 		<p class="card-text">{{content}}</p>
 	</div>

@@ -21,7 +21,7 @@ public class flywayMigration {
                 .cleanDisabled(false)
                 .load();
 
-            flyway.clean();
+          //flyway.clean();
 
             // Run migration
             flyway.migrate();

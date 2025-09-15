@@ -17,21 +17,21 @@ public class App {
         migration.migrateDatabase();
 
         AccountService accountService = injector.getInstance(AccountService.class);
-        accountService.createAccount(new Account(2, "user2", "pass1", "user2@example.com", ZonedDateTime.now()));
-        accountService.createAccount(new Account(3, "user3", "pass2", "user3@example.com", ZonedDateTime.now()));
-        accountService.createAccount(new Account(4, "user4", "pass3", "user4@example.com", ZonedDateTime.now()));
+        // accountService.createAccount(new Account( "user2", "pass1", "user2@example.com", ZonedDateTime.now()));
+        // accountService.createAccount(new Account( "user3", "pass2", "user3@example.com", ZonedDateTime.now()));
+        // accountService.createAccount(new Account( "user4", "pass3", "user4@example.com", ZonedDateTime.now()));
         
-        TweetService tweetService = injector.getInstance(TweetService.class);
-        tweetService.createTweet(new Tweet(2, 1, "Hello World", "2023-10-10"));
-        tweetService.createTweet(new Tweet(3, 2, "Another Tweet", "2023-10-11"));
-        tweetService.createTweet(new Tweet(4, 3, "Yet Another Tweet", "2023-10-12"));
-        tweetService.createTweet(new Tweet(5, 1, "More Tweets", "2023-10-13"));
-        tweetService.createTweet(new Tweet(6, 2, "Tweet Tweet", "2023-10-14"));
-        tweetService.createTweet(new Tweet(7, 3, "Last Tweet", "2023-10-15"));
+        // TweetService tweetService = injector.getInstance(TweetService.class);
+        // tweetService.createTweet(new Tweet(2, 1, "Hello World", ZonedDateTime.now()));
+        // tweetService.createTweet(new Tweet(3, 2, "Another Tweet", ZonedDateTime.now()));
+        // tweetService.createTweet(new Tweet(4, 3, "Yet Another Tweet", ZonedDateTime.now()));
+        // tweetService.createTweet(new Tweet(5, 1, "More Tweets", ZonedDateTime.now()));
+        // tweetService.createTweet(new Tweet(6, 2, "Tweet Tweet", ZonedDateTime.now()));
+        // tweetService.createTweet(new Tweet(7, 3, "Last Tweet", ZonedDateTime.now()));
 
         System.out.println(accountService.getAccount(1));
         System.out.println(accountService.getAccountByUsername("user2"));
-        accountService.updateAccount(new Account(3, "user3_updated", "pass3_updated", "user3_updated@example.com", ZonedDateTime.now()));
+        accountService.updateAccount(new Account( "user3_updated", "pass3_updated", "user3_updated@example.com", ZonedDateTime.now()));
 
        // accountService.deleteAccount(2);
 

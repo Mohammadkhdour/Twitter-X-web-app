@@ -21,6 +21,9 @@ interface DaoTweet {
     @SqlQuery("SELECT * FROM Tweet WHERE Aid = :Aid")
     public List<Tweet> getTweetsByUserId(@Bind("Aid") int Aid);
 
+    @SqlQuery("SELECT * FROM Tweet t JOIN Account a ON t.Aid = a.Aid WHERE a.username = :username")
+    public List<Tweet> getTweetsByUsername(@Bind("username") String username);
+
     @SqlQuery("SELECT * FROM Tweet")
     public List<Tweet> getAllTweets();
 
