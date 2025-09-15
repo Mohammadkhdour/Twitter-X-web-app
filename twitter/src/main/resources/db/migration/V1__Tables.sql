@@ -14,3 +14,11 @@ create table tweet (
     foreign key (Aid) references account(Aid)
 );
 
+create table tweet_media (
+    Mid int primary key auto_increment,
+    media_type enum('image', 'video', 'audio', 'file') not null,
+    media_url varchar(255) not null,
+    Tid int,
+    foreign key (Tid) references tweet(Tid)
+);
+

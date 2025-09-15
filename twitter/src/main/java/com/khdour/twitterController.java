@@ -9,6 +9,7 @@ import com.google.inject.Inject;
 
 import io.javalin.Javalin;
 import io.javalin.http.staticfiles.Location;
+import io.javalin.util.FileUtil;
 
 public class twitterController {
     private AccountService accountService;
@@ -40,7 +41,6 @@ public class twitterController {
             String pageParam = ctx.queryParam("page");
             int page = pageParam != null ? Integer.parseInt(pageParam) : 1;
 
-
             Thread.sleep(1000); // 1 second delay
             Map<String, Object> context = new HashMap<>();
             context.put("page", page);
@@ -52,13 +52,13 @@ public class twitterController {
             ctx.html(output);
         });
 
-        app.get("/users/username", ctx -> {
-            String userParam = ctx.queryParam("name");
+        app.get("/user/{username}", ctx -> {
+            String userParam = ctx.pathParam("username");
             String name = userParam != null ? userParam : "Guest";
             Map<String, Object> context = new HashMap<>();
             context.put("username", name);
-            context.put("tweets", tweetService.getUsernameById(3));
-
+            context.put("tweets", tweetService.getTweetsByUsername(name));
+            tweetService.getTweetsByUsername(userParam).forEach(tweet -> System.out.println("this is tweet:" + tweet));
             pebbleController pebble = new pebbleController("templates/pebble/userProfile.peb");
             String output = pebble.render(context);
             ctx.status(200);
@@ -79,10 +79,10 @@ public class twitterController {
             ctx.html(output);
         });
 
-              // get posts
+        // get posts
         app.get("/posts", ctx -> {
             Map<String, Object> context = new HashMap<>();
-            // Tweet tweet  = new Tweet(1,3, "Hello World", "2023-10-10");
+            // Tweet tweet = new Tweet(1,3, "Hello World", "2023-10-10");
             // tweetService.createTweet(tweet);
             context.put("username", tweetService.getUsernameById(3));
 
@@ -99,7 +99,7 @@ public class twitterController {
             Account account = accountService.getAccountByUsername(username);
             if (account != null && account.getPassword().equals(password)) {
                 ctx.sessionAttribute("currentUser", account);
-                //ctx.redirect("/users/username?name=" + username);
+                // ctx.redirect("/users/username?name=" + username);
                 ctx.redirect("/home.html");
             } else {
                 ctx.status(401).html("Invalid credentials");
@@ -119,8 +119,17 @@ public class twitterController {
             Account newAccount = new Account(username, password, email, null);
             accountService.createAccount(newAccount);
             ctx.sessionAttribute("currentUser", newAccount);
-            //ctx.redirect("/users/username?name=" + username);
+            // ctx.redirect("/users/username?name=" + username);
             ctx.redirect("/home.html");
+        });
+
+        app.post("/uploads", ctx -> {
+            ctx.uploadedFiles("media").forEach(uploadedFile -> {
+                FileUtil.streamToFile(uploadedFile.content(), "upload/" + uploadedFile.filename());
+                System.out.println(uploadedFile.filename());
+            });
+            ctx.html("Files uploaded successfully");
+
         });
 
         app.post("/newTweet", ctx -> {
@@ -131,21 +140,32 @@ public class twitterController {
             }
 
             String content = ctx.formParam("content");
+
             if (content == null || content.trim().isEmpty()) {
                 ctx.status(400).html("Tweet content cannot be empty.");
                 return;
             }
 
-            Tweet newTweet = new Tweet(6, currentUser.getAid(), content, ZonedDateTime.now());
+            // System.out.println("this is file path:" + filePath);
+
+            Tweet newTweet = new Tweet();
+
+            ctx.uploadedFiles("media").forEach(uploadedFile -> {
+                FileUtil.streamToFile(uploadedFile.content(), "upload/" + uploadedFile.filename());
+                System.out.println(uploadedFile.filename());
+            });
+            newTweet.setAid(currentUser.getAid());
+            newTweet.setContent(content);
+            newTweet.setCreated_at(ZonedDateTime.now());
             tweetService.createTweet(newTweet);
             Map<String, Object> context = new HashMap<>();
             context.put("username", currentUser.getUsername());
             context.put("content", content);
             context.put("created_at", newTweet.getCreated_at().toString());
+            // context.put("media_url", filePath);
             pebbleController template = new pebbleController("templates/pebble/post.peb");
             ctx.status(201).html(template.render(context));
         });
-
 
         app.start(8080);
     }

@@ -86,76 +86,103 @@
             </div>
 
             <!-- Feed -->
-            <div id="feed" class="col bg-white border rounded-3 px-4 m-3">
+            <div id="mainPage" class="col bg-white border rounded-3 px-4 m-3">
+
+                <h2 class="text-center mt-5">Welcome to Twitter
+                    <img src="https://abs.twimg.com/icons/apple-touch-icon-192x192.png" class="" alt="Twitter Logo"
+                        width="30" height="30">
+                </h2>
                 <!-- post new tweet -->
                 <div class="border-bottom m-3">
-                    <form hx-post="/newTweet" hx-target="#newTweet" hx-swap="afterbegin">
-                        <textarea class="form-control" rows="4" placeholder="What's happening?" name="content"></textarea>
-                        <button class="btn btn-primary mt-2">Tweet</button>
+                    <form hx-post="/newTweet" hx-target="#newTweet" hx-swap="afterbegin" hx-params="*"
+                        hx-on="htmx:afterRequest: this.reset()">
+                        <textarea class="form-control" rows="4" placeholder="What's happening?"
+                            name="content"></textarea>
+
+                            <div id="mediaPreview" class="mt-2"></div>
+                        <!-- Action buttons -->
+                        <div class="d-flex justify-content-start align-items-center mt-2 gap-1">
+                            <button type="button" class="btn btn-light"
+                            onclick="document.getElementById('mediaInput').click()">
+                                <i class="bi bi-image"></i>
+                            </button>
+                            <button type="button" class="btn btn-light"
+                                onclick="document.getElementById('fileInput').click()"><i
+                                    class="bi bi-paperclip"></i></button>
+                            <button type="submit" class="btn btn-primary">Tweet</button>
+                        </div>
+                        <input type="file" name="file" id="fileInput" accept=".pdf" style="display:none;" hx-post="/uploads" hx-trigger="change" hx-target="#mediaPreview" hx-swap="innerHTML" hx-encoding="multipart/form-data" multiple>
+                        <input type="file" name="media" id="mediaInput" accept="image/*,video/*,audio/*" style="display:none;" hx-post="/uploads" hx-trigger="change" hx-target="#mediaPreview" hx-swap="innerHTML" hx-encoding="multipart/form-data" multiple>
+
                     </form>
+                    
                 </div>
 
-                <h4 class="p-3">Feed</h4>
-                <div class="border-top"></div>
+                <div id="feed" class="bg-primary bg-opacity-10 border rounded-3 m-3 p-3">
+                    <h4 class="p-3">Feed</h4>
+                    <div class="border-top"></div>
 
-               <!-- <div hx-get="/posts" hx-target="this" hx-swap="innerHTML" hx-trigger="load" hx-indicator="#divloading">
+                    <!-- <div hx-get="/posts" hx-target="this" hx-swap="innerHTML" hx-trigger="load" hx-indicator="#divloading">
                 </div> -->
-                <div id ="newTweet"></div>
-                <div class="card border-4 my-3">
-                    <div class="card-body tweet" style="min-width: 300px;overflow: scroll;">
-                        <h4 class="card-title" hx-get="/users/username?name=user4" hx-target="#feed" hx-swap="innerHTML"
-                            hx-push-url="true"><i class="bi bi-person-circle pe-1"></i>
-                            <a class="link-secondary text-decoration-none">username</a>
-                        </h4>
-                        <p class="card-text">Some example text. Some example text.</p>
-                        <a href="#" class="card-link">Card link</a>
-                        <a href="#" class="card-link">Another link</a>
+                    <div id="newTweet"></div>
+                    <div class="card border-4 my-3">
+                        <div class="card-body tweet" style="min-width: 300px;overflow: scroll;">
+                            <h4 class="card-title" hx-get="/user/user4" hx-target="#mainPage" hx-swap="innerHTML"
+                                hx-push-url="true"><i class="bi bi-person-circle pe-1"></i>
+                                <a class="link-secondary text-decoration-none">username</a>
+                            </h4>
+                            <p class="card-text">Some example text. Some example text.</p>
+                            <a href="#" class="card-link">Card link</a>
+                            <a href="#" class="card-link">Another link</a>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-sm btn-outline-secondary">Like</button>
+                            <button class="btn btn-sm btn-outline-secondary">Retweet</button>
+                            <button class="btn btn-sm btn-outline-secondary">Reply</button>
+                        </div>
                     </div>
-                    <div class="btn-group">
-                        <button class="btn btn-sm btn-outline-secondary">Like</button>
-                        <button class="btn btn-sm btn-outline-secondary">Retweet</button>
-                        <button class="btn btn-sm btn-outline-secondary">Reply</button>
-                    </div>
-                </div>
 
-                <!-- Sample static tweets -->
-                <div class="card border-4 my-3">
-                    <div class="card-body tweet" style="min-width: 300px;overflow: scroll;">
-                        <h4 class="card-title">Card title <p class="text-muted small">time</p></h4>
-                        <p class="card-text">Some example text. Some example text.</p>
-                        <a href="#" class="card-link">Card link</a>
-                        <a href="#" class="card-link">Another link</a>
-                    </div>
-                    <div class="btn-group"> 
-                        <button class="btn btn-sm btn-outline-secondary" hx-post="/tweets/like" hx-on::after-request="this.classList.toggle('btn-outline-secondary'); 
+                    <!-- Sample static tweets -->
+                    <div class="card border-4 my-3">
+                        <div class="card-body tweet" style="min-width: 300px;overflow: scroll;">
+                            <h4 class="card-title">Card title <p class="text-muted small">time</p>
+                            </h4>
+                            <p class="card-text">Some example text. Some example text.</p>
+                            <a href="#" class="card-link">Card link</a>
+                            <a href="#" class="card-link">Another link</a>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-sm btn-outline-secondary" hx-post="/tweets/like"
+                                hx-on::after-request="this.classList.toggle('btn-outline-secondary'); 
                                                this.classList.toggle('btn-primary');">Like</button>
-                        <button class="btn btn-sm btn-outline-secondary" hx-post="/tweets/retweet"
-                            hx-target="this">Retweet</button>
-                        <button class="btn btn-sm btn-outline-secondary" hx-post="/tweets/reply"
-                            hx-target="this">Reply</button>
+                            <button class="btn btn-sm btn-outline-secondary" hx-post="/tweets/retweet"
+                                hx-target="this">Retweet</button>
+                            <button class="btn btn-sm btn-outline-secondary" hx-post="/tweets/reply"
+                                hx-target="this">Reply</button>
+                        </div>
                     </div>
-                </div>
 
-                <div class="card border-4">
-                    <div class="card-body tweet" style="min-width: 300px;overflow: scroll;">
-                        <h4 class="card-title">Card title</h4>
-                        <p class="card-text">Some example text. Some example text.</p>
-                        <a href="#" class="card-link">Card link</a>
-                        <a href="#" class="card-link">Another link</a>
+                    <div class="card border-4">
+                        <div class="card-body tweet" style="min-width: 300px;overflow: scroll;">
+                            <h4 class="card-title">Card title</h4>
+                            <p class="card-text">Some example text. Some example text.</p>
+                            <a href="#" class="card-link">Card link</a>
+                            <a href="#" class="card-link">Another link</a>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-sm btn-outline-secondary">Like</button>
+                            <button class="btn btn-sm btn-outline-secondary">Retweet</button>
+                            <button class="btn btn-sm btn-outline-secondary">Reply</button>
+                        </div>
                     </div>
-                    <div class="btn-group">
-                        <button class="btn btn-sm btn-outline-secondary">Like</button>
-                        <button class="btn btn-sm btn-outline-secondary">Retweet</button>
-                        <button class="btn btn-sm btn-outline-secondary">Reply</button>
-                    </div>
-                </div>
 
-                <div id="tweet-list">
-                    <!-- Infinite scroll trigger -->
-                    <div hx-get="/tweets?page=2" hx-trigger="revealed" hx-swap="outerHTML" hx-target="this">
-                        <div class="text-center p-3 htmx-indicator">
-                            <div class="spinner-border text-primary"></div>
-                            <div class="mt-2">Loading...</div>
+                    <div id="tweet-list">
+                        <!-- Infinite scroll trigger -->
+                        <div hx-get="/tweets?page=2" hx-trigger="revealed" hx-swap="outerHTML" hx-target="this">
+                            <div class="text-center p-3 htmx-indicator">
+                                <div class="spinner-border text-primary"></div>
+                                <div class="mt-2">Loading...</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -163,18 +190,22 @@
             </div>
 
             <!-- Right Sidebar -->
-            <div class="col-auto sidebar d-md-flex flex-column align-items-start bg-white border-start py-3">
-                <input type="text" id="searchBox" name="username" class="form-control mb-3 d-lg-inline d-none"
-                    placeholder="Search user..." hx-get="/searchAccount" hx-trigger="keyup changed delay:200ms"
-                    hx-target="#results" hx-indicator="#loading" autocomplete="off" />
+            <div class="col-auto sidebar d-sm-flex flex-column align-items-start bg-white border-start py-3">
+                <div class="input-group mb-3">
+                    <input type="text" id="searchBox" name="username" class="form-control mb-3 d-lg-inline d-none"
+                        placeholder="Search user..." hx-get="/searchAccount" hx-trigger="keyup changed delay:200ms"
+                        hx-target="#results" autocomplete="off" /></span>
+                </div>
 
-               <!-- <div id="loading" class="text-center p-3 htmx-indicator">
+
+
+                <!-- <div id="loading" class="text-center p-3 htmx-indicator">
                     <div class="spinner-border text-primary" role="status"></div>
                     <div class="mt-2">Loading...</div>
                 </div> -->
                 <div id="results" class=""></div>
 
-                <ul class="list-group mb-3 sticky-top" style="top: 20px;">
+                <!-- <ul class="list-group mb-3 sticky-top" style="top: 20px;">
                     <li class="list-group-item">
                         <a href="#" class="list-group-item-action">
                             <i class="bi bi-search fs-4"></i>
@@ -200,7 +231,7 @@
                         </a>
                     </li>
 
-                </ul>
+                </ul> -->
 
             </div>
 

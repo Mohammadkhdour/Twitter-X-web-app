@@ -6,6 +6,8 @@
 			<p class="text-muted small">{{created_at}}</p>
 		</h4>
 		<p class="card-text">{{content}}</p>
+		<img src="/img/updated_circuit_with_pullup.png" class="img-fluid card-img-bottom" alt="media">
+
 	</div>
 	<div class="btn-group">
 		<button class="btn btn-sm btn-outline-secondary">Like</button>

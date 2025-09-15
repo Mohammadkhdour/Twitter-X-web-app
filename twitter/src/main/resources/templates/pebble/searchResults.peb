@@ -1,10 +1,12 @@
 <div class="d-flex flex-column align-items-center">
-<ul class="list-group mb-3">
-{% for account in accounts %}
+	<ul class="list-group mb-3">
+		{% for account in accounts %}
 
-<li class="list-group-item"><a hx-get="/users/username?name={{account.username}}" hx-target="#feed" hx-swap="innerHTML" hx-push-url="true">{{account.username}}</a></li>
+			<li class="list-group-item">
+				<a hx-get="/user/{{ account.username }}" hx-target="#mainPage" hx-swap="innerHTML" hx-push-url="true">{{account.username}}</a>
+			</li>
 
-{% endfor %}
+		{% endfor %}
 
 
-</div>
+	</div>

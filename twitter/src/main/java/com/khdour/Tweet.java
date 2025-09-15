@@ -15,5 +15,4 @@ public class Tweet {
     private int Aid;
     private String content;
     private ZonedDateTime created_at;
-
 }

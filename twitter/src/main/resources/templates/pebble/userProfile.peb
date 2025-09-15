@@ -7,7 +7,7 @@
 				<h4 class="card-title">
 					<i class="bi bi-person-circle pe-1"></i>
 					<a class="link-secondary text-decoration-none">{{username}}</a>
-					<p class="text-muted small">{{tweet.getCreated_at()}}</p>
+					<p class="text-muted small">{{tweet.created_at}}</p>
 				</h4>
 				<p class="card-text">{{ tweet.content }}</p>
 			</div>
