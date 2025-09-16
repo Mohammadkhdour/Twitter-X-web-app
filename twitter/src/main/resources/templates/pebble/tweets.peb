@@ -1,13 +1,21 @@
 {% for tweet in tweets %}
 	<div class="card border-4 my-3">
 		<div class="card-body tweet">
-			<h4 class="card-title"  hx-get="/user/{{'user3'}}" hx-target="#mainPage" hx-swap="innerHTML" hx-push-url="true">
+			<h4 class="card-title"  hx-get="/user/{{tweetService.getUsernameForTweet(tweet.getTid())}}" hx-target="#mainPage" hx-swap="innerHTML" hx-push-url="true">
 				<i class="bi bi-person-circle pe-1"></i>
 				<a class="link-secondary text-decoration-none">{{tweetService.getUsernameForTweet(tweet.getTid())}}</a>
 				<p class="text-muted small">{{tweet.getCreatedAtAsString()}}</p>
 			</h4>
 			<p class="card-text">{{tweet.getContent()}}</p>
 		</div>
+        {% set mediaList = tweetMediaService.getTweetMediaByTweetId(tweet.getTid()) %}
+        {% if mediaList is not empty %}
+            <div class="tweet-media mt-2">
+                {% for media in mediaList %}
+                    <img src="{{ media.getMedia_url() }}" class="img-fluid card-img-bottom postImage" alt="media">
+                {% endfor %}
+            </div>
+        {% endif %}
 		<div class="btn-group">
 			<button class="btn btn-sm btn-outline-secondary">Like</button>
 			<button class="btn btn-sm btn-outline-secondary">Retweet</button>

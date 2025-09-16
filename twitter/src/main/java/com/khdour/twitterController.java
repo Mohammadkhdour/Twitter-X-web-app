@@ -56,8 +56,9 @@ public class twitterController {
             context.put("page", page);
             context.put("tweets", tweetService.getAllTweets());
             context.put("tweetService", tweetService);
+            context.put("tweetMediaService", tweetMediaService);
 
-            pebbleController pebble = new pebbleController("templates/pebble/tweet.peb");
+            pebbleController pebble = new pebbleController("templates/pebble/tweets.peb");
             String output = pebble.render(context);
             ctx.status(200);
             ctx.html(output);
