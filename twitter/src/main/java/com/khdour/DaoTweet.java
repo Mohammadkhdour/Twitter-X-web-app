@@ -29,4 +29,7 @@ interface DaoTweet {
     @SqlQuery("SELECT * FROM Tweet")
     public List<Tweet> getAllTweets();
 
+    @SqlQuery("SELECT a.username FROM Account a JOIN Tweet t ON a.Aid = t.Aid WHERE t.Tid = :Tid")
+    public String getUsernameForTweet(@Bind("Tid") int Tid);
+
 }

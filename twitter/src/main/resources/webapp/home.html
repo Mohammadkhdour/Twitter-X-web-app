@@ -23,8 +23,8 @@
 
 
 <body class="">
-    <div class="container-fluid bg-secondary">
-        <div class="row flex-nowrap mt-4">
+    <div class="container-fluid">
+        <div class="row flex-nowrap mt-4 justify-content-center">
 
             <!-- Left Sidebar -->
             <div class="liftside col-auto sidebar d-lg-flex flex-column align-items-start bg-white py-3">
@@ -105,7 +105,7 @@
                 </div> -->
                     <div id="newTweet"></div>
                     <div class="card border-4 my-3">
-                        <div class="card-body tweet" style="min-width: 300px;overflow: scroll;">
+                        <div class="card-body tweet">
                             <h4 class="card-title" hx-get="/user/user4" hx-target="#mainPage" hx-swap="innerHTML"
                                 hx-push-url="true"><i class="bi bi-person-circle pe-1"></i>
                                 <a class="link-secondary text-decoration-none">username</a>
@@ -123,7 +123,7 @@
 
                     <!-- Sample static tweets -->
                     <div class="card border-4 my-3">
-                        <div class="card-body tweet" style="min-width: 300px;overflow: scroll;">
+                        <div class="card-body tweet">
                             <h4 class="card-title">Card title <p class="text-muted small">time</p>
                             </h4>
                             <p class="card-text">Some example text. Some example text.</p>
@@ -142,7 +142,7 @@
                     </div>
 
                     <div class="card border-4">
-                        <div class="card-body tweet" style="min-width: 300px;overflow: scroll;">
+                        <div class="card-body tweet">
                             <h4 class="card-title">Card title</h4>
                             <p class="card-text">Some example text. Some example text.</p>
                             <a href="#" class="card-link">Card link</a>

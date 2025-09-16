@@ -35,7 +35,6 @@ public class App {
         // tweetMedia.setTid(1);
 
         // TweetMedia tweetMedia2 = new TweetMedia(2, TweetMedia.MediaType.VIDEO, "http://example.com/video.mp4", 2);
-        // tweetMedia.seeTweetMedia();
 
         // TweetMediaService tweetMediaService = injector.getInstance(TweetMediaService.class);
         // tweetMediaService.createTweetMedia(tweetMedia);

@@ -5,4 +5,7 @@
     <img src="/img/{{filename}}" class="img-fluid card-img-bottom media-preview" alt="media">
 
     {% endfor %}
+
+{#        <img src="/img/{{filename}}" class="img-fluid card-img-bottom media-preview" alt="media">#}
+
 </div>

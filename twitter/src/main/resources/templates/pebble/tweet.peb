@@ -1,10 +1,10 @@
 {% for tweet in tweets %}
 	<div class="card border-4 my-3">
-		<div class="card-body tweet" style="min-width: 300px;overflow: scroll;">
+		<div class="card-body tweet">
 			<h4 class="card-title"  hx-get="/user/{{'user3'}}" hx-target="#mainPage" hx-swap="innerHTML" hx-push-url="true">
 				<i class="bi bi-person-circle pe-1"></i>
-				<a class="link-secondary text-decoration-none">user</a>
-				<p class="text-muted small">{{tweet.getCreated_at()}}</p>
+				<a class="link-secondary text-decoration-none">{{tweetService.getUsernameForTweet(tweet.getTid())}}</a>
+				<p class="text-muted small">{{tweet.getCreatedAtAsString()}}</p>
 			</h4>
 			<p class="card-text">{{tweet.getContent()}}</p>
 		</div>

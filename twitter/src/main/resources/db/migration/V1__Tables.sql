@@ -22,3 +22,11 @@ create table tweet_media (
     foreign key (Tid) references tweet(Tid)
 );
 
+create table tweetMedia (
+    Mid int primary key auto_increment,
+    Tid int,
+    name varchar(255),
+    media LongBlob,
+    foreign key(Tid) references tweet(Tid)
+);
+

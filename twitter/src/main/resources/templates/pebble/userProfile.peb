@@ -3,11 +3,11 @@
 
 	{% for tweet in tweets %}
 		<div class="card border-4 my-3">
-			<div class="card-body tweet" style="min-width: 300px;overflow: scroll;">
+			<div class="card-body tweet">
 				<h4 class="card-title">
 					<i class="bi bi-person-circle pe-1"></i>
 					<a class="link-secondary text-decoration-none" hx-get="/user/{{username}}" hx-target="#mainPage" hx-swap="innerHTML" hx-push-url="true">{{username}}</a>
-					<p class="text-muted small">{{tweet.created_at}}</p>
+					<p class="text-muted small">{{ tweet.getCreatedAtAsString() }}</p>
 				</h4>
 				<p class="card-text">{{ tweet.content }}</p>
 			</div>
@@ -15,7 +15,7 @@
             {% if mediaList is not empty %}
                 <div class="tweet-media mt-2">
                     {% for media in mediaList %}
-                        <img src="{{ media.getMedia_url() }}" class="img-fluid card-img-bottom" alt="media">
+                        <img src="{{ media.getMedia_url() }}" class="img-fluid card-img-bottom postImage" alt="media">
                     {% endfor %}
                 </div>
             {% endif %}
