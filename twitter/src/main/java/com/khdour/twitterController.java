@@ -66,7 +66,13 @@ public class twitterController {
 
         app.get("/user/{username}", ctx -> {
             String userParam = ctx.pathParam("username");
-            String name = userParam != null ? userParam : "Guest";
+            String name;
+            if(ctx.sessionAttribute("currentUser") != null) {
+                Account currentUser = ctx.sessionAttribute("currentUser");
+                name = currentUser.getUsername();
+            } else {
+                name = userParam;
+            }
             Map<String, Object> context = new HashMap<>();
             context.put("username", name);
             context.put("tweets", tweetService.getTweetsByUsername(name));

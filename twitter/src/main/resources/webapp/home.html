@@ -41,9 +41,10 @@
                             <span class="ms-2 d-none d-lg-inline">Explore</span>
                         </a>
                     </li>
-
+                    
+                    <!--profile view-->
                     <li class="list-group-item">
-                        <a href="#" class="list-group-item-action">
+                        <a hx-get="/user/{{name}}" hx-swap="innerHTML" hx-target="#mainPage" class="list-group-item-action">
                             <i class="bi bi-person fs-4"></i>
                             <span class="ms-2 d-none d-lg-inline">Profile</span>
                         </a>
@@ -106,7 +107,7 @@
                     <div id="newTweet"></div>
                     <div class="card border-4 my-3">
                         <div class="card-body tweet">
-                            <h4 class="card-title" hx-get="/user/user4" hx-target="#mainPage" hx-swap="innerHTML"
+                            <h4 class="card-title" hx-get="/user/{{name}}" hx-target="#mainPage" hx-swap="innerHTML"
                                 hx-push-url="true"><i class="bi bi-person-circle pe-1"></i>
                                 <a class="link-secondary text-decoration-none">username</a>
                             </h4>
