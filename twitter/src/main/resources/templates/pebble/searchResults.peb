@@ -2,7 +2,7 @@
 	<ul class="list-group mb-3">
 		{% for account in accounts %}
 
-			<li class="list-group-item">
+			<li class="list-group-item w-100">
 				<a hx-get="/user/{{ account.username }}" hx-target="#mainPage" hx-swap="innerHTML" hx-push-url="true">{{account.username}}</a>
 			</li>
 

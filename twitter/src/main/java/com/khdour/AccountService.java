@@ -34,4 +34,12 @@ public class AccountService {
     public List<Account> searchAccounts(String username) {
         return daoAccount.searchAccounts(username);
     }
+
+    public Account getAccountByEmail(String email) {
+        return daoAccount.getAccountByEmail(email);
+    }
+
+    public Account getAccountByTweetId(int Tid) {
+        return daoAccount.getAccountByTweetId(Tid);
+    }
 }

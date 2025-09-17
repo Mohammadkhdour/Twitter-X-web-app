@@ -32,4 +32,7 @@ interface DaoTweet {
     @SqlQuery("SELECT a.username FROM Account a JOIN Tweet t ON a.Aid = t.Aid WHERE t.Tid = :Tid")
     public String getUsernameForTweet(@Bind("Tid") int Tid);
 
+    @SqlQuery("SELECT * FROM Tweet WHERE Tid = :Tid")
+    public Tweet getTweetById(@Bind("Tid") int Tid);
+
 }

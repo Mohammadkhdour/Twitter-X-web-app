@@ -242,6 +242,15 @@ public class twitterController {
             ctx.status(201).html(template.render(context));
         });
 
+        app.post("/tweet/retweet/{id}", ctx -> {
+            int tweetId = Integer.parseInt(ctx.pathParam("id"));
+            Map<String, Object> context = new HashMap<>();
+            DtoTweet dtoTweet = new DtoTweet(tweetService.getTweetById(tweetId), tweetMediaService.getTweetMediaByTweetId(tweetId), accountService.getAccountByTweetId(tweetId));
+            context.put("dtoTweet", dtoTweet);
+            pebbleController template = new pebbleController("templates/pebble/retweetPreview.peb");
+            ctx.status(200).html(template.render(context));
+        });
+
         app.start(8080);
     }
 }

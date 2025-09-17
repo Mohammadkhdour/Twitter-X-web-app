@@ -32,4 +32,10 @@ public interface DaoAccount {
 
     @SqlUpdate("DELETE FROM Account WHERE Aid = :Aid")
     void deleteAccount(@Bind("Aid") int Aid);
+
+    @SqlQuery("SELECT * FROM Account WHERE email = :email")
+    Account getAccountByEmail(@Bind("email") String email);
+
+    @SqlQuery("SELECT a.* FROM Account a JOIN Tweet t ON a.Aid = t.Aid WHERE t.Tid = :Tid")
+    Account getAccountByTweetId(@Bind("Tid") int Tid);
 }

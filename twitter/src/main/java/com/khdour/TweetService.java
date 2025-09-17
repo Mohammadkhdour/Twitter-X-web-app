@@ -36,8 +36,11 @@ public class TweetService {
     public List<Tweet> getTweetsByUsername(String username) {
         return daoTweet.getTweetsByUsername(username);
     }
-    
+
     public String getUsernameForTweet(int Tid) {
         return daoTweet.getUsernameForTweet(Tid);
+    }
+    public Tweet getTweetById(int Tid) {
+        return daoTweet.getTweetById(Tid);
     }
 }
