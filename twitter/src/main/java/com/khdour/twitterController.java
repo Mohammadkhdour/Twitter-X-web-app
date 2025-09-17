@@ -53,11 +53,13 @@ public class twitterController {
 
             Thread.sleep(1000); // 1 second delay
             Map<String, Object> context = new HashMap<>();
-            context.put("page", page);
-            context.put("tweets", tweetService.getAllTweets());
-            context.put("tweetService", tweetService);
-            context.put("tweetMediaService", tweetMediaService);
-
+            List<DtoTweet> dtoTweets = new ArrayList<>();
+            for (Tweet tweet : tweetService.getAllTweets()) {
+                String username = tweetService.getUsernameForTweet(tweet.getTid());
+                DtoTweet dtoTweet = new DtoTweet(tweet, tweetMediaService.getTweetMediaByTweetId(tweet.getTid()),accountService.getAccountByUsername(username));
+                dtoTweets.add(dtoTweet);
+            }
+            context.put("tweets", dtoTweets);
             pebbleController pebble = new pebbleController("templates/pebble/tweets.peb");
             String output = pebble.render(context);
             ctx.status(200);
@@ -67,23 +69,27 @@ public class twitterController {
         app.get("/user/{username}", ctx -> {
             String userParam = ctx.pathParam("username");
             String name;
-            if(ctx.sessionAttribute("currentUser") != null) {
-                Account currentUser = ctx.sessionAttribute("currentUser");
-                name = currentUser.getUsername();
+            if(userParam.isEmpty()) {
+                if(ctx.sessionAttribute("currentUser") != null) {
+                    Account currentUser = ctx.sessionAttribute("currentUser");
+                    name = currentUser.getUsername();
+                } else {
+                    ctx.status(400);
+                    ctx.result("User not found");
+                    return;
+                }
             } else {
                 name = userParam;
             }
             Map<String, Object> context = new HashMap<>();
-            context.put("username", name);
-            context.put("tweets", tweetService.getTweetsByUsername(name));
-            context.put("tweetService", tweetService);
-            Map<Integer, List<TweetMedia>> tweetMediaMap = new HashMap<>();
+
+            List<DtoTweet> dtoTweets = new ArrayList<>();
             for (Tweet tweet : tweetService.getTweetsByUsername(name)) {
-                List<TweetMedia> mediaList = tweetMediaService.getTweetMediaByTweetId(tweet.getTid());
-                System.out.println("Media for tweet ID " + tweet.getTid() + ": " + mediaList);
-                tweetMediaMap.put(tweet.getTid(), mediaList);
+                DtoTweet dtoTweet = new DtoTweet(tweet, tweetMediaService.getTweetMediaByTweetId(tweet.getTid()),accountService.getAccountByUsername(name));
+                dtoTweets.add(dtoTweet);
             }
-            context.put("tweetMediaMap", tweetMediaMap);
+            context.put("username", name);
+            context.put("tweets", dtoTweets);
             pebbleController pebble = new pebbleController("templates/pebble/userProfile.peb");
             String output = pebble.render(context);
             ctx.status(200);
