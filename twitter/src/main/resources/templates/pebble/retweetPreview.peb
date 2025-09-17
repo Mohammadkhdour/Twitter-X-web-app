@@ -3,14 +3,82 @@
 		<div class="card-title">
 			<h4>
 				<i class="bi bi-person-circle pe-1"></i>
-				<a class="link-secondary text-decoration-none" hx-get="/user/{{dtoTweet.account.getUsername()}}" hx-target="#mainPage" hx-swap="innerHTML" hx-push-url="true">{{dtoTweet.account.getUsername()}}</a>
+				<a class="link-secondary text-decoration-none" hx-get="/user/{{currentUser.getUsername()}}" hx-target="#mainPage" hx-swap="innerHTML" hx-push-url="true">{{currentUser.getUsername()}}</a>
 			</h4>
-			<p class="text-muted small">{{dtoTweet.tweet.getCreatedAtAsString()}}</p>
 		</div>
-		<p class="card-text">{{dtoTweet.tweet.getContent()}}</p>
-		{% for media in dtoTweet.medias %}
-			<img src="{{media.getMedia_url()}}" class="img-fluid card-img-bottom postImage" alt="media">
-		{% endfor %}
+		<input type="text" class="form-control mb-3" placeholder="Add a comment" name="retweetComment" id="retweetComment">
+		<div id="retweetContent" class="card tweet border-4 my-3">
+			<div class="card-body">
+				<div class="card-title">
+					<h4>
+						<i class="bi bi-person-circle pe-1"></i>
+						<a class="link-secondary text-decoration-none" hx-get="/user/{{dtoTweet.account.getUsername()}}" hx-target="#mainPage" hx-swap="innerHTML" hx-push-url="true">{{dtoTweet.account.getUsername()}}</a>
+					</h4>
+					<p class="text-muted small">{{dtoTweet.tweet.getCreatedAtAsString()}}</p>
+				</div>
+				<p class="card-text">{{dtoTweet.tweet.getContent()}}</p>
+				{% for media in dtoTweet.medias %}
+					<img src="{{media.getMedia_url()}}" class="img-fluid card-img-bottom postImage" alt="media">
+				{% endfor %}
 
+			</div>
+		</div>
 	</div>
+
 </div>
+
+<!-- Modal footer -->
+<div class="modal-footer">
+	<button type="button" class="btn btn-primary" data-bs-dismiss="modal" hx-post="/tweet/retweet/{{dtoTweet.tweet.getTid()}}" hx-include="#retweetComment" hx-target="#newTweet" hx-swap="innerHTML">Retweet</button>
+</div>
+
+
+{# <div id="myModal" class="modal fade">
+ <div class="modal-dialog modal-lg modal-dialog-centered">
+	<div
+		class="modal-content">
+
+		<!-- Modal Header -->
+		<div class="modal-header">
+			<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+		</div>
+
+		<!-- Modal body -->
+		<div class="modal-body">
+			<div class="card tweet border-4 my-3">
+				<div class="card-body">
+					<div class="card-title">
+						<h4>
+							<i class="bi bi-person-circle pe-1"></i>
+							<a class="link-secondary text-decoration-none" hx-get="/user/{{currentUser.getUsername()}}" hx-target="#mainPage" hx-swap="innerHTML" hx-push-url="true">{{currentUser.getUsername()}}</a>
+						</h4>
+					</div>
+					<input type="text" class="form-control mb-3" placeholder="Add a comment" name="retweetComment" id="retweetComment">
+					<div id="retweetContent" class="card tweet border-4 my-3">
+						<div class="card-body">
+							<div class="card-title">
+								<h4>
+									<i class="bi bi-person-circle pe-1"></i>
+									<a class="link-secondary text-decoration-none" hx-get="/user/{{dtoTweet.account.getUsername()}}" hx-target="#mainPage" hx-swap="innerHTML" hx-push-url="true">{{dtoTweet.account.getUsername()}}</a>
+								</h4>
+								<p class="text-muted small">{{dtoTweet.tweet.getCreatedAtAsString()}}</p>
+							</div>
+							<p class="card-text">{{dtoTweet.tweet.getContent()}}</p>
+							{% for media in dtoTweet.medias %}
+								<img src="{{media.getMedia_url()}}" class="img-fluid card-img-bottom postImage" alt="media">
+							{% endfor %}
+
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+		</div>
+		<!-- Modal footer -->
+		<div class="modal-footer">
+			<button type="button" class="btn btn-primary" data-bs-dismiss="modal" hx-post="/tweet/retweet/{{dtoTweet.tweet.getTid()}}" hx-include="#retweetComment" hx-target="#newTweet" hx-swap="innerHTML">Retweet</button>
+		</div>
+	</div>
+</div> 
+</div> #}

@@ -56,10 +56,17 @@ public class twitterController {
             List<DtoTweet> dtoTweets = new ArrayList<>();
             for (Tweet tweet : tweetService.getAllTweets()) {
                 String username = tweetService.getUsernameForTweet(tweet.getTid());
-                DtoTweet dtoTweet = new DtoTweet(tweet, tweetMediaService.getTweetMediaByTweetId(tweet.getTid()),accountService.getAccountByUsername(username));
+                if(tweet.getReTweetId() == null) {
+                    DtoTweet dtoTweet = new DtoTweet(tweet, tweetMediaService.getTweetMediaByTweetId(tweet.getTid()),accountService.getAccountByUsername(username),null);
+                    dtoTweets.add(dtoTweet);
+                    continue;
+                }
+                DtoTweet reTweeted = new DtoTweet(tweetService.getTweetById(tweet.getReTweetId()), tweetMediaService.getTweetMediaByTweetId(tweet.getReTweetId()), accountService.getAccountByTweetId(tweet.getReTweetId()), null);
+                DtoTweet dtoTweet = new DtoTweet(tweet, tweetMediaService.getTweetMediaByTweetId(tweet.getTid()),accountService.getAccountByUsername(username),reTweeted);
                 dtoTweets.add(dtoTweet);
             }
             context.put("tweets", dtoTweets);
+            // context.put("retweet", true);
             pebbleController pebble = new pebbleController("templates/pebble/tweets.peb");
             String output = pebble.render(context);
             ctx.status(200);
@@ -85,7 +92,13 @@ public class twitterController {
 
             List<DtoTweet> dtoTweets = new ArrayList<>();
             for (Tweet tweet : tweetService.getTweetsByUsername(name)) {
-                DtoTweet dtoTweet = new DtoTweet(tweet, tweetMediaService.getTweetMediaByTweetId(tweet.getTid()),accountService.getAccountByUsername(name));
+                if(tweet.getReTweetId() == null) {
+                    DtoTweet dtoTweet = new DtoTweet(tweet, tweetMediaService.getTweetMediaByTweetId(tweet.getTid()),accountService.getAccountByUsername(name),null);
+                    dtoTweets.add(dtoTweet);
+                    continue;
+                }
+                DtoTweet reTweeted = new DtoTweet(tweetService.getTweetById(tweet.getReTweetId()), tweetMediaService.getTweetMediaByTweetId(tweet.getReTweetId()), accountService.getAccountByTweetId(tweet.getReTweetId()), null);
+                DtoTweet dtoTweet = new DtoTweet(tweet, tweetMediaService.getTweetMediaByTweetId(tweet.getTid()),accountService.getAccountByUsername(name),reTweeted);
                 dtoTweets.add(dtoTweet);
             }
             context.put("username", name);
@@ -233,22 +246,62 @@ public class twitterController {
 
             });
             Map<String, Object> context = new HashMap<>();
-            context.put("username", currentUser.getUsername());
-            context.put("content", content);
-            context.put("created_at", newTweet.getCreatedAtAsString());
-            context.put("mediaList", tweetMedias);
-            // context.put("media_url", filePath);
+            DtoTweet dtoTweet = new DtoTweet(newTweet, tweetMedias, currentUser, null);
+            context.put("DtoTweet", dtoTweet);
             pebbleController template = new pebbleController("templates/pebble/post.peb");
             ctx.status(201).html(template.render(context));
         });
 
-        app.post("/tweet/retweet/{id}", ctx -> {
+        app.get("/tweet/retweetPreview/{id}", ctx -> {
             int tweetId = Integer.parseInt(ctx.pathParam("id"));
+            Account currentUser = ctx.sessionAttribute("currentUser");
+            if (currentUser == null) {
+                ctx.status(401).html("Please log in to post a tweet.");
+                return;
+            }
             Map<String, Object> context = new HashMap<>();
-            DtoTweet dtoTweet = new DtoTweet(tweetService.getTweetById(tweetId), tweetMediaService.getTweetMediaByTweetId(tweetId), accountService.getAccountByTweetId(tweetId));
+            DtoTweet dtoTweet = new DtoTweet(tweetService.getTweetById(tweetId), tweetMediaService.getTweetMediaByTweetId(tweetId), accountService.getAccountByTweetId(tweetId),null);
             context.put("dtoTweet", dtoTweet);
+            context.put("currentUser", currentUser);
             pebbleController template = new pebbleController("templates/pebble/retweetPreview.peb");
             ctx.status(200).html(template.render(context));
+        });
+
+        app.post("/tweet/retweet/{id}", ctx -> {
+            Account currentUser = ctx.sessionAttribute("currentUser");
+            int reTweetId = Integer.parseInt(ctx.pathParam("id"));
+
+            if (currentUser == null) {
+                ctx.status(401).html("Please log in to post a tweet.");
+                return;
+            }
+
+            String content = ctx.formParam("retweetComment");
+
+            if (content == null || content.trim().isEmpty()) {
+                ctx.status(400).html("Tweet content cannot be empty.");
+                return;
+            }
+
+            // System.out.println("this is file path:" + filePath);
+
+            Tweet newTweet = new Tweet();
+            newTweet.setAid(currentUser.getAid());
+            newTweet.setContent(content);
+            newTweet.setCreated_at(ZonedDateTime.now());
+            newTweet.setReTweetId(reTweetId);
+            tweetService.createTweet(newTweet);
+            
+            Map<String, Object> context = new HashMap<>();
+            DtoTweet dtoRetweet = new DtoTweet(tweetService.getTweetById(reTweetId), tweetMediaService.getTweetMediaByTweetId(reTweetId), accountService.getAccountByTweetId(reTweetId),null);
+            DtoTweet dtoTweet = new DtoTweet(newTweet, null, currentUser,dtoRetweet);
+            context.put("DtoTweet", dtoTweet);
+            context.put("DtoRetweet", dtoRetweet);
+            context.put("retweet", true);
+            pebbleController template = new pebbleController("templates/pebble/post.peb");
+            ctx.status(201).html(template.render(context));
+
+
         });
 
         app.start(8080);

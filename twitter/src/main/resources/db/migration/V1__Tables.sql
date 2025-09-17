@@ -11,7 +11,9 @@ create table tweet (
     content varchar(280) not null,
     Aid int,
     created_at timestamp default current_timestamp,
-    foreign key (Aid) references account(Aid)
+    foreign key (Aid) references account(Aid),
+    reTweetId int,
+    foreign key (reTweetId) references tweet(Tid)
 );
 
 create table tweet_media (

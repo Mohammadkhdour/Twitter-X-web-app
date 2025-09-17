@@ -11,4 +11,5 @@ public class DtoTweet {
     private Tweet tweet;
     private List<TweetMedia> medias;
     private Account account;
+    private DtoTweet reTweeted;
 }

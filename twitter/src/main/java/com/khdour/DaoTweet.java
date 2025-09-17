@@ -10,7 +10,7 @@ import org.jdbi.v3.sqlobject.statement.SqlQuery;
 import org.jdbi.v3.sqlobject.statement.SqlUpdate;
 @RegisterBeanMapper(Tweet.class)
 interface DaoTweet {
-    @SqlUpdate("INSERT INTO Tweet (content, Aid, created_at) VALUES (:content, :aid, :created_at)")
+    @SqlUpdate("INSERT INTO Tweet (content, Aid, created_at, reTweetId) VALUES (:content, :aid, :created_at, :reTweetId)")
     @GetGeneratedKeys("Tid")
     public int createTweet(@BindBean Tweet tweet);
 
@@ -34,5 +34,6 @@ interface DaoTweet {
 
     @SqlQuery("SELECT * FROM Tweet WHERE Tid = :Tid")
     public Tweet getTweetById(@Bind("Tid") int Tid);
+    
 
 }

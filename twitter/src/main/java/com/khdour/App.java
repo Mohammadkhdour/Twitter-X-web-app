@@ -22,12 +22,12 @@ public class App {
         // accountService.createAccount(new Account( "user4", "pass3", "user4@example.com", ZonedDateTime.now()));
         
         // TweetService tweetService = injector.getInstance(TweetService.class);
-        // tweetService.createTweet(new Tweet(2, 1, "Hello World", ZonedDateTime.now()));
-        // tweetService.createTweet(new Tweet(3, 2, "Another Tweet", ZonedDateTime.now()));
-        // tweetService.createTweet(new Tweet(4, 3, "Yet Another Tweet", ZonedDateTime.now()));
-        // tweetService.createTweet(new Tweet(5, 1, "More Tweets", ZonedDateTime.now()));
-        // tweetService.createTweet(new Tweet(6, 2, "Tweet Tweet", ZonedDateTime.now()));
-        // tweetService.createTweet(new Tweet(7, 3, "Last Tweet", ZonedDateTime.now()));
+        // tweetService.createTweet(new Tweet(2, 1, "Hello World", ZonedDateTime.now(),null));
+        // tweetService.createTweet(new Tweet(3, 2, "Another Tweet", ZonedDateTime.now(),null));
+        // tweetService.createTweet(new Tweet(4, 3, "Yet Another Tweet", ZonedDateTime.now(),1));
+        // tweetService.createTweet(new Tweet(5, 1, "More Tweets", ZonedDateTime.now(),null));
+        // tweetService.createTweet(new Tweet(6, 2, "Tweet Tweet", ZonedDateTime.now(),3));
+        // tweetService.createTweet(new Tweet(7, 3, "Last Tweet", ZonedDateTime.now(),null));
 
         // TweetMedia tweetMedia = new TweetMedia();
         // tweetMedia.setMedia_type(TweetMedia.MediaType.IMAGE);
