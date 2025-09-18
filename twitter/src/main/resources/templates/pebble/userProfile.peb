@@ -1,4 +1,4 @@
-<div class="col bg-white border rounded-3 px-4 m-3">
+<div class="col border rounded-3 px-4 m-3">
 	<h1>{{ username }}</h1>
 
 	{% for tweetCard in tweets %}

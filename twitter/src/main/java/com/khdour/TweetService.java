@@ -43,5 +43,9 @@ public class TweetService {
     public Tweet getTweetById(int Tid) {
         return daoTweet.getTweetById(Tid);
     }
+    public List<Tweet> getTweetsPage(int page) {
+        int offset = (page - 1) * 3;
+        return daoTweet.get_3_tweet_with_offset(offset);
+    }
 
 }

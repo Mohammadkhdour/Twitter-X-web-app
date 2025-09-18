@@ -50,11 +50,16 @@ public class twitterController {
             // Get page parameter, default to 1
             String pageParam = ctx.queryParam("page");
             int page = pageParam != null ? Integer.parseInt(pageParam) : 1;
+            if(tweetService.getTweetsPage(page).isEmpty()) {
+                // ctx.status(205);
+                ctx.html("No more tweets");
+                return;
+            }
 
             Thread.sleep(1000); // 1 second delay
             Map<String, Object> context = new HashMap<>();
             List<DtoTweet> dtoTweets = new ArrayList<>();
-            for (Tweet tweet : tweetService.getAllTweets()) {
+            for (Tweet tweet : tweetService.getTweetsPage(page)) {
                 String username = tweetService.getUsernameForTweet(tweet.getTid());
                 if(tweet.getReTweetId() == null) {
                     DtoTweet dtoTweet = new DtoTweet(tweet, tweetMediaService.getTweetMediaByTweetId(tweet.getTid()),accountService.getAccountByUsername(username),null);
@@ -66,6 +71,8 @@ public class twitterController {
                 dtoTweets.add(dtoTweet);
             }
             context.put("tweets", dtoTweets);
+            page++;
+            context.put("nextPage", page);
             // context.put("retweet", true);
             pebbleController pebble = new pebbleController("templates/pebble/tweets.peb");
             String output = pebble.render(context);

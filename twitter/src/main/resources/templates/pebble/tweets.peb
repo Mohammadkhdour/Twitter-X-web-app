@@ -46,7 +46,7 @@
 	</div>
 {% endfor %}
 
-<div hx-get="/tweets?page=2" hx-trigger="revealed" hx-swap="outerHTML" hx-target="this">
+<div hx-get="/tweets?page={{nextPage}}" hx-trigger="revealed" hx-swap="outerHTML" hx-target="this">
 	<div class="text-center p-3 htmx-indicator">
 		<div class="spinner-border text-primary"></div>
 		<div class="mt-2">Loading...</div>

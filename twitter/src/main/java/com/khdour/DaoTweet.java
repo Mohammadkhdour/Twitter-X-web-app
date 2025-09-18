@@ -29,6 +29,9 @@ interface DaoTweet {
     @SqlQuery("SELECT * FROM Tweet order by created_at desc")
     public List<Tweet> getAllTweets();
 
+    @SqlQuery("SELECT * FROM Tweet order by created_at desc LIMIT 3 OFFSET :offset")
+    public List<Tweet> get_3_tweet_with_offset(@Bind("offset") int offset);
+
     @SqlQuery("SELECT a.username FROM Account a JOIN Tweet t ON a.Aid = t.Aid WHERE t.Tid = :Tid")
     public String getUsernameForTweet(@Bind("Tid") int Tid);
 
