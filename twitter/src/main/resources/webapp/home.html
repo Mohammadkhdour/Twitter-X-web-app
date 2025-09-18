@@ -74,8 +74,15 @@
                 </h2>
                 <!-- post new tweet -->
                 <div class="border-bottom m-3">
-                    <form hx-post="/newTweet" hx-target="#newTweet" hx-swap="afterbegin" hx-params="*"
-                        hx-on="htmx:afterRequest: this.reset()" enctype="multipart/form-data">
+                    <form id="newTweetForm" hx-post="/newTweet" hx-target="#newTweet" hx-swap="afterbegin" hx-params="*"
+                        enctype="multipart/form-data" hx-on::after-request="
+                        if (event.detail.xhr.responseURL.includes('/newTweet')) {
+                        this.reset();
+                        htmx.find('#mediaPreview').innerHTML='';
+                        htmx.find('#fileInput').value='';
+                        htmx.find('#mediaInput').value='';
+                        }
+                    ">
                         <textarea class="form-control" rows="4" placeholder="What's happening?"
                             name="content"></textarea>
 
@@ -142,7 +149,8 @@
                             <button class="btn btn-sm btn-outline-secondary">Like</button>
                             <button class="btn btn-sm btn-outline-secondary" hx-get="/tweet/retweetPreview"
                                 hx-target="#retweetPreview" hx-swap="innerHTML" data-bs-toggle="modal"
-                                data-bs-target="#myModal" hx-on::afterRequest="console.log('Retweet preview loaded');">Retweet</button>
+                                data-bs-target="#myModal"
+                                hx-on::afterRequest="console.log('Retweet preview loaded');">Retweet</button>
                             <button class="btn btn-sm btn-outline-secondary">Reply</button>
                         </div>
                     </div>
@@ -202,7 +210,7 @@
             <!-- Right Sidebar -->
             <div class="col-auto sidebar d-sm-flex flex-column align-items-start bg-white border-start py-3">
                 <div class="mb-3 sticky-top" style="top: 20px;">
-                    <input type="text" id="searchBox" name="username" class="form-control mb-3 d-lg-inline d-none"
+                    <input type="text" id="searchBox" name="username" class="form-control mb-3 d-lg-inline"
                         placeholder="Search user..." hx-get="/searchAccount" hx-trigger="keyup changed delay:200ms"
                         hx-target="#results" autocomplete="off" />
 

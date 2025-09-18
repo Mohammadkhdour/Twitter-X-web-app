@@ -2,7 +2,7 @@
 	<div class="card tweet border-4 my-3">
 		<div class="card-body">
 			<div class="card-title">
-				<h4 class="" hx-get="/user/{{tweetCard.account.getUsername()}}" hx-target="#mainPage" hx-swap="innerHTML" hx-push-url="true">
+				<h4 class="" hx-get="/user/{{tweetCard.account.getUsername()}}" hx-target="#mainPage" hx-swap="innerHTML show:top" hx-push-url="true">
 					<i class="bi bi-person-circle pe-1"></i>
 					<a class="link-secondary text-decoration-none">{{tweetCard.account.getUsername()}}</a>
 				</h4>

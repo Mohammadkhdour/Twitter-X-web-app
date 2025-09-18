@@ -1,5 +1,5 @@
 <div class="d-flex flex-column align-items-center">
-	<ul class="list-group mb-3">
+	<ul class="list-group mb-3 search-results">
 		{% for account in accounts %}
 
 			<li class="list-group-item w-100">

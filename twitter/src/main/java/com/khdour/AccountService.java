@@ -21,9 +21,10 @@ public class AccountService {
     public Account getAccountByUsername(String username) {
         return daoAccount.getAccountByUsername(username);
     }
-    public void updateAccount(Account account) {
-        daoAccount.updateAccount(account);
+    public void updateAccount(int Aid, String username, String password, String email) {
+         daoAccount.updateAccount(Aid, username, password, email);
     }
+
     public void deleteAccount(int Aid) {
         daoAccount.deleteAccount(Aid);
     }

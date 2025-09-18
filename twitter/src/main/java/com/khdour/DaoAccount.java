@@ -28,7 +28,7 @@ public interface DaoAccount {
     List<Account> searchAccounts(@Bind("username") String username);
 
     @SqlUpdate("UPDATE Account SET username = :username, password = :password, email = :email WHERE Aid = :aid")
-    void updateAccount(@BindBean Account account);
+    void updateAccount( @Bind("aid") int aid, @Bind("username") String username, @Bind("password") String password, @Bind("email") String email);
 
     @SqlUpdate("DELETE FROM Account WHERE Aid = :Aid")
     void deleteAccount(@Bind("Aid") int Aid);

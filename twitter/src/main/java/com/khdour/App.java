@@ -17,9 +17,9 @@ public class App {
         migration.migrateDatabase();
 
         AccountService accountService = injector.getInstance(AccountService.class);
-        // accountService.createAccount(new Account( "user2", "pass1", "user2@example.com", ZonedDateTime.now()));
-        // accountService.createAccount(new Account( "user3", "pass2", "user3@example.com", ZonedDateTime.now()));
-        // accountService.createAccount(new Account( "user4", "pass3", "user4@example.com", ZonedDateTime.now()));
+        // accountService.createAccount(new Account( "user1", "pass1", "user1@example.com", ZonedDateTime.now()));
+        // accountService.createAccount(new Account( "user2", "pass2", "user2@example.com", ZonedDateTime.now()));
+        // accountService.createAccount(new Account( "user3", "pass3", "user3@example.com", ZonedDateTime.now()));
         
         // TweetService tweetService = injector.getInstance(TweetService.class);
         // tweetService.createTweet(new Tweet(2, 1, "Hello World", ZonedDateTime.now(),null));
@@ -29,20 +29,10 @@ public class App {
         // tweetService.createTweet(new Tweet(6, 2, "Tweet Tweet", ZonedDateTime.now(),3));
         // tweetService.createTweet(new Tweet(7, 3, "Last Tweet", ZonedDateTime.now(),null));
 
-        // TweetMedia tweetMedia = new TweetMedia();
-        // tweetMedia.setMedia_type(TweetMedia.MediaType.IMAGE);
-        // tweetMedia.setMedia_url("http://example.com/image.jpg");
-        // tweetMedia.setTid(1);
 
-        // TweetMedia tweetMedia2 = new TweetMedia(2, TweetMedia.MediaType.VIDEO, "http://example.com/video.mp4", 2);
-
-        // TweetMediaService tweetMediaService = injector.getInstance(TweetMediaService.class);
-        // tweetMediaService.createTweetMedia(tweetMedia);
-        // tweetMediaService.createTweetMedia(tweetMedia2);
-
-        System.out.println(accountService.getAccount(1));
-        System.out.println(accountService.getAccountByUsername("user2"));
-        accountService.updateAccount(new Account( "user3_updated", "pass3_updated", "user3_updated@example.com", ZonedDateTime.now()));
+        // System.out.println(accountService.getAccount(1));
+        // System.out.println(accountService.getAccountByUsername("user2"));
+       // accountService.updateAccount(2,"newuser2", "newpass2", "newuser2@example.com");
 
        // accountService.deleteAccount(2);
 
