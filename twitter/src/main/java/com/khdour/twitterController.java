@@ -83,7 +83,7 @@ public class twitterController {
         app.get("/user/{username}", ctx -> {
             String userParam = ctx.pathParam("username");
             String name;
-            if(userParam.isEmpty()) {
+            if(userParam.equals("myProfile")) {
                 if(ctx.sessionAttribute("currentUser") != null) {
                     Account currentUser = ctx.sessionAttribute("currentUser");
                     name = currentUser.getUsername();
@@ -144,12 +144,13 @@ public class twitterController {
         });
 
         app.post("/login", ctx -> {
-            String username = ctx.formParam("username");
+            String usernameOrEmail = ctx.formParam("username");
             String password = ctx.formParam("password");
 
-            Account account = accountService.getAccountByUsername(username);
-            if (account != null && account.getPassword().equals(password)) {
-                ctx.sessionAttribute("currentUser", account);
+            Account accountByUsername = accountService.getAccountByUsername(usernameOrEmail);
+            Account accountByEmail = accountService.getAccountByEmail(usernameOrEmail);
+            if ((accountByUsername != null && accountByUsername.getPassword().equals(password)) || (accountByEmail != null && accountByEmail.getPassword().equals(password))) {
+                ctx.sessionAttribute("currentUser", accountByUsername != null ? accountByUsername : accountByEmail);
                 // ctx.redirect("/users/username?name=" + username);
                 ctx.redirect("/home.html");
             } else {
