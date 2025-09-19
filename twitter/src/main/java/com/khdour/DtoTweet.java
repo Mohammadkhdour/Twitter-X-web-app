@@ -12,4 +12,5 @@ public class DtoTweet {
     private List<TweetMedia> medias;
     private Account account;
     private DtoTweet reTweeted;
+    private int likeCount;
 }

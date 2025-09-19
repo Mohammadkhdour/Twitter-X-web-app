@@ -149,10 +149,10 @@
                             <a href="#" class="card-link">Another link</a>
                         </div>
                         <div class="btn-group">
-                            <button class="btn btn-sm btn-outline-secondary">Like</button>
+                            <button class="btn btn-sm btn-outline-secondary"><span id="likeCount">0</span> Like</button>
                             <button class="btn btn-sm btn-outline-secondary" hx-get="/tweet/retweetPreview"
                                 hx-target="#retweetPreview" hx-swap="innerHTML" data-bs-toggle="modal"
-                                data-bs-target="#myModal"
+                                data-bs-target="#myModal" hx-vals="{'likeCount': document.getElementById('likeCount').innerText}"
                                 hx-on::after-request="console.log('Retweet preview loaded');">Retweet</button>
                             <button class="btn btn-sm btn-outline-secondary">Reply</button>
                         </div>
@@ -171,11 +171,12 @@
                             <a href="#" class="card-link">Another link</a>
                         </div>
                         <div class="btn-group">
-                            <button class="btn btn-sm btn-outline-secondary" hx-post="/tweets/like"
+                            <button class="btn btn-sm btn-outline-secondary" hx-post="/tweet/1/like" hx-target="this"
+                                hx-swap="outerHTML"
                                 hx-on::after-request="toggleLikeButton(this);">Like</button>
-                            <button class="btn btn-sm btn-outline-secondary" hx-post="/tweets/retweet"
+                            <button class="btn btn-sm btn-outline-secondary" hx-post="/tweet/retweet"
                                 hx-target="this">Retweet</button>
-                            <button class="btn btn-sm btn-outline-secondary" hx-post="/tweets/reply"
+                            <button class="btn btn-sm btn-outline-secondary" hx-post="/tweet/reply"
                                 hx-target="this">Reply</button>
                         </div>
                     </div>

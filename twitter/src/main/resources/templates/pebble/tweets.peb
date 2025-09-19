@@ -42,7 +42,7 @@
 			</div>
 		</div>
 		<div class="btn-group">
-			<button class="btn btn-sm btn-outline-secondary" hx-post="/tweets/like" hx-on::after-request="toggleLikeButton(this);">Like</button>
+			<button class="btn btn-sm btn-outline-secondary" hx-post="/tweet/{{tweetCard.tweet.getTid()}}/like" hx-on::after-request="toggleLikeButton(this);" hx-target="find .likeCount" hx-swap="innerHTML"><span class="likeCount">{{tweetCard.likeCount}}</span> Like</button>
 			<button class="btn btn-sm btn-outline-secondary" hx-get="/tweet/retweetPreview/{{tweetCard.tweet.getTid()}}" hx-target="#retweetPreview" hx-swap="innerHTML" data-bs-toggle="modal" data-bs-target="#myModal">Retweet</button>
 			<button class="btn btn-sm btn-outline-secondary">Reply</button>
 		</div>
