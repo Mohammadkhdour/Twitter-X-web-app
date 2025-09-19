@@ -22,30 +22,30 @@
 					{% endif %}
 
 					{% if tweetCard.reTweeted is not null%}
-					<div class="card tweet border-4 my-3">
-						<div class="card-body">
-							<div class="card-title">
-								<h4>
-									<i class="bi bi-person-circle pe-1"></i>
-									<a class="link-secondary text-decoration-none" hx-get="/user/{{tweetCard.reTweeted.account.getUsername()}}" hx-target="#mainPage" hx-swap="innerHTML show:top" hx-push-url="true">{{tweetCard.reTweeted.account.getUsername()}}</a>
-								</h4>
-								<p class="text-muted small">{{tweetCard.reTweeted.tweet.getCreatedAtAsString()}}</p>
-							</div>
-							<p class="card-text">{{tweetCard.reTweeted.tweet.getContent()}}</p>
-							{% for media in tweetCard.reTweeted.medias %}
-								<img src="{{media.getMedia_url()}}" class="img-fluid card-img-bottom postImage" alt="media">
-							{% endfor %}
+						<div class="card tweet border-4 my-3">
+							<div class="card-body">
+								<div class="card-title">
+									<h4>
+										<i class="bi bi-person-circle pe-1"></i>
+										<a class="link-secondary text-decoration-none" hx-get="/user/{{tweetCard.reTweeted.account.getUsername()}}" hx-target="#mainPage" hx-swap="innerHTML show:top" hx-push-url="true">{{tweetCard.reTweeted.account.getUsername()}}</a>
+									</h4>
+									<p class="text-muted small">{{tweetCard.reTweeted.tweet.getCreatedAtAsString()}}</p>
+								</div>
+								<p class="card-text">{{tweetCard.reTweeted.tweet.getContent()}}</p>
+								{% for media in tweetCard.reTweeted.medias %}
+									<img src="{{media.getMedia_url()}}" class="img-fluid card-img-bottom postImage" alt="media">
+								{% endfor %}
 
+							</div>
 						</div>
-					</div>
-				{% endif %}
+					{% endif %}
 
 				</div>
 			</div>
 
 			<div class="btn-group">
-				<button class="btn btn-sm btn-outline-secondary">Like</button>
-				<button class="btn btn-sm btn-outline-secondary">Retweet</button>
+				<button class="btn btn-sm btn-outline-secondary" hx-post="/tweets/like" hx-on::after-request="toggleLikeButton(this);">Like</button>
+				<button class="btn btn-sm btn-outline-secondary" hx-get="/tweet/retweetPreview/{{tweetCard.tweet.getTid()}}" hx-target="#retweetPreview" hx-swap="innerHTML" data-bs-toggle="modal" data-bs-target="#myModal">Retweet</button>
 				<button class="btn btn-sm btn-outline-secondary">Reply</button>
 			</div>
 		</div>

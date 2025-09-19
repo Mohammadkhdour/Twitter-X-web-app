@@ -18,3 +18,8 @@
   label.textContent = newTheme === "light" ? "Light Mode" : "Dark Mode";
   document.documentElement.setAttribute("data-bs-theme", newTheme);
 }
+
+function toggleLikeButton(button) {
+button.classList.toggle('btn-outline-secondary');
+  button.classList.toggle('btn-primary');
+}

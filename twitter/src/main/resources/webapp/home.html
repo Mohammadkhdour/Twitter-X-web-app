@@ -24,6 +24,26 @@
 
 
 <body class="">
+
+<!-- Modal for Retweet Preview -->
+    <div id="myModal" class="modal fade">
+        <div class="modal-dialog modal-lg modal-dialog-centered" id="tweetPreview">
+            <div class="modal-content">
+
+                <!-- Modal Header -->
+                <div class="modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- Modal body -->
+                <div class="modal-body">
+                    <div id="retweetPreview"></div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    
     <div class="container-fluid">
         <div class="row flex-nowrap mt-4 justify-content-center">
 
@@ -45,7 +65,8 @@
 
                     <!--profile view-->
                     <li class="list-group-item">
-                        <a hx-get="/user/myProfile" hx-swap="innerHTML" hx-target="#mainPage" class="list-group-item-action">
+                        <a hx-get="/user/myProfile" hx-swap="innerHTML" hx-target="#mainPage"
+                            class="list-group-item-action">
                             <i class="bi bi-person fs-4"></i>
                             <span class="ms-2 d-none d-lg-inline">Profile</span>
                         </a>
@@ -90,12 +111,10 @@
                         <div id="mediaPreview" class="mt-2"></div>
                         <!-- Action buttons -->
                         <div class="d-flex justify-content-start align-items-center mt-2 gap-1">
-                            <button type="button" class="btn btn-light"
-                                onclick="document.getElementById('mediaInput').click()">
+                            <button type="button" class="btn" onclick="document.getElementById('mediaInput').click()">
                                 <i class="bi bi-image"></i>
                             </button>
-                            <button type="button" class="btn btn-light"
-                                onclick="document.getElementById('fileInput').click()"><i
+                            <button type="button" class="btn" onclick="document.getElementById('fileInput').click()"><i
                                     class="bi bi-paperclip"></i></button>
                         </div>
                         <input type="file" name="file" id="fileInput" accept=".pdf" style="display:none;"
@@ -117,30 +136,13 @@
                     <!-- <div hx-get="/posts" hx-target="this" hx-swap="innerHTML" hx-trigger="load" hx-indicator="#divloading">
                 </div> -->
                     <div id="newTweet"></div>
-                    <!--<div id="retweetPreview"></div>-->
-                    <div id="myModal" class="modal fade">
-                        <div class="modal-dialog modal-lg modal-dialog-centered" id="tweetPreview">
-                            <div class="modal-content">
-
-                                <!-- Modal Header -->
-                                <div class="modal-header">
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                </div>
-
-                                <!-- Modal body -->
-                                <div class="modal-body">
-                                    <div id="retweetPreview"></div>
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
 
                     <div class="card border-4 my-3">
                         <div class="card-body tweet">
                             <h4 class="card-title" hx-get="/user/{{name}}" hx-target="#mainPage" hx-swap="innerHTML"
                                 hx-push-url="true"><i class="bi bi-person-circle pe-1"></i>
                                 <a class="link-secondary text-decoration-none">username</a>
+                                <button class="btn btn-sm btn-close float-end"></button>
                             </h4>
                             <p class="card-text">Some example text. Some example text.</p>
                             <a href="#" class="card-link">Card link</a>
@@ -151,7 +153,7 @@
                             <button class="btn btn-sm btn-outline-secondary" hx-get="/tweet/retweetPreview"
                                 hx-target="#retweetPreview" hx-swap="innerHTML" data-bs-toggle="modal"
                                 data-bs-target="#myModal"
-                                hx-on::afterRequest="console.log('Retweet preview loaded');">Retweet</button>
+                                hx-on::after-request="console.log('Retweet preview loaded');">Retweet</button>
                             <button class="btn btn-sm btn-outline-secondary">Reply</button>
                         </div>
                     </div>
@@ -170,8 +172,7 @@
                         </div>
                         <div class="btn-group">
                             <button class="btn btn-sm btn-outline-secondary" hx-post="/tweets/like"
-                                hx-on::after-request="this.classList.toggle('btn-outline-secondary'); 
-                                               this.classList.toggle('btn-primary');">Like</button>
+                                hx-on::after-request="toggleLikeButton(this);">Like</button>
                             <button class="btn btn-sm btn-outline-secondary" hx-post="/tweets/retweet"
                                 hx-target="this">Retweet</button>
                             <button class="btn btn-sm btn-outline-secondary" hx-post="/tweets/reply"
@@ -212,7 +213,8 @@
             <div class="col-auto sidebar d-sm-flex flex-column align-items-start border-start py-3">
                 <div class="mb-3 sticky-top" style="top: 20px;">
                     <div class="form-check form-switch mb-3">
-                        <input class="form-check-input" type="checkbox" role="switch" id="themeSwitch" onclick="toggleTheme()">
+                        <input class="form-check-input" type="checkbox" role="switch" id="themeSwitch"
+                            onclick="toggleTheme()">
                         <label class="form-check-label" for="themeSwitch">Dark Mode</label>
                     </div>
                     <input type="text" id="searchBox" name="username" class="form-control mb-3 d-lg-inline"

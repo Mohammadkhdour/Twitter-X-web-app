@@ -41,4 +41,10 @@ public class twitterModule extends AbstractModule {
         return jdbi.onDemand(DaoTweetImage.class);
     }
 
+    @Singleton
+    @Provides
+    public DaoTweetLike provideDaoLike(Jdbi jdbi) {
+        return jdbi.onDemand(DaoTweetLike.class);
+    }
+
 }
