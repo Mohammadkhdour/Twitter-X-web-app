@@ -11,9 +11,9 @@ create table tweet (
     content varchar(280) not null,
     Aid int,
     created_at timestamp default current_timestamp,
-    foreign key (Aid) references account(Aid),
+    foreign key (Aid) references account(Aid) on delete cascade on update cascade,
     reTweetId int,
-    foreign key (reTweetId) references tweet(Tid)
+    foreign key (reTweetId) references tweet(Tid) on delete set null on update cascade
 );
 
 create table tweet_media (
@@ -21,7 +21,7 @@ create table tweet_media (
     media_type enum('image', 'video', 'audio', 'file') not null,
     media_url varchar(255) not null,
     Tid int,
-    foreign key (Tid) references tweet(Tid)
+    foreign key (Tid) references tweet(Tid) on delete cascade on update cascade
 );
 
 create table tweetMedia (

@@ -55,6 +55,7 @@ public class twitterController {
                 ctx.html("No more tweets");
                 return;
             }
+            Account currentUser = ctx.sessionAttribute("currentUser");
 
             Thread.sleep(1000); // 1 second delay
             Map<String, Object> context = new HashMap<>();
@@ -74,6 +75,7 @@ public class twitterController {
                         accountService.getAccountByUsername(username), reTweeted);
                 dtoTweets.add(dtoTweet);
             }
+            context.put("currentUser", currentUser);
             context.put("tweets", dtoTweets);
             page++;
             context.put("nextPage", page);
@@ -87,9 +89,9 @@ public class twitterController {
         app.get("/user/{username}", ctx -> {
             String userParam = ctx.pathParam("username");
             String name;
+            Account currentUser = ctx.sessionAttribute("currentUser");
             if (userParam.equals("myProfile")) {
                 if (ctx.sessionAttribute("currentUser") != null) {
-                    Account currentUser = ctx.sessionAttribute("currentUser");
                     name = currentUser.getUsername();
                 } else {
                     ctx.status(400);
@@ -118,10 +120,31 @@ public class twitterController {
             }
             context.put("username", name);
             context.put("tweets", dtoTweets);
+            context.put("currentUser", currentUser);
             pebbleController pebble = new pebbleController("templates/pebble/userProfile.peb");
             String output = pebble.render(context);
             ctx.status(200);
             ctx.html(output);
+        });
+
+        app.delete("/tweet/{id}", ctx -> {
+            int tweetId = Integer.parseInt(ctx.pathParam("id"));
+            Account currentUser = ctx.sessionAttribute("currentUser");
+            if (currentUser == null) {
+                ctx.status(401).html("Please log in to delete a tweet.");
+                return;
+            }
+            Tweet tweet = tweetService.getTweetById(tweetId);
+            if (tweet == null) {
+                ctx.status(404).html("Tweet not found.");
+                return;
+            }
+            if (tweet.getAid() != currentUser.getAid()) {
+                ctx.status(403).html("You are not authorized to delete this tweet.");
+                return;
+            }
+            tweetService.deleteTweet(tweetId);
+            ctx.status(200);
         });
 
         app.get("/searchAccount", ctx -> {
