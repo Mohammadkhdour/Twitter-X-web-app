@@ -24,16 +24,18 @@ public class twitterController {
     private TweetMediaService tweetMediaService;
     private TweetImageService tweetImageService;
     private TweetLikeService tweetLikeService;
+    private CommentService commentService;
 
     @Inject
     public twitterController(AccountService accountService, TweetService tweetService,
             TweetMediaService tweetMediaService, TweetImageService tweetImageService,
-            TweetLikeService tweetLikeService) {
+            TweetLikeService tweetLikeService, CommentService commentService) {
         this.accountService = accountService;
         this.tweetService = tweetService;
         this.tweetMediaService = tweetMediaService;
         this.tweetImageService = tweetImageService;
         this.tweetLikeService = tweetLikeService;
+        this.commentService = commentService;
     }
 
     public void registerRoutes() {
@@ -260,7 +262,6 @@ public class twitterController {
             Account newAccount = new Account(username, password, email, null);
             accountService.createAccount(newAccount);
             ctx.sessionAttribute("currentUser", newAccount);
-            // ctx.redirect("/users/username?name=" + username);
             ctx.redirect("/home.html");
         });
 
@@ -406,6 +407,51 @@ public class twitterController {
             context.put("DtoTweet", dtoTweet);
             pebbleController template = new pebbleController("templates/pebble/newPost.peb");
             ctx.status(201).html(template.render(context));
+
+        });
+
+        app.get("/tweet/replyPreview", ctx -> {
+            int tweetId = Integer.parseInt(ctx.queryParam("tweetId"));
+            Account currentUser = ctx.sessionAttribute("currentUser");
+            if (currentUser == null) {
+                ctx.status(401).html("Please log in to post a tweet.");
+                return;
+            }
+            Map<String, Object> context = new HashMap<>();
+            DtoTweetLike dtoTweetLike = new DtoTweetLike(
+                tweetLikeService.likeCount(tweetId),
+                tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweetId)
+            );
+            DtoTweet dtoTweet = new DtoTweet(tweetService.getTweetById(tweetId),
+                    tweetMediaService.getTweetMediaByTweetId(tweetId), accountService.getAccountByTweetId(tweetId),
+                    null, dtoTweetLike);
+            context.put("dtoTweet", dtoTweet);
+            context.put("currentUser", currentUser);
+            context.put("comments", commentService.getCommentsByTweetId(tweetId));
+            pebbleController template = new pebbleController("templates/pebble/commentView.peb");
+            ctx.status(200).html(template.render(context));
+        });
+
+        app.get("/tweet/showComments", ctx -> {
+            int tweetId = Integer.parseInt(ctx.queryParam("tweetId"));
+            Account currentUser = ctx.sessionAttribute("currentUser");
+            if (currentUser == null) {
+                ctx.status(401).html("Please log in to post a tweet.");
+                return;
+            }
+            Map<String, Object> context = new HashMap<>();
+            DtoTweetLike dtoTweetLike = new DtoTweetLike(
+                tweetLikeService.likeCount(tweetId),
+                tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweetId)
+            );
+            DtoTweet dtoTweet = new DtoTweet(tweetService.getTweetById(tweetId),
+                    tweetMediaService.getTweetMediaByTweetId(tweetId), accountService.getAccountByTweetId(tweetId),
+                    null, dtoTweetLike);
+            context.put("dtoTweet", dtoTweet);
+            context.put("currentUser", currentUser);
+            context.put("comments", commentService.getCommentsByTweetId(tweetId));
+            pebbleController template = new pebbleController("templates/pebble/commentView.peb");
+            ctx.status(200).html(template.render(context));
 
         });
 

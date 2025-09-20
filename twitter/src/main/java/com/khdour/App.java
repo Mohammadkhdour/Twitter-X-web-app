@@ -38,6 +38,14 @@ public class App {
 
     // //     accountService.getAllAccounts().forEach(acc -> System.out.println("print account:"+acc));
 
+//    CommentService commentService = injector.getInstance(CommentService.class);
+//    commentService.createComment(new Comment(1,2,1,null,"Nice tweet!",ZonedDateTime.now()));
+//    commentService.createComment(new Comment(2,3,1,null,"I agree!",ZonedDateTime.now()));
+//    commentService.createComment(new Comment(3,1,2,null,"Interesting point.",ZonedDateTime.now()));
+//    commentService.createComment(new Comment(4,2,3,null,"Thanks for sharing.",ZonedDateTime.now()));
+//    commentService.createComment(new Comment(5,1,3,null,"Great read!",ZonedDateTime.now()));
+//    commentService.createComment(new Comment(6,3,2,null,"Well said.",ZonedDateTime.now()));
+
         twitterController twitterController = injector.getInstance(twitterController.class);
         twitterController.registerRoutes();
 

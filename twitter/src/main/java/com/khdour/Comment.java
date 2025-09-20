@@ -2,17 +2,19 @@ package com.khdour;
 
 import java.time.ZonedDateTime;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
-public class comment {
+@NoArgsConstructor
+@AllArgsConstructor
+public class Comment {
     private int Cid;
     private int Aid;
     private int Tid;
-    private int parentCid;
-    private ZonedDateTime created_at;
-    private int numReplies;
-    private int numLikes;
+    private Integer parentCid;
     private String content;
+    private ZonedDateTime created_at;
 
 }

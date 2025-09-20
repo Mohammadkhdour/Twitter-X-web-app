@@ -1,5 +1,5 @@
 {% macro postView(tweetCard) %}
-	<div class="card tweet border-4 my-3">
+	<div class="card tweet border-4 my-3" hx-get="/tweet/showComments?tweetId={{tweetCard.tweet.getTid()}}" hx-target="#mainPage" hx-swap="innerHTML" hx-push-url="true" hx-trigger="click consume">
 		<div class="card-body">
 			<div class="card-title">
 				{# {% if tweetCard.account.getUsername() == currentUser.getUsername() %} #}
@@ -22,7 +22,7 @@
 				{% endif %}
 
 				{% if tweetCard.reTweeted is not null%}
-					<div class="card tweet border-4 my-3">
+					<div class="card tweet border-4 my-3" hx-get="/tweet/showComments?tweetId={{tweetCard.reTweeted.tweet.getTid()}}" hx-target="#mainPage" hx-swap="innerHTML" hx-push-url="true" hx-trigger="click consume" hx-disabled-elt="previous .tweet">
 						<div class="card-body">
 							<div class="card-title">
 								<h4>
@@ -42,11 +42,11 @@
 			</div>
 		</div>
 		<div class="btn-group">
-			<button class="btn btn-sm {{ (tweetCard.tweetLike is not null and tweetCard.tweetLike.liked) ? 'btn-primary' : 'btn-outline-secondary' }}" hx-post="/tweet/{{tweetCard.tweet.getTid()}}/like" hx-on::after-request="toggleLikeButton(this);" hx-target="find .likeCount" hx-swap="innerHTML">
+			<button class="btn btn-sm {{ (tweetCard.tweetLike is not null and tweetCard.tweetLike.liked) ? 'btn-primary' : 'btn-outline-secondary' }}" hx-post="/tweet/{{tweetCard.tweet.getTid()}}/like" hx-on::after-request="toggleLikeButton(this);" hx-target="find .likeCount" hx-swap="innerHTML" hx-trigger="click consume">
 				<span class="likeCount">{{tweetCard.tweetLike.likeCount}}</span>
 				Like</button>
-			<button class="btn btn-sm btn-outline-secondary" hx-get="/tweet/retweetPreview/{{tweetCard.tweet.getTid()}}" hx-target="#retweetPreview" hx-swap="innerHTML" data-bs-toggle="modal" data-bs-target="#myModal">Retweet</button>
-			<button class="btn btn-sm btn-outline-secondary">Reply</button>
+			<button class="btn btn-sm btn-outline-secondary" hx-get="/tweet/retweetPreview/{{tweetCard.tweet.getTid()}}" hx-target="#retweetPreview" hx-swap="innerHTML" hx-trigger="click consume" data-bs-toggle="modal" data-bs-target="#myModal">Retweet</button>
+			<button class="btn btn-sm btn-outline-secondary" hx-get="/tweet/replyPreview?tweetId={{tweetCard.tweet.getTid()}}" hx-target="#mainPage" hx-swap="innerHTML" hx-trigger="click consume" hx-push-url="true">Reply</button>
 		</div>
 	</div>
 

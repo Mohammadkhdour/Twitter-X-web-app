@@ -1,0 +1,14 @@
+{% import "templates/pebble/postTemplate.peb" as post %}
+{{post.postView(dtoTweet)}}
+<div class="mt-2 border-top pt-2">
+    <h5>Comments</h5>
+    {% for comment in comments %}
+        <div class="mb-2">
+            <strong>{{ comment.Aid }}</strong> <!-- Assuming Aid is the author's identifier -->
+            <span class="text-muted"> - {{ comment.created_at | date("MMM dd, yyyy HH:mm") }}</span>
+            <p>{{ comment.content }}</p>
+        </div>
+    {% else %}
+        <p>No comments yet.</p>
+    {% endfor %}
+</div>

@@ -47,4 +47,10 @@ public class twitterModule extends AbstractModule {
         return jdbi.onDemand(DaoTweetLike.class);
     }
 
+    @Singleton
+    @Provides
+    public DaoComment provideDaoComment(Jdbi jdbi){
+        return jdbi.onDemand(DaoComment.class);
+    }
+
 }

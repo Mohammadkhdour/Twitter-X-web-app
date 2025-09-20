@@ -29,7 +29,7 @@
 
 <!-- Modal footer -->
 <div class="modal-footer">
-	<button id="retweetButton" type="button" class="btn btn-primary disabled" data-bs-dismiss="modal" hx-post="/tweet/retweet/{{dtoTweet.tweet.getTid()}}" hx-include="#retweetComment" hx-target="#newTweet" hx-swap="innerHTML show:top scroll:top" hx-on:click = "if (!document.querySelector('#retweetComment').value) { alert('Please enter a comment');}">Retweet</button>
+	<button id="retweetButton" type="button" class="btn btn-primary disabled" data-bs-dismiss="modal" hx-post="/tweet/retweet/{{dtoTweet.tweet.getTid()}}" hx-include="#retweetComment" hx-on:click = "if (!document.querySelector('#retweetComment').value) { alert('Please enter a comment');}">Retweet</button>
 </div>
 
 {# <div id="myModal" class="modal fade">
