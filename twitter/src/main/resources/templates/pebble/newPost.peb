@@ -1,0 +1,2 @@
+{% import "templates/pebble/postTemplate.peb"  as post %}
+{{post.postView(DtoTweet)}}
