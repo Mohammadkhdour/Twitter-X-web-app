@@ -23,7 +23,7 @@
 </head>
 
 
-<body class="">
+<body class="" hx-history-elt="true">
 
 <!-- Modal for Retweet Preview -->
     <div id="myModal" class="modal fade">
@@ -129,7 +129,7 @@
 
                 </div>
 
-                <div id="feed" class="bg-primary bg-opacity-10 border rounded-3 m-3 p-3">
+                <div id="feed" class="bg-primary bg-opacity-10 border rounded-3 m-3 p-3" hx-get="/tweets" hx-trigger="load" hx-target="#tweet-list" hx-swap="innerHTML">
                     <h4 class="p-3">Feed</h4>
                     <div class="border-top"></div>
 

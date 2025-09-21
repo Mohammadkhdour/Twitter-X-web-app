@@ -31,7 +31,9 @@
 <div class="modal-footer">
 	<button id="retweetButton" type="button" class="btn btn-primary disabled" data-bs-dismiss="modal" hx-post="/tweet/retweet/{{dtoTweet.tweet.getTid()}}" hx-target="#newTweet" hx-include="#retweetComment"
    hx-on:click = "if (!document.querySelector('#retweetComment').value) { alert('Please enter a comment');} 
-   else { htmx.ajax('POST', '/tweet/retweetCount/{{dtoTweet.tweet.getTid()}}', '#tweet-{{dtoTweet.tweet.getTid()}} .retweetCount')}">Retweet</button>
+   else { htmx.ajax('POST', '/tweet/retweetCount/{{dtoTweet.tweet.getTid()}}', '#tweet-{{dtoTweet.tweet.getTid()}} .retweetCount');}
+   if (document.querySelector('#newTweet')) { htmx.ajax('POST', '/tweet/retweet/{{dtoTweet.tweet.getTid()}}', { target: '#newTweet', swap: 'innerHTML', include: '#retweetComment' }); }
+   else { htmx.ajax('POST', '/tweet/retweet/{{dtoTweet.tweet.getTid()}}', { include: '#retweetComment' }); }">Retweet</button>
 </div>
 
 {# <div id="myModal" class="modal fade">

@@ -70,28 +70,34 @@ public class twitterController {
             for (Tweet tweet : tweetService.getTweetsPage(page)) {
                 String username = tweetService.getUsernameForTweet(tweet.getTid());
                 if (tweet.getReTweetId() == null) {
-                    DtoTweetLike dtoTweetLike = new DtoTweetLike(
+                    DtoTweetResponse dtoTweetResponse = new DtoTweetResponse(
+                        tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweet.getTid()),
                         tweetLikeService.likeCount(tweet.getTid()),
-                        tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweet.getTid())
+                        commentService.commentCount(tweet.getTid()),
+                        tweetService.retweetCount(tweet.getTid())
                     );
                     DtoTweet dtoTweet = new DtoTweet(tweet, tweetMediaService.getTweetMediaByTweetId(tweet.getTid()),
-                            accountService.getAccountByUsername(username), null, dtoTweetLike);
+                            accountService.getAccountByUsername(username), null, dtoTweetResponse);
                     dtoTweets.add(dtoTweet);
                     continue;
                 }
-                DtoTweetLike dtoRetweetLike = new DtoTweetLike(
+                DtoTweetResponse dtoRetweetLike = new DtoTweetResponse(
+                    tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweet.getReTweetId()),
                     tweetLikeService.likeCount(tweet.getReTweetId()),
-                    tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweet.getReTweetId())
+                    commentService.commentCount(tweet.getReTweetId()),
+                    tweetService.retweetCount(tweet.getReTweetId())
                 );
                 DtoTweet reTweeted = new DtoTweet(tweetService.getTweetById(tweet.getReTweetId()),
                         tweetMediaService.getTweetMediaByTweetId(tweet.getReTweetId()),
                         accountService.getAccountByTweetId(tweet.getReTweetId()), null, dtoRetweetLike);
-                DtoTweetLike dtoTweetLike = new DtoTweetLike(
+                DtoTweetResponse dtoTweetResponse = new DtoTweetResponse(
+                    tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweet.getTid()),
                     tweetLikeService.likeCount(tweet.getTid()),
-                    tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweet.getTid())
+                    commentService.commentCount(tweet.getTid()),
+                    tweetService.retweetCount(tweet.getTid())
                 );
                 DtoTweet dtoTweet = new DtoTweet(tweet, tweetMediaService.getTweetMediaByTweetId(tweet.getTid()),
-                        accountService.getAccountByUsername(username), reTweeted, dtoTweetLike);
+                        accountService.getAccountByUsername(username), reTweeted, dtoTweetResponse);
                 dtoTweets.add(dtoTweet);
             }
             context.put("currentUser", currentUser);
@@ -125,26 +131,32 @@ public class twitterController {
             List<DtoTweet> dtoTweets = new ArrayList<>();
             for (Tweet tweet : tweetService.getTweetsByUsername(name)) {
                 if (tweet.getReTweetId() == null) {
-                    DtoTweetLike dtoTweetLike = new DtoTweetLike(
+                    DtoTweetResponse dtoTweetResponse = new DtoTweetResponse(
+                        tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweet.getTid()),
                         tweetLikeService.likeCount(tweet.getTid()),
-                        tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweet.getTid())
+                        commentService.commentCount(tweet.getTid()),
+                        tweetService.retweetCount(tweet.getTid())
                     );
                     DtoTweet dtoTweet = new DtoTweet(tweet, tweetMediaService.getTweetMediaByTweetId(tweet.getTid()),
-                            accountService.getAccountByUsername(name), null, dtoTweetLike);
+                            accountService.getAccountByUsername(name), null, dtoTweetResponse);
                     dtoTweets.add(dtoTweet);
                     continue;
                 }
-                DtoTweetLike dtoReTweetedLike = new DtoTweetLike(
+                DtoTweetResponse dtoReTweetedLike = new DtoTweetResponse(
+                    tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweet.getReTweetId()),
                     tweetLikeService.likeCount(tweet.getReTweetId()),
-                    tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweet.getReTweetId())
+                    commentService.commentCount(tweet.getReTweetId()),
+                    tweetService.retweetCount(tweet.getReTweetId())
                 );
                 DtoTweet reTweeted = new DtoTweet(tweetService.getTweetById(tweet.getReTweetId()),
                         tweetMediaService.getTweetMediaByTweetId(tweet.getReTweetId()),
                         accountService.getAccountByTweetId(tweet.getReTweetId()), null, dtoReTweetedLike);
                 DtoTweet dtoTweet = new DtoTweet(tweet, tweetMediaService.getTweetMediaByTweetId(tweet.getTid()),
-                        accountService.getAccountByUsername(name), reTweeted, new DtoTweetLike(
+                        accountService.getAccountByUsername(name), reTweeted, new DtoTweetResponse(
+                            tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweet.getTid()),
                             tweetLikeService.likeCount(tweet.getTid()),
-                            tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweet.getTid())
+                            commentService.commentCount(tweet.getTid()),
+                            tweetService.retweetCount(tweet.getTid())
                         ));
                 dtoTweets.add(dtoTweet);
             }
@@ -346,7 +358,7 @@ public class twitterController {
 
             });
             Map<String, Object> context = new HashMap<>();
-            DtoTweet dtoTweet = new DtoTweet(newTweet, tweetMedias, currentUser, null, new DtoTweetLike());
+            DtoTweet dtoTweet = new DtoTweet(newTweet, tweetMedias, currentUser, null, new DtoTweetResponse());
             context.put("DtoTweet", dtoTweet);
             pebbleController template = new pebbleController("templates/pebble/newPost.peb");
             ctx.status(201).html(template.render(context));
@@ -360,13 +372,15 @@ public class twitterController {
                 return;
             }
             Map<String, Object> context = new HashMap<>();
-            DtoTweetLike dtoTweetLike = new DtoTweetLike(
+            DtoTweetResponse dtoTweetResponse = new DtoTweetResponse(
+                tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweetId),
                 tweetLikeService.likeCount(tweetId),
-                tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweetId)
+                commentService.commentCount(tweetId),
+                tweetService.retweetCount(tweetId)
             );
             DtoTweet dtoTweet = new DtoTweet(tweetService.getTweetById(tweetId),
                     tweetMediaService.getTweetMediaByTweetId(tweetId), accountService.getAccountByTweetId(tweetId),
-                    null, dtoTweetLike);
+                    null, dtoTweetResponse);
             context.put("dtoTweet", dtoTweet);
             context.put("currentUser", currentUser);
             pebbleController template = new pebbleController("templates/pebble/retweetPreview.peb");
@@ -399,11 +413,11 @@ public class twitterController {
             tweetService.createTweet(newTweet);
 
             Map<String, Object> context = new HashMap<>();
-            DtoTweetLike dtoRetweetLike = new DtoTweetLike(tweetLikeService.likeCount(reTweetId), tweetLikeService.hasUserLikedTweet(reTweetId, currentUser.getAid()));
+            DtoTweetResponse dtoRetweetLike = new DtoTweetResponse(tweetLikeService.hasUserLikedTweet(reTweetId, currentUser.getAid()), tweetLikeService.likeCount(reTweetId), commentService.commentCount(reTweetId), tweetService.retweetCount(reTweetId));
             DtoTweet dtoRetweet = new DtoTweet(tweetService.getTweetById(reTweetId),
                     tweetMediaService.getTweetMediaByTweetId(reTweetId), accountService.getAccountByTweetId(reTweetId),
                     null, dtoRetweetLike);
-            DtoTweet dtoTweet = new DtoTweet(newTweet, null, currentUser, dtoRetweet, new DtoTweetLike());
+            DtoTweet dtoTweet = new DtoTweet(newTweet, null, currentUser, dtoRetweet, new DtoTweetResponse());
             context.put("DtoTweet", dtoTweet);
             pebbleController template = new pebbleController("templates/pebble/newPost.peb");
             ctx.status(201).html(template.render(context));
@@ -425,13 +439,15 @@ public class twitterController {
                 return;
             }
             Map<String, Object> context = new HashMap<>();
-            DtoTweetLike dtoTweetLike = new DtoTweetLike(
+            DtoTweetResponse dtoTweetResponse = new DtoTweetResponse(
+                tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweetId),
                 tweetLikeService.likeCount(tweetId),
-                tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweetId)
+                commentService.commentCount(tweetId),
+                tweetService.retweetCount(tweetId)
             );
             DtoTweet dtoTweet = new DtoTweet(tweetService.getTweetById(tweetId),
                     tweetMediaService.getTweetMediaByTweetId(tweetId), accountService.getAccountByTweetId(tweetId),
-                    null, dtoTweetLike);
+                    null, dtoTweetResponse);
             context.put("dtoTweet", dtoTweet);
             context.put("currentUser", currentUser);
             context.put("comments", commentService.getCommentsByTweetId(tweetId));
@@ -466,13 +482,13 @@ public class twitterController {
             return;
 
             // Map<String, Object> context = new HashMap<>();
-            // DtoTweetLike dtoTweetLike = new DtoTweetLike(
+            // dtoTweetResponse dtoTweetResponse = new dtoTweetResponse(
             //     tweetLikeService.likeCount(tweetId),
             //     tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweetId)
             // );
             // DtoTweet dtoTweet = new DtoTweet(tweetService.getTweetById(tweetId),
             //         tweetMediaService.getTweetMediaByTweetId(tweetId), accountService.getAccountByTweetId(tweetId),
-            //         null, dtoTweetLike);
+            //         null, dtoTweetResponse);
             // context.put("dtoTweet", dtoTweet);
             // context.put("currentUser", currentUser);
             // context.put("comments", commentService.getCommentsByTweetId(tweetId));
@@ -490,13 +506,22 @@ public class twitterController {
                 return;
             }
             Map<String, Object> context = new HashMap<>();
-            DtoTweetLike dtoTweetLike = new DtoTweetLike(
+            DtoTweetResponse dtoTweetResponse = new DtoTweetResponse(
+                tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweetId),
                 tweetLikeService.likeCount(tweetId),
-                tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweetId)
+                commentService.commentCount(tweetId),
+                tweetService.retweetCount(tweetId)
             );
+            Tweet tweet = tweetService.getTweetById(tweetId);
+            DtoTweet dtoRtweet = null;
+            if( tweet.getReTweetId() != null) {
+            dtoRtweet = new DtoTweet(tweetService.getTweetById(tweet.getReTweetId()),
+                    tweetMediaService.getTweetMediaByTweetId(tweet.getReTweetId()), accountService.getAccountByTweetId(tweet.getReTweetId()),
+                    null, null);
+            }
             DtoTweet dtoTweet = new DtoTweet(tweetService.getTweetById(tweetId),
                     tweetMediaService.getTweetMediaByTweetId(tweetId), accountService.getAccountByTweetId(tweetId),
-                    null, dtoTweetLike);
+                    dtoRtweet, dtoTweetResponse);
             context.put("dtoTweet", dtoTweet);
             context.put("currentUser", currentUser);
             context.put("comments", commentService.getCommentsByTweetId(tweetId));

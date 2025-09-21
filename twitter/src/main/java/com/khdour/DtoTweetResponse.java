@@ -7,7 +7,10 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class DtoTweetLike {
-    private int likeCount;
+public class DtoTweetResponse {
     private boolean isLiked;
+    private int likeCount;
+    private int commentCount;
+    private int retweetCount;
+
 }

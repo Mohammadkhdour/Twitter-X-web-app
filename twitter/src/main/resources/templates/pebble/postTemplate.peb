@@ -42,11 +42,13 @@
 			</div>
 		</div>
 		<div class="btn-group">
-			<button class="btn btn-sm {{ (tweetCard.tweetLike is not null and tweetCard.tweetLike.liked) ? 'btn-primary' : 'btn-outline-secondary' }}" hx-post="/tweet/{{tweetCard.tweet.getTid()}}/like" hx-on::after-request="toggleLikeButton(this);" hx-target="find .likeCount" hx-swap="innerHTML" hx-trigger="click consume" hx-push-url="false">
-				<span class="likeCount">{{tweetCard.tweetLike.likeCount}}</span>
+			<button class="btn btn-sm {{ (tweetCard.tweetResponse is not null and tweetCard.tweetResponse.liked) ? 'btn-primary' : 'btn-outline-secondary' }}" hx-post="/tweet/{{tweetCard.tweet.getTid()}}/like" hx-on::after-request="toggleLikeButton(this);" hx-target="find .likeCount" hx-swap="innerHTML" hx-trigger="click consume" hx-push-url="false">
+				<span class="likeCount">{{tweetCard.tweetResponse.likeCount}}</span>
 				Like</button>
-			<button class="btn btn-sm btn-outline-secondary" hx-get="/tweet/retweetPreview/{{tweetCard.tweet.getTid()}}" hx-target="#showPreview" hx-swap="innerHTML" hx-trigger="click consume" data-bs-toggle="modal" data-bs-target="#myModal" hx-push-url="false"><span class="retweetCount">0</span> Retweet</button>
-			<button class="btn btn-sm btn-outline-secondary" hx-get="/tweet/replyPreview/{{tweetCard.tweet.getTid()}}" hx-target="#showPreview" hx-swap="innerHTML" hx-trigger="click consume" data-bs-toggle="modal" data-bs-target="#myModal" hx-push-url="false"><span class="commentCount">0</span> Reply</button>
+			<button class="btn btn-sm btn-outline-secondary" hx-get="/tweet/retweetPreview/{{tweetCard.tweet.getTid()}}" hx-target="#showPreview" hx-swap="innerHTML" hx-trigger="click consume" data-bs-toggle="modal" data-bs-target="#myModal" hx-push-url="false">
+				<span class="retweetCount">{{tweetCard.tweetResponse.retweetCount}}</span> Retweet</button>
+			<button class="btn btn-sm btn-outline-secondary" hx-get="/tweet/replyPreview/{{tweetCard.tweet.getTid()}}" hx-target="#showPreview" hx-swap="innerHTML" hx-trigger="click consume" data-bs-toggle="modal" data-bs-target="#myModal" hx-push-url="false">
+      <span class="commentCount">{{tweetCard.tweetResponse.commentCount}}</span> Reply</button>
 		</div>
 	</div>
 

@@ -1,6 +1,7 @@
 {% import "templates/pebble/postTemplate.peb" as post %}
+<div class="comment-view">
 {{post.postView(dtoTweet)}}
-<div class="mt-2 border-top pt-2">
+<div class="mt-2 border-top pt-2 comment-section">
     <h5>Comments</h5>
     {% for comment in comments %}
         <div class="mb-2">
@@ -11,4 +12,5 @@
     {% else %}
         <p>No comments yet.</p>
     {% endfor %}
+</div>
 </div>
