@@ -24,5 +24,8 @@ public interface DaoComment {
 
     @SqlQuery("SELECT * FROM Comment WHERE Tid = :Tid order by created_at desc")
     public List<Comment> getCommentsByTweetId(@Bind("Tid") int Tid);
-    
+
+    @SqlQuery("SELECT COUNT(*) FROM Comment WHERE Tid = :Tid")
+    public int commentCount(@Bind("Tid") int Tid);
+
 }

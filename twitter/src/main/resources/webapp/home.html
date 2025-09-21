@@ -37,7 +37,7 @@
 
                 <!-- Modal body -->
                 <div class="modal-body">
-                    <div id="retweetPreview"></div>
+                    <div id="showPreview"></div>
 
                 </div>
             </div>
@@ -151,7 +151,7 @@
                         <div class="btn-group">
                             <button class="btn btn-sm btn-outline-secondary"><span id="likeCount">0</span> Like</button>
                             <button class="btn btn-sm btn-outline-secondary" hx-get="/tweet/retweetPreview"
-                                hx-target="#retweetPreview" hx-swap="innerHTML" data-bs-toggle="modal"
+                                hx-target="#showPreview" hx-swap="innerHTML" data-bs-toggle="modal"
                                 data-bs-target="#myModal" hx-vals="{'likeCount': document.getElementById('likeCount').innerText}"
                                 hx-on::after-request="console.log('Retweet preview loaded');">Retweet</button>
                             <button class="btn btn-sm btn-outline-secondary">Reply</button>
@@ -191,7 +191,7 @@
                         <div class="btn-group">
                             <button class="btn btn-sm btn-outline-secondary">Like</button>
                             <button class="btn btn-sm btn-outline-secondary" hx-post="/tweet/retweet"
-                                hx-target="#retweetPreview" hx-swap="innerHTML" data-bs-toggle="modal"
+                                hx-target="#showPreview" hx-swap="innerHTML" data-bs-toggle="modal"
                                 data-bs-target="#myModal">Retweet</button>
                             <button class="btn btn-sm btn-outline-secondary">Reply</button>
                         </div>

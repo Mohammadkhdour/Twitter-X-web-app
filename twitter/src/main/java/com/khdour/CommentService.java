@@ -34,5 +34,9 @@ public class CommentService {
         daoComment.deleteComment(Cid);
     }
 
+    public int commentCount(int Tid) {
+        return daoComment.commentCount(Tid);
+    }
+
 }
 
