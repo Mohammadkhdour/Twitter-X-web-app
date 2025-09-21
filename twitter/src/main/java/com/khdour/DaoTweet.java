@@ -37,6 +37,9 @@ interface DaoTweet {
 
     @SqlQuery("SELECT * FROM Tweet WHERE Tid = :Tid")
     public Tweet getTweetById(@Bind("Tid") int Tid);
+
+    @SqlQuery("SELECT COUNT(*) FROM Tweet WHERE reTweetId = :Tid")
+    public int retweetCount(@Bind("Tid") int Tid);
     
 
 }

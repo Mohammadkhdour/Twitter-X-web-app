@@ -410,6 +410,13 @@ public class twitterController {
 
         });
 
+        app.post("/tweet/retweetCount/{id}", ctx -> {
+            int tweetId = Integer.parseInt(ctx.pathParam("id"));
+            int retweetCount = tweetService.retweetCount(tweetId);
+            retweetCount++;
+            ctx.status(201).html(""+retweetCount);
+        });
+
         app.get("/tweet/replyPreview/{id}", ctx -> {
             int tweetId = Integer.parseInt(ctx.pathParam("id"));
             Account currentUser = ctx.sessionAttribute("currentUser");
@@ -428,7 +435,7 @@ public class twitterController {
             context.put("dtoTweet", dtoTweet);
             context.put("currentUser", currentUser);
             context.put("comments", commentService.getCommentsByTweetId(tweetId));
-            pebbleController template = new pebbleController("templates/pebble/commentPreviewx.peb");
+            pebbleController template = new pebbleController("templates/pebble/commentPreview.peb");
             ctx.status(200).html(template.render(context));
         });
 
@@ -454,20 +461,24 @@ public class twitterController {
             newComment.setContent(content);
             newComment.setCreated_at(ZonedDateTime.now());
             commentService.createComment(newComment);
+            int commentCount = commentService.commentCount(tweetId);
+            ctx.status(201).html(""+commentCount);
+            return;
 
-            Map<String, Object> context = new HashMap<>();
-            DtoTweetLike dtoTweetLike = new DtoTweetLike(
-                tweetLikeService.likeCount(tweetId),
-                tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweetId)
-            );
-            DtoTweet dtoTweet = new DtoTweet(tweetService.getTweetById(tweetId),
-                    tweetMediaService.getTweetMediaByTweetId(tweetId), accountService.getAccountByTweetId(tweetId),
-                    null, dtoTweetLike);
-            context.put("dtoTweet", dtoTweet);
-            context.put("currentUser", currentUser);
-            context.put("comments", commentService.getCommentsByTweetId(tweetId));
-            pebbleController template = new pebbleController("templates/pebble/commentView.peb");
-            ctx.status(201).html(template.render(context));
+            // Map<String, Object> context = new HashMap<>();
+            // DtoTweetLike dtoTweetLike = new DtoTweetLike(
+            //     tweetLikeService.likeCount(tweetId),
+            //     tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweetId)
+            // );
+            // DtoTweet dtoTweet = new DtoTweet(tweetService.getTweetById(tweetId),
+            //         tweetMediaService.getTweetMediaByTweetId(tweetId), accountService.getAccountByTweetId(tweetId),
+            //         null, dtoTweetLike);
+            // context.put("dtoTweet", dtoTweet);
+            // context.put("currentUser", currentUser);
+            // context.put("comments", commentService.getCommentsByTweetId(tweetId));
+            // pebbleController template = new pebbleController("templates/pebble/commentView.peb");
+            // ctx.status(201).html(template.render(context));
+
 
         });
 

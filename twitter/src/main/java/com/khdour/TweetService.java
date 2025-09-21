@@ -48,4 +48,8 @@ public class TweetService {
         return daoTweet.get_3_tweet_with_offset(offset);
     }
 
+    public int retweetCount(int Tid) {
+        return daoTweet.retweetCount(Tid);
+    }
+
 }

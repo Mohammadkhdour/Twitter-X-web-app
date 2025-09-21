@@ -26,5 +26,5 @@
 
 <!-- Modal footer -->
 <div class="modal-footer">
-	<button id="replyButton" type="button" class="btn btn-primary disabled" data-bs-dismiss="modal" hx-post="/tweet/reply/{{dtoTweet.tweet.getTid()}}" hx-include="#Comment" hx-on:click="if (!document.querySelector('#Comment').value) { alert('Please enter a comment');}">Reply</button>
+	<button id="replyButton" type="button" class="btn btn-primary disabled" data-bs-dismiss="modal" hx-post="/tweet/reply/{{dtoTweet.tweet.getTid()}}" hx-target="#tweet-{{dtoTweet.tweet.getTid()}} .commentCount" hx-include="#Comment" hx-on:click="if (!document.querySelector('#Comment').value) { alert('Please enter a comment');}">Reply</button>
 </div>
