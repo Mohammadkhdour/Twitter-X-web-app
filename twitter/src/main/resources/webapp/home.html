@@ -1,271 +1,206 @@
 <!DOCTYPE html>
 <html lang="en" data-bs-theme="light">
 
-<head>
-    <title>Login/Signup - Twitter</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Latest compiled and minified CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	<head>
+		<title>Login/Signup - Twitter</title>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta
+		name="viewport" content="width=device-width, initial-scale=1.0">
+		<!-- Latest compiled and minified CSS -->
+		<link
+		href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- Latest compiled JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+		<!-- Latest compiled JavaScript -->
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.7/dist/htmx.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.7/dist/htmx.min.js"></script>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="styles.css">
+		<link rel="stylesheet" href="styles.css">
 
-    <script src="javaScript.js"></script>
+		<script src="javaScript.js"></script>
 
-</head>
-
-
-<body class="" hx-history-elt="true">
-
-<!-- Modal for Retweet Preview -->
-    <div id="myModal" class="modal fade">
-        <div class="modal-dialog modal-lg modal-dialog-centered" id="tweetPreview">
-            <div class="modal-content">
-
-                <!-- Modal Header -->
-                <div class="modal-header">
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-
-                <!-- Modal body -->
-                <div class="modal-body">
-                    <div id="showPreview"></div>
-
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <div class="container-fluid">
-        <div class="row flex-nowrap mt-4 justify-content-center">
-
-            <!-- Left Sidebar -->
-            <div class="liftside col-auto sidebar d-lg-flex flex-column align-items-start py-3">
-                <ul class="list-group sticky-top" style="top: 20px;">
-                    <li class="list-group-item">
-                        <a href="/home.html" class="list-group-item-action">
-                            <i class="bi bi-house-door fs-4"></i>
-                            <span class="ms-2 d-none d-lg-inline">Home</span>
-                        </a>
-                    </li>
-                    <li class="list-group-item">
-                        <a href="#" class="list-group-item-action">
-                            <i class="bi bi-search fs-4"></i>
-                            <span class="ms-2 d-none d-lg-inline">Explore</span>
-                        </a>
-                    </li>
-
-                    <!--profile view-->
-                    <li class="list-group-item">
-                        <a hx-get="/user/myProfile" hx-swap="innerHTML" hx-target="#mainPage"
-                            class="list-group-item-action">
-                            <i class="bi bi-person fs-4"></i>
-                            <span class="ms-2 d-none d-lg-inline">Profile</span>
-                        </a>
-                    </li>
-                    <li class="list-group-item">
-                        <a href="#" class="list-group-item-action">
-                            <i class="bi bi-envelope fs-4"></i>
-                            <span class="ms-2 d-none d-lg-inline">Messages</span>
-                        </a>
-                    </li>
-                    <li class="list-group-item">
-                        <a href="#" class="list-group-item-action">
-                            <i class="bi bi-three-dots fs-4"></i>
-                            <span class="ms-2 d-none d-lg-inline">More</span>
-                        </a>
-                    </li>
-                </ul>
-
-            </div>
-
-            <!-- Feed -->
-            <div id="mainPage" class="col border rounded-3 px-4 m-3">
-
-                <h2 class="text-center mt-5">Welcome to Twitter
-                    <img src="https://abs.twimg.com/icons/apple-touch-icon-192x192.png" class="" alt="Twitter Logo"
-                        width="30" height="30">
-                </h2>
-                <!-- post new tweet -->
-                <div class="border-bottom m-3">
-                    <form id="newTweetForm" hx-post="/newTweet" hx-target="#newTweet" hx-swap="afterbegin" hx-params="*"
-                        enctype="multipart/form-data" hx-on::after-request="
-                        if (event.detail.xhr.responseURL.includes('/newTweet')) {
-                        this.reset();
-                        htmx.find('#mediaPreview').innerHTML='';
-                        htmx.find('#fileInput').value='';
-                        htmx.find('#mediaInput').value='';
-                        }
-                    ">
-                        <textarea class="form-control" rows="4" placeholder="What's happening?" name="content"
-                            required></textarea>
-
-                        <div id="mediaPreview" class="mt-2"></div>
-                        <!-- Action buttons -->
-                        <div class="d-flex justify-content-start align-items-center mt-2 gap-1">
-                            <button type="button" class="btn" onclick="document.getElementById('mediaInput').click()">
-                                <i class="bi bi-image"></i>
-                            </button>
-                            <button type="button" class="btn" onclick="document.getElementById('fileInput').click()"><i
-                                    class="bi bi-paperclip"></i></button>
-                        </div>
-                        <input type="file" name="file" id="fileInput" accept=".pdf" style="display:none;"
-                            hx-post="/uploads" hx-trigger="change" hx-target="#mediaPreview" hx-swap="innerHTML"
-                            hx-encoding="multipart/form-data" multiple>
-                        <input type="file" name="media" id="mediaInput" accept="image/*,video/*,audio/*"
-                            style="display:none;" hx-post="/uploads" hx-trigger="change" hx-target="#mediaPreview"
-                            hx-swap="innerHTML" hx-encoding="multipart/form-data" multiple>
-                        <button type="submit" class="btn btn-primary m-2">Tweet</button>
-
-                    </form>
-
-                </div>
-
-                <div id="feed" class="bg-primary bg-opacity-10 border rounded-3 m-3 p-3" hx-get="/tweets" hx-trigger="load" hx-target="#tweet-list" hx-swap="innerHTML">
-                    <h4 class="p-3">Feed</h4>
-                    <div class="border-top"></div>
-
-                    <!-- <div hx-get="/posts" hx-target="this" hx-swap="innerHTML" hx-trigger="load" hx-indicator="#divloading">
-                </div> -->
-                    <div id="newTweet"></div>
-
-                    <div class="card border-4 my-3">
-                        <div class="card-body tweet">
-                            <h4 class="card-title" hx-get="/user/{{name}}" hx-target="#mainPage" hx-swap="innerHTML"
-                                hx-push-url="true"><i class="bi bi-person-circle pe-1"></i>
-                                <a class="link-secondary text-decoration-none">username</a>
-                                <button class="btn btn-sm btn-close float-end"></button>
-                            </h4>
-                            <p class="card-text">Some example text. Some example text.</p>
-                            <a href="#" class="card-link">Card link</a>
-                            <a href="#" class="card-link">Another link</a>
-                        </div>
-                        <div class="btn-group">
-                            <button class="btn btn-sm btn-outline-secondary"><span id="likeCount">0</span> Like</button>
-                            <button class="btn btn-sm btn-outline-secondary" hx-get="/tweet/retweetPreview"
-                                hx-target="#showPreview" hx-swap="innerHTML" data-bs-toggle="modal"
-                                data-bs-target="#myModal" hx-vals="{'likeCount': document.getElementById('likeCount').innerText}"
-                                hx-on::after-request="console.log('Retweet preview loaded');">Retweet</button>
-                            <button class="btn btn-sm btn-outline-secondary">Reply</button>
-                        </div>
-                    </div>
-
-                    <!-- Sample static tweets -->
-                    <div class="card border-4 my-3">
-                        <div class="card-body tweet">
-                            <div class="card-title">
-                                <h4 class="">Card title
-                                </h4>
-                                <p class="text-muted small">time</p>
-                            </div>
-                            <p class="card-text">Some example text. Some example text.</p>
-                            <a href="#" class="card-link">Card link</a>
-                            <a href="#" class="card-link">Another link</a>
-                        </div>
-                        <div class="btn-group">
-                            <button class="btn btn-sm btn-outline-secondary" hx-post="/tweet/1/like" hx-target="this"
-                                hx-swap="outerHTML"
-                                hx-on::after-request="toggleLikeButton(this);">Like</button>
-                            <button class="btn btn-sm btn-outline-secondary" hx-post="/tweet/retweet"
-                                hx-target="this">Retweet</button>
-                            <button class="btn btn-sm btn-outline-secondary" hx-post="/tweet/reply"
-                                hx-target="this">Reply</button>
-                        </div>
-                    </div>
-
-                    <div class="card border-4">
-                        <div class="card-body tweet">
-                            <h4 class="card-title">Card title</h4>
-                            <p class="card-text">Some example text. Some example text.</p>
-                            <a href="#" class="card-link">Card link</a>
-                            <a href="#" class="card-link">Another link</a>
-                        </div>
-                        <div class="btn-group">
-                            <button class="btn btn-sm btn-outline-secondary">Like</button>
-                            <button class="btn btn-sm btn-outline-secondary" hx-post="/tweet/retweet"
-                                hx-target="#showPreview" hx-swap="innerHTML" data-bs-toggle="modal"
-                                data-bs-target="#myModal">Retweet</button>
-                            <button class="btn btn-sm btn-outline-secondary">Reply</button>
-                        </div>
-                    </div>
-
-                    <div id="tweet-list">
-                        <!-- Infinite scroll trigger -->
-                        <div hx-get="/tweets?page=1" hx-trigger="revealed" hx-swap="outerHTML" hx-target="this">
-                            <div class="text-center p-3 htmx-indicator">
-                                <div class="spinner-border text-primary"></div>
-                                <div class="mt-2">Loading...</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Right Sidebar -->
-            <div class="col-auto sidebar d-sm-flex flex-column align-items-start border-start py-3">
-                <div class="mb-3 sticky-top" style="top: 20px;">
-                    <div class="form-check form-switch mb-3">
-                        <input class="form-check-input" type="checkbox" role="switch" id="themeSwitch"
-                            onclick="toggleTheme()">
-                        <label class="form-check-label" for="themeSwitch">Dark Mode</label>
-                    </div>
-                    <input type="text" id="searchBox" name="username" class="form-control mb-3 d-lg-inline"
-                        placeholder="Search user..." hx-get="/searchAccount" hx-trigger="keyup changed delay:200ms"
-                        hx-target="#results" autocomplete="off" />
-
-                    <div id="results" class=""></div>
-
-                </div>
+	</head>
 
 
+	<body
+		class="" hx-history-elt="true">
 
-                <!-- <div id="loading" class="text-center p-3 htmx-indicator">
-                    <div class="spinner-border text-primary" role="status"></div>
-                    <div class="mt-2">Loading...</div>
-                </div> -->
+		<!-- Modal for Retweet Preview -->
+		<div id="myModal" class="modal fade">
+			<div class="modal-dialog modal-lg modal-dialog-centered" id="tweetPreview">
+				<div
+					class="modal-content">
+
+					<!-- Modal Header -->
+					<div class="modal-header">
+						<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+					</div>
+
+					<!-- Modal body -->
+					<div class="modal-body">
+						<div id="showPreview"></div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="container-fluid">
+			<div
+				class="row flex-nowrap mt-4 justify-content-center">
+
+				<!-- Left Sidebar -->
+				<div class="liftside col-auto sidebar d-lg-flex flex-column align-items-start py-3">
+					<ul class="list-group sticky-top" style="top: 20px;">
+						<li class="list-group-item">
+							<a href="/home.html" class="list-group-item-action">
+								<i class="bi bi-house-door fs-4"></i>
+								<span class="ms-2 d-none d-lg-inline">Home</span>
+							</a>
+						</li>
+						<li class="list-group-item">
+							<a href="#" class="list-group-item-action">
+								<i class="bi bi-search fs-4"></i>
+								<span class="ms-2 d-none d-lg-inline">Explore</span>
+							</a>
+						</li>
+
+						<!--profile view-->
+						<li class="list-group-item">
+							<a hx-get="/user/myProfile" hx-swap="innerHTML" hx-target="#mainPage" class="list-group-item-action">
+								<i class="bi bi-person fs-4"></i>
+								<span class="ms-2 d-none d-lg-inline">Profile</span>
+							</a>
+						</li>
+						<li class="list-group-item">
+							<a href="#" class="list-group-item-action">
+								<i class="bi bi-envelope fs-4"></i>
+								<span class="ms-2 d-none d-lg-inline">Messages</span>
+							</a>
+						</li>
+						<li class="list-group-item">
+							<a href="#" class="list-group-item-action">
+								<i class="bi bi-three-dots fs-4"></i>
+								<span class="ms-2 d-none d-lg-inline">More</span>
+							</a>
+						</li>
+					</ul>
+
+				</div>
+
+				<!-- Feed -->
+				<div id="mainPage" class="col border rounded-3 px-4 m-3">
+
+					<h2 class="text-center mt-5">Welcome to Twitter
+						<img src="https://abs.twimg.com/icons/apple-touch-icon-192x192.png" class="" alt="Twitter Logo" width="30" height="30">
+					</h2>
+					<!-- post new tweet -->
+					<div class="border-bottom m-3">
+						<form id="newTweetForm" hx-post="/newTweet" hx-target="#newTweet" hx-swap="afterbegin" hx-params="*" enctype="multipart/form-data" hx-on::after-request="
+								                        if (event.detail.xhr.responseURL.includes('/newTweet')) {
+								                        this.reset();
+								                        htmx.find('#mediaPreview').innerHTML='';
+								                        htmx.find('#fileInput').value='';
+								                        htmx.find('#mediaInput').value='';
+								                        }
+								                    ">
+							<textarea class="form-control" rows="4" placeholder="What's happening?" name="content" required></textarea>
+
+							<div id="mediaPreview" class="mt-2"></div>
+							<!-- Action buttons -->
+							<div class="d-flex justify-content-start align-items-center mt-2 gap-1">
+								<button type="button" class="btn" onclick="document.getElementById('mediaInput').click()">
+									<i class="bi bi-image"></i>
+								</button>
+								<button type="button" class="btn" onclick="document.getElementById('fileInput').click()">
+									<i class="bi bi-paperclip"></i>
+								</button>
+							</div>
+							<input type="file" name="file" id="fileInput" accept=".pdf" style="display:none;" hx-post="/uploads" hx-trigger="change" hx-target="#mediaPreview" hx-swap="innerHTML" hx-encoding="multipart/form-data" multiple>
+							<input type="file" name="media" id="mediaInput" accept="image/*,video/*,audio/*" style="display:none;" hx-post="/uploads" hx-trigger="change" hx-target="#mediaPreview" hx-swap="innerHTML" hx-encoding="multipart/form-data" multiple>
+							<button type="submit" class="btn btn-primary m-2">Tweet</button>
+
+						</form>
+
+					</div>
+
+					<div id="feed" class="bg-primary bg-opacity-10 border rounded-3 m-3 p-3">
+						<h4 class="p-3">Feed</h4>
+						<div class="border-top"></div>
+
+						<!-- <div hx-get="/posts" hx-target="this" hx-swap="innerHTML" hx-trigger="load" hx-indicator="#divloading">
+						                </div> -->
+						<div id="newTweet"></div>
+
+						<div id="tweet-list">
+							<!-- Infinite scroll trigger -->
+							<div hx-get="/tweets" hx-trigger="revealed" hx-swap="outerHTML" hx-target="this">
+								<div class="text-center p-3 htmx-indicator">
+									<div class="spinner-border text-primary"></div>
+									<div class="mt-2">Loading...</div>
+								</div>
+							</div>
+
+						</div>
+					</div>
+
+				</div>
+
+				<!-- Right Sidebar -->
+				<div class="col-auto sidebar d-sm-flex flex-column align-items-start border-start py-3">
+					<div class="mb-3 sticky-top" style="top: 20px;">
+						<div class="form-check form-switch mb-3">
+							<input class="form-check-input" type="checkbox" role="switch" id="themeSwitch" onclick="toggleTheme()">
+							<label class="form-check-label" for="themeSwitch">Dark Mode</label>
+						</div>
+						<input type="text" id="searchBox" name="username" class="form-control mb-3 d-lg-inline" placeholder="Search user..." hx-get="/searchAccount" hx-trigger="keyup changed delay:200ms" hx-target="#results" autocomplete="off"/>
+
+						<div id="results" class=""></div>
+
+					</div>
 
 
-                <!-- <ul class="list-group mb-3 sticky-top" style="top: 20px;">
-                    <li class="list-group-item">
-                        <a href="#" class="list-group-item-action">
-                            <i class="bi bi-search fs-4"></i>
-                            <span class="ms-2 d-none d-lg-inline">Search</span>
-                        </a>
-                    </li>
-                    <li class="list-group-item">
-                        <a href="#" class="list-group-item-action">
-                            <i class="bi bi-bell fs-4"></i>
-                            <span class="ms-2 d-none d-lg-inline">Notifications</span>
-                        </a>
-                    </li>
-                    <li class="list-group-item">
-                        <a href="#" class="list-group-item-action">
-                            <i class="bi bi-envelope fs-4"></i>
-                            <span class="ms-2 d-none d-lg-inline">Messages</span>
-                        </a>
-                    </li>
-                    <li class="list-group-item">
-                        <a href="#" class="list-group-item-action">
-                            <i class="bi bi-bookmark fs-4"></i>
-                            <span class="ms-2 d-none d-lg-inline">Bookmarks</span>
-                        </a>
-                    </li>
+					<!-- <div id="loading" class="text-center p-3 htmx-indicator">
+					                    <div class="spinner-border text-primary" role="status"></div>
+					                    <div class="mt-2">Loading...</div>
+					                </div> -->
 
-                </ul> -->
 
-            </div>
+					<!-- <ul class="list-group mb-3 sticky-top" style="top: 20px;">
+					                    <li class="list-group-item">
+					                        <a href="#" class="list-group-item-action">
+					                            <i class="bi bi-search fs-4"></i>
+					                            <span class="ms-2 d-none d-lg-inline">Search</span>
+					                        </a>
+					                    </li>
+					                    <li class="list-group-item">
+					                        <a href="#" class="list-group-item-action">
+					                            <i class="bi bi-bell fs-4"></i>
+					                            <span class="ms-2 d-none d-lg-inline">Notifications</span>
+					                        </a>
+					                    </li>
+					                    <li class="list-group-item">
+					                        <a href="#" class="list-group-item-action">
+					                            <i class="bi bi-envelope fs-4"></i>
+					                            <span class="ms-2 d-none d-lg-inline">Messages</span>
+					                        </a>
+					                    </li>
+					                    <li class="list-group-item">
+					                        <a href="#" class="list-group-item-action">
+					                            <i class="bi bi-bookmark fs-4"></i>
+					                            <span class="ms-2 d-none d-lg-inline">Bookmarks</span>
+					                        </a>
+					                    </li>
+					
+					                </ul> -->
 
-        </div>
-    </div>
-</body>
+				</div>
+
+			</div>
+		</div>
+	</body>
 
 </html>
