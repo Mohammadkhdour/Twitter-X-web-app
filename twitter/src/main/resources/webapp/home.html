@@ -99,8 +99,8 @@
 						<img src="https://abs.twimg.com/icons/apple-touch-icon-192x192.png" class="" alt="Twitter Logo" width="30" height="30">
 					</h2>
 					<!-- post new tweet -->
-					<div class="border-bottom m-3">
-						<form id="newTweetForm" hx-post="/newTweet" hx-target="#newTweet" hx-swap="afterbegin" hx-params="*" enctype="multipart/form-data" hx-on::after-request="
+					<div id="newTweetDiv" class="border-bottom m-3">
+						<form id="newTweetForm" hx-post="/newTweet" hx-target="#page-1" hx-swap="afterbegin" hx-params="*" enctype="multipart/form-data" hx-on::after-request="
 																								                        if (event.detail.xhr.responseURL.includes('/newTweet')) {
 																								                        this.reset();
 																								                        htmx.find('#mediaPreview').innerHTML='';

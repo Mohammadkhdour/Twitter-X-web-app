@@ -3,7 +3,7 @@
 		<div class="card-body">
 			<div class="card-title">
 				{# {% if tweetCard.account.getUsername() == currentUser.getUsername() %} #}
-					<button class="btn btn-sm btn-close float-end" hx-delete="/tweet/{{tweetCard.tweet.getTid()}}" hx-target="closest .tweet" hx-swap="outerHTML" hx-trigger="click consume" hx-confirm="Are you sure you want to delete this tweet?"></button>
+					<button class="btn btn-sm btn-close float-end" hx-delete="/tweet/{{tweetCard.tweet.getTid()}}" hx-target="closest .tweet" hx-swap="outerHTML" hx-trigger="click consume" hx-confirm="Are you sure you want to delete this tweet?" hx-push-url="false"></button>
 				{# {% endif %} #}
 				<h4 class="d-inline" hx-get="/user/{{tweetCard.account.getUsername()}}" hx-target="#mainPage" hx-swap="innerHTML show:top" hx-trigger="click consume" hx-disabled-elt=".tweet" hx-push-url="true">
 					<i class="bi bi-person-circle pe-1"></i>

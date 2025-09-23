@@ -2,9 +2,11 @@
 <div class="col border rounded-3 px-4 m-3">
 	<h1>{{ username }}</h1>
 
-	{% for tweetCard in tweets %}
+	{# {% for tweetCard in tweets %}
 		{{post.postView(tweetCard)}}
 
-	{% endfor %}
+	{% endfor %} #}
+<div id="page-{{page}}" hx-get="/tweet/loadTweet?myProfile=true" hx-target="this" hx-swap="innerHTML" hx-trigger="load">
+</div>
 
 </div>

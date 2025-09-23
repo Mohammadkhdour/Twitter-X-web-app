@@ -6,7 +6,7 @@
     {% for comment in comments %}
         <div class="mb-2">
             <strong>{{ comment.Aid }}</strong> <!-- Assuming Aid is the author's identifier -->
-            <span class="text-muted"> - {{ comment.created_at | date("MMM dd, yyyy HH:mm") }}</span>
+            <span class="text-muted"> - {{ comment.getCreatedAtAsString() }}</span>
             <p>{{ comment.content }}</p>
         </div>
     {% else %}
