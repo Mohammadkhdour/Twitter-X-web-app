@@ -78,6 +78,7 @@
 						<li class="list-group-item">
 							<a href="#" class="list-group-item-action">
 								<i class="bi bi-envelope fs-4"></i>
+								<span class="badge rounded-pill bg-primary position-absolute top-25 start-0 translate-middle">+9</span>
 								<span class="ms-2 d-none d-lg-inline">Messages</span>
 							</a>
 						</li>
@@ -100,13 +101,13 @@
 					<!-- post new tweet -->
 					<div class="border-bottom m-3">
 						<form id="newTweetForm" hx-post="/newTweet" hx-target="#newTweet" hx-swap="afterbegin" hx-params="*" enctype="multipart/form-data" hx-on::after-request="
-								                        if (event.detail.xhr.responseURL.includes('/newTweet')) {
-								                        this.reset();
-								                        htmx.find('#mediaPreview').innerHTML='';
-								                        htmx.find('#fileInput').value='';
-								                        htmx.find('#mediaInput').value='';
-								                        }
-								                    ">
+																								                        if (event.detail.xhr.responseURL.includes('/newTweet')) {
+																								                        this.reset();
+																								                        htmx.find('#mediaPreview').innerHTML='';
+																								                        htmx.find('#fileInput').value='';
+																								                        htmx.find('#mediaInput').value='';
+																								                        }
+																								                    ">
 							<textarea class="form-control" rows="4" placeholder="What's happening?" name="content" required></textarea>
 
 							<div id="mediaPreview" class="mt-2"></div>
@@ -132,10 +133,11 @@
 						<div class="border-top"></div>
 
 						<!-- <div hx-get="/posts" hx-target="this" hx-swap="innerHTML" hx-trigger="load" hx-indicator="#divloading">
-						                </div> -->
+																		                </div> -->
 						<div id="newTweet"></div>
 
-						<div id="tweet-list">
+						<div
+							id="tweet-list">
 							<!-- Infinite scroll trigger -->
 							<div hx-get="/tweets" hx-trigger="revealed" hx-swap="outerHTML" hx-target="this">
 								<div class="text-center p-3 htmx-indicator">
@@ -164,38 +166,38 @@
 
 
 					<!-- <div id="loading" class="text-center p-3 htmx-indicator">
-					                    <div class="spinner-border text-primary" role="status"></div>
-					                    <div class="mt-2">Loading...</div>
-					                </div> -->
+															                    <div class="spinner-border text-primary" role="status"></div>
+															                    <div class="mt-2">Loading...</div>
+															                </div> -->
 
 
 					<!-- <ul class="list-group mb-3 sticky-top" style="top: 20px;">
-					                    <li class="list-group-item">
-					                        <a href="#" class="list-group-item-action">
-					                            <i class="bi bi-search fs-4"></i>
-					                            <span class="ms-2 d-none d-lg-inline">Search</span>
-					                        </a>
-					                    </li>
-					                    <li class="list-group-item">
-					                        <a href="#" class="list-group-item-action">
-					                            <i class="bi bi-bell fs-4"></i>
-					                            <span class="ms-2 d-none d-lg-inline">Notifications</span>
-					                        </a>
-					                    </li>
-					                    <li class="list-group-item">
-					                        <a href="#" class="list-group-item-action">
-					                            <i class="bi bi-envelope fs-4"></i>
-					                            <span class="ms-2 d-none d-lg-inline">Messages</span>
-					                        </a>
-					                    </li>
-					                    <li class="list-group-item">
-					                        <a href="#" class="list-group-item-action">
-					                            <i class="bi bi-bookmark fs-4"></i>
-					                            <span class="ms-2 d-none d-lg-inline">Bookmarks</span>
-					                        </a>
-					                    </li>
-					
-					                </ul> -->
+															                    <li class="list-group-item">
+															                        <a href="#" class="list-group-item-action">
+															                            <i class="bi bi-search fs-4"></i>
+															                            <span class="ms-2 d-none d-lg-inline">Search</span>
+															                        </a>
+															                    </li>
+															                    <li class="list-group-item">
+															                        <a href="#" class="list-group-item-action">
+															                            <i class="bi bi-bell fs-4"></i>
+															                            <span class="ms-2 d-none d-lg-inline">Notifications</span>
+															                        </a>
+															                    </li>
+															                    <li class="list-group-item">
+															                        <a href="#" class="list-group-item-action">
+															                            <i class="bi bi-envelope fs-4"></i>
+															                            <span class="ms-2 d-none d-lg-inline">Messages</span>
+															                        </a>
+															                    </li>
+															                    <li class="list-group-item">
+															                        <a href="#" class="list-group-item-action">
+															                            <i class="bi bi-bookmark fs-4"></i>
+															                            <span class="ms-2 d-none d-lg-inline">Bookmarks</span>
+															                        </a>
+															                    </li>
+															
+															                </ul> -->
 
 				</div>
 

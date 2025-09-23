@@ -1,0 +1,4 @@
+{% import "templates/pebble/postTemplate.peb" as post %}
+{% for tweetCard in tweets %}
+{{post.postView(tweetCard)}}
+{% endfor %}

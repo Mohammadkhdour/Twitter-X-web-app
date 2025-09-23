@@ -29,11 +29,11 @@
 
 <!-- Modal footer -->
 <div class="modal-footer">
-	<button id="retweetButton" type="button" class="btn btn-primary disabled" data-bs-dismiss="modal" hx-post="/tweet/retweet/{{dtoTweet.tweet.getTid()}}" hx-target="#newTweet" hx-include="#retweetComment"
+	<button id="retweetButton" type="button" class="btn btn-primary disabled" data-bs-dismiss="modal"
    hx-on:click = "if (!document.querySelector('#retweetComment').value) { alert('Please enter a comment');} 
    else { htmx.ajax('POST', '/tweet/retweetCount/{{dtoTweet.tweet.getTid()}}', '#tweet-{{dtoTweet.tweet.getTid()}} .retweetCount');}
-   if (document.querySelector('#newTweet')) { htmx.ajax('POST', '/tweet/retweet/{{dtoTweet.tweet.getTid()}}', { target: '#newTweet', swap: 'innerHTML', include: '#retweetComment' }); }
-   else { htmx.ajax('POST', '/tweet/retweet/{{dtoTweet.tweet.getTid()}}', { include: '#retweetComment' }); }">Retweet</button>
+   if (document.querySelector('#newTweet')) { htmx.ajax('POST', '/tweet/retweet/{{dtoTweet.tweet.getTid()}}', { target: '#newTweet', swap: 'innerHTML', values: {retweetComment: document.querySelector('#retweetComment').value} }); }
+   else { htmx.ajax('POST', '/tweet/retweet/{{dtoTweet.tweet.getTid()}}', { values: {retweetComment: document.querySelector('#retweetComment').value} }); }">Retweet</button>
 </div>
 
 {# <div id="myModal" class="modal fade">
