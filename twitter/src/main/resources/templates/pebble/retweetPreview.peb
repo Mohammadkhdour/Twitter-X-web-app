@@ -32,7 +32,7 @@
 	<button id="retweetButton" type="button" class="btn btn-primary disabled" data-bs-dismiss="modal"
    hx-on:click = "if (!document.querySelector('#retweetComment').value) { alert('Please enter a comment');} 
    else { htmx.ajax('POST', '/tweet/retweetCount/{{dtoTweet.tweet.getTid()}}', '#tweet-{{dtoTweet.tweet.getTid()}} .retweetCount');}
-   if (document.querySelector('#newTweet')) { htmx.ajax('POST', '/tweet/retweet/{{dtoTweet.tweet.getTid()}}', { target: '#newTweet', swap: 'afterbegin', values: {retweetComment: document.querySelector('#retweetComment').value} }); }
+   if (document.querySelector('#page-1')) { htmx.ajax('POST', '/tweet/retweet/{{dtoTweet.tweet.getTid()}}', { target: '#page-1', swap: 'afterbegin', values: {retweetComment: document.querySelector('#retweetComment').value} }); }
    else { htmx.ajax('POST', '/tweet/retweet/{{dtoTweet.tweet.getTid()}}', { swap: 'none', values: {retweetComment: document.querySelector('#retweetComment').value} }); }">Retweet</button>
 </div>
 

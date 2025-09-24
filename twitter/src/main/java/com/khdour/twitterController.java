@@ -83,7 +83,7 @@ public class twitterController {
             Account currentUser = ctx.sessionAttribute("currentUser");
              Map<String, Object> context = new HashMap<>();
             List<DtoTweet> dtoTweets = new ArrayList<>();
-            List<Tweet> tweets =  (pageParam != null) ? tweetService.getTweetsPage(Integer.parseInt(pageParam)) : (ctx.queryParam("myProfile") != null) ? tweetService.getTweetsByUserId(currentUser.getAid()) : new ArrayList<>();
+            List<Tweet> tweets =  (pageParam != null) ? tweetService.getTweetsPage(Integer.parseInt(pageParam)) : (ctx.queryParam("Profile") != null) ? tweetService.getTweetsByUsername(ctx.queryParam("Profile")) : new ArrayList<>();
             for (Tweet tweet : tweets) {
                 String username = tweetService.getUsernameForTweet(tweet.getTid());
                 if (tweet.getReTweetId() == null) {

@@ -6,7 +6,11 @@
 		{{post.postView(tweetCard)}}
 
 	{% endfor %} #}
-<div id="page-{{page}}" hx-get="/tweet/loadTweet?myProfile=true" hx-target="this" hx-swap="innerHTML" hx-trigger="load">
+<div id="page-{{page}}" hx-get="/tweet/loadTweet?Profile={{username}}" hx-target="this" hx-swap="innerHTML" hx-trigger="load">
+								<div class="text-center p-3 htmx-indicator">
+									<div class="spinner-border text-primary"></div>
+									<div class="mt-2">Loading...</div>
+								</div>
 </div>
 
 </div>
