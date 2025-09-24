@@ -1,0 +1,36 @@
+{% macro commentView(commentCard) %}
+	 <div  id="comment-{{commentCard.comment.getCid()}}" class="card tweet border-4 my-3"> {# hx-get="/tweet/showComments?commentId={{commentCard.comment.getCid()}}" hx-target="#mainPage" hx-swap="innerHTML" hx-push-url="true"> #}
+		<div class="card-body">
+			<div class="card-title">
+				{# {% if tweetCard.account.getUsername() == currentUser.getUsername() %} #}
+					<button class="btn btn-sm btn-close float-end" hx-delete="/comment/{{commentCard.comment.getCid()}}" hx-target="closest .tweet" hx-swap="outerHTML" hx-trigger="click consume" hx-confirm="Are you sure you want to delete this tweet?" hx-push-url="false"></button>
+				{# {% endif %} #}
+				<h4 class="d-inline" hx-get="/user/{{commentCard.account.getUsername()}}" hx-target="#mainPage" hx-swap="innerHTML show:top" hx-trigger="click consume" hx-disabled-elt=".tweet" hx-push-url="true">
+					<i class="bi bi-person-circle pe-1"></i>
+					<a class="link-secondary text-decoration-none">{{commentCard.account.getUsername()}}</a>
+				</h4>
+				<p class="text-muted small">{{commentCard.comment.getCreatedAtAsString()}}</p>
+			</div>
+			<div class="tweet-content">
+				<p class="card-text">{{commentCard.comment.getContent()}}</p>
+				{% if commentCard.medias is not empty %}
+					<div class="tweet-media mt-2">
+						{% for media in commentCard.medias %}
+							<img src="{{ media.getMedia_url() }}" class="img-fluid card-img-bottom postImage" alt="media">
+						{% endfor %}
+					</div>
+				{% endif %}
+			</div>
+		</div>
+		<div class="btn-group">
+			<button class="btn btn-sm {{ (commentCard.commentResponse is not null and commentCard.commentResponse.liked) ? 'btn-primary' : 'btn-outline-secondary' }}"> {# hx-post="/tweet/{{tweetCard.tweet.getTid()}}/like" hx-on::after-request="toggleLikeButton(this);" hx-target="find .likeCount" hx-swap="innerHTML" hx-trigger="click consume" hx-push-url="false"> #}
+				<span class="likeCount">{{commentCard.commentResponse.likeCount}}</span>
+				Like</button>
+			 <button class="btn btn-sm btn-outline-secondary">{#<} hx-get="/tweet/retweetPreview/{{commentCard.comment.getCid()}}" hx-target="#showPreview" hx-swap="innerHTML" hx-trigger="click consume" data-bs-toggle="modal" data-bs-target="#myModal" hx-push-url="false"> #}
+				<span class="retweetCount">{{commentCard.commentResponse.retweetCount}}</span> Retweet</button>
+			 <button class="btn btn-sm btn-outline-secondary"> {# hx-get="/tweet/replyPreview/{{commentCard.comment.getCid()}}" hx-target="#showPreview" hx-swap="innerHTML" hx-trigger="click consume" data-bs-toggle="modal" data-bs-target="#myModal" hx-push-url="false"> #}
+      <span class="commentCount">{{commentCard.commentResponse.commentCount}}</span> Reply</button>
+		</div>
+	</div>
+
+{% endmacro %}

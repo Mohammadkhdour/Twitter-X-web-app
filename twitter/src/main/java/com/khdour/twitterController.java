@@ -279,8 +279,8 @@ public class twitterController {
             String password = ctx.formParam("password");
             String email = ctx.formParam("email");
 
-            if (accountService.getAccountByUsername(username) != null) {
-                ctx.status(400).html("Username already exists");
+            if (accountService.getAccountByUsername(username) != null || accountService.getAccountByEmail(email) != null) {
+                ctx.status(400).html("Username or email already exists");
                 return;
             }
 
@@ -536,9 +536,23 @@ public class twitterController {
             DtoTweet dtoTweet = new DtoTweet(tweetService.getTweetById(tweetId),
                     tweetMediaService.getTweetMediaByTweetId(tweetId), accountService.getAccountByTweetId(tweetId),
                     dtoRtweet, dtoTweetResponse);
+
+           // DtoTweet dtoComments = new DtoTweet();
+           List<DtoComment> dtoComments = new ArrayList<>();
+           for( Comment comment : commentService.getCommentsByTweetId(tweetId)) {
+            DtoComment dtoComment = new DtoComment(comment, accountService.getAccount(comment.getAid()),null,null,null);
+            dtoComments.add(dtoComment);
+           }
+        //    List<DtoReply> dtoReplies = new ArrayList<>();
+        //    for( DtoComment dtoComment : dtoComments) {
+        //     for( Comment reply : commentService.getRepliesByCommentId(dtoComment.getComment().getCid())) {
+        //         DtoReply dtoReply = new DtoReply(reply, accountService.getAccount(reply.getAid()), null, null, null);
+        //         dtoReplies.add(dtoReply);
+        //     }
+        //    }
             context.put("dtoTweet", dtoTweet);
             context.put("currentUser", currentUser);
-            context.put("comments", commentService.getCommentsByTweetId(tweetId));
+            context.put("comments", dtoComments);
             pebbleController template = new pebbleController("templates/pebble/commentView.peb");
             ctx.status(200).html(template.render(context));
 
