@@ -2,7 +2,8 @@
 <html lang="en" data-bs-theme="light">
 
 	<head>
-		<title>Login/Signup - Twitter</title>
+		<title>Twitter</title>
+        <link rel="icon" type="image/x-icon" href="https://abs.twimg.com/icons/apple-touch-icon-192x192.png">
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<meta
@@ -26,7 +27,7 @@
 
 
 	<body
-		class="" hx-history-elt="true">
+		class="">
 
 		<!-- Modal for Retweet Preview -->
 		<div id="myModal" class="modal fade">
@@ -62,7 +63,7 @@
 							</a>
 						</li>
 						<li class="list-group-item">
-							<a href="#" class="list-group-item-action">
+							<a class="list-group-item-action" onclick="toggleSearchBox2()">
 								<i class="bi bi-search fs-4"></i>
 								<span class="ms-2 d-none d-lg-inline">Explore</span>
 							</a>
@@ -94,6 +95,8 @@
 
 				<!-- Feed -->
 				<div id="mainPage" class="col border rounded-3 px-4 m-3">
+                <input type="text" class="form form-control mt-3 d-none" name="username" id="searchBox2" placeholder="Search" hx-get="/searchAccount" hx-trigger="keyup changed delay:200ms" hx-target="#resultsSmallPage" autocomplete="off">
+                <div id="resultsSmallPage" class=""></div>
 
 					<h2 class="text-center mt-5">Welcome to Twitter
 						<img src="https://abs.twimg.com/icons/apple-touch-icon-192x192.png" class="" alt="Twitter Logo" width="30" height="30">
@@ -152,7 +155,7 @@
 				</div>
 
 				<!-- Right Sidebar -->
-				<div class="col-auto sidebar d-sm-flex flex-column align-items-start border-start py-3">
+				<div class="col-auto sidebar d-md-flex flex-column align-items-start border-start py-3 d-none">
 					<div class="mb-3 sticky-top" style="top: 20px;">
 						<div class="form-check form-switch mb-3">
 							<input class="form-check-input" type="checkbox" role="switch" id="themeSwitch" onclick="toggleTheme()">
@@ -160,7 +163,7 @@
 						</div>
 						<input type="text" id="searchBox" name="username" class="form-control mb-3 d-lg-inline" placeholder="Search user..." hx-get="/searchAccount" hx-trigger="keyup changed delay:200ms" hx-target="#results" autocomplete="off"/>
 
-						<div id="results" class=""></div>
+						<div id="results"></div>
 
 					</div>
 

@@ -23,3 +23,43 @@ function toggleLikeButton(button) {
 button.classList.toggle('btn-outline-secondary');
   button.classList.toggle('btn-primary');
 }
+
+function toggleSearchBox2() {
+  document.getElementById('searchBox2').classList.toggle('d-none');
+   document.getElementById('searchBox2').focus();
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+
+  const input1 = document.getElementById("searchBox");
+  const div1 = document.getElementById("results");
+
+  const input2 = document.getElementById("searchBox2");
+  const div2 = document.getElementById("resultsSmallPage");
+
+  div1.innerHTML = "";
+  div2.innerHTML = "";
+
+  let isMouseOverDiv1 = false;
+
+  div1.addEventListener("mouseenter", () => isMouseOverDiv1 = true);
+  div1.addEventListener("mouseleave", () => isMouseOverDiv1 = false);
+
+  let isMouseOverDiv2 = false;
+
+  div2.addEventListener("mouseenter", () => isMouseOverDiv2 = true);
+  div2.addEventListener("mouseleave", () => isMouseOverDiv2 = false);
+
+
+  input1.addEventListener("blur", function() {
+    if (document.getElementById("searchBox").value.trim()=="" ) {
+      div1.innerHTML = "";
+    }
+  });
+
+  input2.addEventListener("blur", function() {
+    if (!div2.matches(':hover')) {
+      div2.innerHTML = "";
+    }
+  });
+});
