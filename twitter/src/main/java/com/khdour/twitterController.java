@@ -292,14 +292,23 @@ public class twitterController {
 
         app.post("/uploads", ctx -> {
             Map<String, Object> context = new HashMap<>();
-            List<String> filenames = new ArrayList<>();
+            List<Map<String, String>> filenames = new ArrayList<>();
             ctx.uploadedFiles("media").forEach(uploadedFile -> {
                 FileUtil.streamToFile(uploadedFile.content(),
                         "twitter/src/main/resources/webapp/img/" + uploadedFile.filename());
                 System.out.println(uploadedFile.filename());
-                filenames.add(uploadedFile.filename());
+                Map<String, String> fileInfo = new HashMap<>();
+                fileInfo.put("name", uploadedFile.filename());
+                if( uploadedFile.contentType().endsWith(".mp4") ) {
+                    fileInfo.put("type", "video");
+                } else if( uploadedFile.contentType().endsWith(".mp3") ) {
+                    fileInfo.put("type", "audio");
+                } else {
+                    fileInfo.put("type", "image");
+                }
+                filenames.add(fileInfo);
             });
-            context.put("filenames", filenames);
+            context.put("files", filenames);
             pebbleController template = new pebbleController("templates/pebble/mediaPreview.peb");
             String output = template.render(context);
             ctx.html(output);
@@ -363,7 +372,14 @@ public class twitterController {
                         "twitter/src/main/resources/webapp/img/" + uploadedFile.filename());
                 System.out.println("filename: " + uploadedFile.filename());
                 TweetMedia tweetMedia = new TweetMedia();
-                tweetMedia.setMedia_type(TweetMedia.MediaType.IMAGE); // Assuming all uploads are images for simplicity
+                String type = uploadedFile.contentType();
+                if (type.startsWith("video/")) {
+                    tweetMedia.setMedia_type(TweetMedia.MediaType.VIDEO);
+                } else if (type.startsWith("audio/")) {
+                    tweetMedia.setMedia_type(TweetMedia.MediaType.AUDIO);
+                } else if(type.startsWith("image/")) {
+                    tweetMedia.setMedia_type(TweetMedia.MediaType.IMAGE);
+                }
                 tweetMedia.setMedia_url("/img/" + uploadedFile.filename());
                 tweetMedia.setTid(newTweet.getTid()); // Set after tweet is created
                 tweetMedias.add(tweetMedia);

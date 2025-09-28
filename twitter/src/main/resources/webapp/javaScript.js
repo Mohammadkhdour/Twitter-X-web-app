@@ -52,13 +52,13 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
   input1.addEventListener("blur", function() {
-    if (document.getElementById("searchBox").value.trim()=="" ) {
+    if (document.getElementById("searchBox").value.trim()=="" || !div1.matches(':hover')) {
       div1.innerHTML = "";
     }
   });
 
   input2.addEventListener("blur", function() {
-    if (!div2.matches(':hover')) {
+    if (document.getElementById("searchBox2").value.trim()=="" || !div2.matches(':hover')) {
       div2.innerHTML = "";
     }
   });

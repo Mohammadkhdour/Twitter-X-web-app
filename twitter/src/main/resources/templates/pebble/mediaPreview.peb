@@ -1,8 +1,12 @@
 <div class="justify-content-start align-items-center p-3">
     <h3>Uploaded Media</h3>
-    {% for filename in filenames %}
+    {% for file in files %}
     {# <p>Filename: {{filename}}</p> #}
-    <img src="/img/{{filename}}" class="img-fluid card-img-bottom media-preview" alt="media">
+    {% if file.type == "video" %}
+    <video src="/img/{{file.name}}" class="img-fluid card-img-bottom media-preview" controls></video>
+    {% else %}
+    <img src="/img/{{file.name}}" class="img-fluid card-img-bottom media-preview" alt="media">
+    {% endif %}
 
     {% endfor %}
 
