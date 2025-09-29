@@ -22,7 +22,7 @@
         box-shadow: 2px 2px rgba(0, 0, 0, 0.1);
     }
 
-    img.media-preview {
+    .media-preview {
         width: 100px;
         height: 100px;
         margin: 5px;

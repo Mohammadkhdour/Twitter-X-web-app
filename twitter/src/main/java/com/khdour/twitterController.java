@@ -245,19 +245,6 @@ public class twitterController {
             ctx.html(output);
         });
 
-        // get posts
-        app.get("/posts", ctx -> {
-            Map<String, Object> context = new HashMap<>();
-            // Tweet tweet = new Tweet(1,3, "Hello World", "2023-10-10");
-            // tweetService.createTweet(tweet);
-            context.put("username", tweetService.getUsernameById(3));
-
-            pebbleController pebble = new pebbleController("templates/pebble/newPost.peb");
-            String output = pebble.render(context);
-            ctx.status(200);
-            ctx.html(output);
-        });
-
         app.post("/login", ctx -> {
             String usernameOrEmail = ctx.formParam("username");
             String password = ctx.formParam("password");
@@ -292,23 +279,23 @@ public class twitterController {
 
         app.post("/uploads", ctx -> {
             Map<String, Object> context = new HashMap<>();
-            List<Map<String, String>> filenames = new ArrayList<>();
+            List<Map<String, String>> files = new ArrayList<>();
             ctx.uploadedFiles("media").forEach(uploadedFile -> {
                 FileUtil.streamToFile(uploadedFile.content(),
                         "twitter/src/main/resources/webapp/img/" + uploadedFile.filename());
                 System.out.println(uploadedFile.filename());
                 Map<String, String> fileInfo = new HashMap<>();
                 fileInfo.put("name", uploadedFile.filename());
-                if( uploadedFile.contentType().endsWith(".mp4") ) {
+                if( uploadedFile.contentType().startsWith("video/") ) {
                     fileInfo.put("type", "video");
-                } else if( uploadedFile.contentType().endsWith(".mp3") ) {
+                } else if( uploadedFile.contentType().startsWith("audio/") ) {
                     fileInfo.put("type", "audio");
                 } else {
                     fileInfo.put("type", "image");
                 }
-                filenames.add(fileInfo);
+                files.add(fileInfo);
             });
-            context.put("files", filenames);
+            context.put("files", files);
             pebbleController template = new pebbleController("templates/pebble/mediaPreview.peb");
             String output = template.render(context);
             ctx.html(output);
@@ -368,8 +355,6 @@ public class twitterController {
             List<TweetMedia> tweetMedias = new ArrayList<>();
 
             ctx.uploadedFiles("media").forEach(uploadedFile -> {
-                FileUtil.streamToFile(uploadedFile.content(),
-                        "twitter/src/main/resources/webapp/img/" + uploadedFile.filename());
                 System.out.println("filename: " + uploadedFile.filename());
                 TweetMedia tweetMedia = new TweetMedia();
                 String type = uploadedFile.contentType();

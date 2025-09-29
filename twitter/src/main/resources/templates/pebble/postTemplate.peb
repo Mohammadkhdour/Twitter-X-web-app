@@ -45,11 +45,24 @@
 							</div>
 							<p class="card-text">{{tweetCard.reTweeted.tweet.getContent()}}</p>
 							{% for media in tweetCard.reTweeted.medias %}
+              {% if media.getMedia_type() == "IMAGE" %}
 								<img src="{{media.getMedia_url()}}" class="img-fluid card-img-bottom postImage" alt="media">
+              {% elseif media.getMedia_type() == "VIDEO" %}
+                <video controls class="img-fluid card-img-bottom postVideo">
+                  <source src="{{ media.getMedia_url() }}" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+              {% elseif media.getMedia_type() == "AUDIO" %}
+                <audio controls class="w-100 mt-2">
+                  <source src="{{ media.getMedia_url() }}" type="audio/mpeg">
+                  Your browser does not support the audio element.
+                </audio>
+              {% endif %}
 							{% endfor %}
 
 						</div>
 					</div>
+          {# {{postView(tweetCard.reTweeted)}} #}
 				{% endif %}
 			</div>
 		</div>
