@@ -28,4 +28,8 @@ public class TweetMediaService {
     public void deleteTweetMedia(int Mid) {
         daoTweetMedia.deleteTweetMedia(Mid);
     }
+
+    public TweetMedia getTweetMediaByUrl(String media_url) {
+        return daoTweetMedia.getTweetMediaByUrl(media_url);
+    }
 }
