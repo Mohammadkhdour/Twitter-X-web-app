@@ -15,6 +15,7 @@ import org.checkerframework.checker.units.qual.C;
 import com.google.inject.Inject;
 
 import io.javalin.Javalin;
+import io.javalin.http.UploadedFile;
 import io.javalin.http.staticfiles.Location;
 import io.javalin.util.FileUtil;
 
@@ -175,7 +176,155 @@ public class twitterController {
             }
             context.put("username", name);
             context.put("tweets", dtoTweets);
+            context.put("bio", accountService.getAccountByUsername(name).getBio());
+            context.put("userImage_url", accountService.getAccountByUsername(name).getUserImage_url());
             context.put("currentUser", currentUser);
+            pebbleController pebble = new pebbleController("templates/pebble/userProfile.peb");
+            String output = pebble.render(context);
+            ctx.status(200);
+            ctx.html(output);
+        });
+
+        // app.before("/user/{username}/image", ctx -> {
+        //     Account currentUser = ctx.sessionAttribute("currentUser");
+        //     String userParam = ctx.pathParam("username");
+        //     if (currentUser == null || !currentUser.getUsername().equals(userParam)) {
+        //         ctx.status(403).html("You are not authorized to change this profile image.");
+        //         return;
+        //     }
+        //     UploadedFile file = ctx.uploadedFile("userProfileImage");
+        //     if (file != null) {
+        //         FileUtil.streamToFile(file.content(),
+        //                 "twitter/src/main/resources/webapp/img/" + file.filename());
+        //     }
+
+        // });
+
+        app.patch("/user/{username}/image", ctx -> {
+            UploadedFile file = ctx.uploadedFile("userProfileImageInput"); 
+            Account currentUser = ctx.sessionAttribute("currentUser");
+            String username = ctx.pathParam("username");
+            if (currentUser == null || !currentUser.getUsername().equals(username)) {
+                ctx.status(403).html("You are not authorized to change this profile image.");
+                return;
+            }
+            if (file != null) {
+                FileUtil.streamToFile(file.content(),
+                        "twitter/src/main/resources/webapp/img/" + file.filename());
+            }
+            accountService.updateUserImage(currentUser.getAid(), "/img/" + file.filename());
+            currentUser.setUserImage_url("/img/" + file.filename());
+            ctx.sessionAttribute("currentUser", currentUser);
+            Map<String, Object> context = new HashMap<>();
+            context.put("userImage_url", accountService.getAccountByUsername(currentUser.getUsername()).getUserImage_url());
+            context.put("username", username);
+            context.put("bio", accountService.getAccountByUsername(currentUser.getUsername()).getBio());
+            context.put("currentUser", currentUser);
+            pebbleController pebble = new pebbleController("templates/pebble/userProfile.peb");
+            String output = pebble.render(context);
+            ctx.status(200);
+            ctx.html(output);
+        });
+
+        app.get("/user/{username}/updatePassword", ctx -> {
+            Account currentUser = ctx.sessionAttribute("currentUser");
+            String username = ctx.pathParam("username");
+            if (currentUser == null || !currentUser.getUsername().equals(username)) {
+                ctx.status(403).html("You are not authorized to change this password.");
+                return;
+            }
+            Map<String, Object> context = new HashMap<>();
+            context.put("currentUser", currentUser);
+            pebbleController pebble = new pebbleController("templates/pebble/updatePassword.peb");
+            String output = pebble.render(context);
+            ctx.status(200);
+            ctx.html(output);
+        });
+
+        app.get("/user/{username}/updateProfile", ctx -> {
+            Account currentUser = ctx.sessionAttribute("currentUser");
+            String username = ctx.pathParam("username");
+
+            if (currentUser == null || !currentUser.getUsername().equals(username)) {
+                ctx.status(403).html("You are not authorized to change these credentials.");
+                return;
+            }
+            Map<String, Object> context = new HashMap<>();
+            context.put("currentUser", currentUser);
+            pebbleController pebble = new pebbleController("templates/pebble/updateProfile.peb");
+            String output = pebble.render(context);
+            ctx.status(200);
+            ctx.html(output);
+        });
+
+        app.put("/user/{username}/updatePassword", ctx -> {
+            Account currentUser = ctx.sessionAttribute("currentUser");
+            String username = ctx.pathParam("username");
+            if (currentUser == null || !currentUser.getUsername().equals(username)) {
+                ctx.status(403).html("You are not authorized to change these credentials.");
+                return;
+            }
+            String newPassword = ctx.formParam("password");
+            String confirmPassword = ctx.formParam("confirmPassword");
+            if (newPassword == null || newPassword.isEmpty() || confirmPassword == null || confirmPassword.isEmpty()) {
+                ctx.status(400).html("All fields are required.");
+                return;
+            }
+            if (!newPassword.equals(confirmPassword)) {
+                ctx.status(400).html("Passwords do not match.");
+                return;
+            }
+
+            accountService.updateAccount(currentUser.getAid(), currentUser.getUsername(), newPassword,
+                    currentUser.getEmail());
+            Account updatedUser = accountService.getAccountByUsername(currentUser.getUsername());
+            ctx.sessionAttribute("currentUser", updatedUser);
+            Map<String, Object> context = new HashMap<>();
+            context.put("currentUser", updatedUser);
+            context.put("userImage_url", updatedUser.getUserImage_url());
+            context.put("username", currentUser.getUsername());
+            pebbleController pebble = new pebbleController("templates/pebble/userProfile.peb");
+            String output = pebble.render(context);
+            ctx.status(200);
+            ctx.html(output);
+        });
+
+        app.put("/user/{username}/updateProfile", ctx -> {
+            Account currentUser = ctx.sessionAttribute("currentUser");
+            String username = ctx.pathParam("username");
+            String newBio = ctx.formParam("bio");
+            String newEmail = ctx.formParam("email");
+            String newUsername = ctx.formParam("username");
+
+            if (currentUser == null || !currentUser.getUsername().equals(username)) {
+                ctx.status(403).html("You are not authorized to change these credentials.");
+                return;
+            }
+            if (newUsername == null || newUsername.isEmpty() || newEmail == null || newEmail.isEmpty()) {
+                ctx.status(400).html("All fields are required.");
+                return;
+            }
+            if (!newUsername.equals(currentUser.getUsername())
+                    && accountService.getAccountByUsername(newUsername) != null) {
+                ctx.status(400).html("Username already exists.");
+                return;
+            }
+            if (!newEmail.equals(currentUser.getEmail())
+                    && accountService.getAccountByEmail(newEmail) != null) {
+                ctx.status(400).html("Email already exists.");
+                return;
+            }
+            currentUser.setUsername(newUsername);
+            currentUser.setEmail(newEmail);
+            currentUser.setBio(newBio);
+            
+            accountService.updateAccount(currentUser);
+            ctx.sessionAttribute("currentUser", currentUser);
+            Map<String, Object> context = new HashMap<>();
+            context.put("currentUser", currentUser);
+            context.put("userImage_url", currentUser.getUserImage_url());
+            context.put("username", currentUser.getUsername());
+            context.put("bio", currentUser.getBio());
             pebbleController pebble = new pebbleController("templates/pebble/userProfile.peb");
             String output = pebble.render(context);
             ctx.status(200);

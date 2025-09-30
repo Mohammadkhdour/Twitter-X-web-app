@@ -11,7 +11,7 @@ import org.jdbi.v3.sqlobject.statement.SqlUpdate;
 
 @RegisterBeanMapper(Account.class)
 public interface DaoAccount {
-    @SqlUpdate("INSERT INTO Account (username, password, email) VALUES (:username, :password, :email)")
+    @SqlUpdate("INSERT INTO Account (username, password, email, bio, userImage_url) VALUES (:username, :password, :email, :bio, :userImage_url)")
     @GetGeneratedKeys("Aid")
     int createAccount(@BindBean Account account);
 
@@ -30,6 +30,9 @@ public interface DaoAccount {
     @SqlUpdate("UPDATE Account SET username = :username, password = :password, email = :email WHERE Aid = :aid")
     void updateAccount( @Bind("aid") int aid, @Bind("username") String username, @Bind("password") String password, @Bind("email") String email);
 
+    @SqlUpdate("UPDATE Account SET username = :username, password = :password, email = :email, bio = :bio, userImage_url = :userImage_url WHERE Aid = :aid")
+    void updateAccount( @BindBean Account account);
+
     @SqlUpdate("DELETE FROM Account WHERE Aid = :Aid")
     void deleteAccount(@Bind("Aid") int Aid);
 
@@ -38,4 +41,7 @@ public interface DaoAccount {
 
     @SqlQuery("SELECT a.* FROM Account a JOIN Tweet t ON a.Aid = t.Aid WHERE t.Tid = :Tid")
     Account getAccountByTweetId(@Bind("Tid") int Tid);
+
+    @SqlUpdate("UPDATE Account SET userImage_url = :userImage_url WHERE Aid = :aid")
+    void updateUserImage(@Bind("aid") int aid, @Bind("userImage_url") String userImage_url);
 }

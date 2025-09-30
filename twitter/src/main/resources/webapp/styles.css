@@ -45,6 +45,13 @@
     .sidebar a {
         text-decoration: none;
     }
+
+    #userProfileImage {
+        cursor: pointer;
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+    }
    
 
 

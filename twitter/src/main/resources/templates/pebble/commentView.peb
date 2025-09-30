@@ -6,7 +6,7 @@
     <h5>Comments</h5>
     {% for comment in comments %}
         {# <div class="mb-2">
-            <strong>{{ comment.account.username }}</strong> <!-- Assuming Aid is the author's identifier -->
+            <strong>{{ comment.account.username }}</strong> 
             <span class="text-muted"> - {{ comment.comment.getCreatedAtAsString() }}</span>
             <p>{{ comment.comment.content }}</p>
         </div> #}

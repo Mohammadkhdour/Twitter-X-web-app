@@ -36,7 +36,7 @@ public class accountController {
             int Aid = Integer.parseInt(ctx.pathParam("Aid"));
             Account account = ctx.bodyAsClass(Account.class);
             account.setAid(Aid);
-            //accountService.updateAccount(account);
+            // accountService.updateAccount(account);
             ctx.status(204);
         });
 

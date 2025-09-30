@@ -1,16 +1,30 @@
 {% import "templates/pebble/postTemplate.peb" as post %}
 <div class="col border rounded-3 px-4 m-3">
-	<h1>{{ username }}</h1>
-
+	<h4 class="d-inline">
+      <img src="{{userImage_url}}" alt="User Image" class="rounded-circle me-1" id="userProfileImage" >
+		<h1 class="d-inline">{{username}}</h1>
+      {% if currentUser.username == username %}
+    <div class="dropdown dropstart d-inline float-end m-2">
+    <button class="btn dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown">
+      <i class="bi bi-three-dots"></i>
+    </button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" hx-get="/user/{{currentUser.username}}/updatePassword" hx-target="#mainPage" hx-swap="innerHTML" hx-push-url="true">Password</a></li>
+      <li><a class="dropdown-item" hx-get="/user/{{currentUser.username}}/updateProfile" hx-target="#mainPage" hx-swap="innerHTML" hx-push-url="true">Update Profile Details</a></li>
+    </ul>
+  </div>
+  {% endif %}
+	</h4>
+	<p>{{ bio }}</p>
 	{# {% for tweetCard in tweets %}
-		{{post.postView(tweetCard)}}
-
-	{% endfor %} #}
-<div id="page-{{page}}" hx-get="/tweet/loadTweet?Profile={{username}}" hx-target="this" hx-swap="innerHTML" hx-trigger="load">
-								<div class="text-center p-3 htmx-indicator">
-									<div class="spinner-border text-primary"></div>
-									<div class="mt-2">Loading...</div>
-								</div>
-</div>
+			{{post.postView(tweetCard)}}
+	
+		{% endfor %} #}
+	<div id="page-{{page}}" hx-get="/tweet/loadTweet?Profile={{username}}" hx-target="this" hx-swap="innerHTML" hx-trigger="load">
+		<div class="text-center p-3 htmx-indicator">
+			<div class="spinner-border text-primary"></div>
+			<div class="mt-2">Loading...</div>
+		</div>
+	</div>
 
 </div>

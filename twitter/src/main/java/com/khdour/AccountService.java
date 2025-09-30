@@ -25,6 +25,11 @@ public class AccountService {
          daoAccount.updateAccount(Aid, username, password, email);
     }
 
+    public void updateAccount(Account account) {
+        daoAccount.updateAccount(account);
+    }
+
+
     public void deleteAccount(int Aid) {
         daoAccount.deleteAccount(Aid);
     }
@@ -42,5 +47,9 @@ public class AccountService {
 
     public Account getAccountByTweetId(int Tid) {
         return daoAccount.getAccountByTweetId(Tid);
+    }
+
+    public void updateUserImage(int Aid, String userImage_url) {
+        daoAccount.updateUserImage(Aid, userImage_url);
     }
 }
