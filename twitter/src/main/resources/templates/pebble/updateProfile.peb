@@ -7,7 +7,7 @@
 		{% else %}
 			<i class="bi bi-person-circle pe-1" hx-patch="/user/{{currentUser.username}}/image" hx-target="closest div" hx-swap="outerHTML" hx-trigger="change from:#userProfileImageInput" hx-include="[name=userProfileImageInput]" hx-encoding="multipart/form-data" onclick="document.getElementById('userProfileImageInput').click()"></i>
 		{% endif %}
-    <form hx-put="/user/{{currentUser.username}}/updateProfile" hx-target="#mainPage" hx-swap="innerHTML" hx-encoding="multipart/form-data">
+    <form hx-put="/user/{{currentUser.username}}/updateProfile" hx-target="#mainPage" hx-swap="innerHTML" hx-encoding="multipart/form-data" hx-confirm="Are you sure you want to update your profile?">
         <label for="username" class="form-label">Username:</label>
         <input type="text" class="form-control" id="username" name="username" value="{{currentUser.username}}" required>
         <br>

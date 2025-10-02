@@ -17,6 +17,9 @@ interface DaoTweet {
     @SqlQuery("SELECT a.username FROM Account a WHERE a.Aid = :Aid")
     public String getUsernamebyID(@Bind("Aid") int Aid);
 
+    @SqlUpdate("UPDATE Tweet SET content = :content WHERE Tid = :Tid")
+    public void updateTweetContent(@Bind("Tid") int Tid, @Bind("content") String content);
+
     @SqlUpdate("DELETE FROM Tweet WHERE Tid = :Tid")
     public void deleteTweet(@Bind("Tid") int Tid);
 

@@ -6,7 +6,7 @@
             {% if account.getUserImage_url() %}
           <img src="{{ account.getUserImage_url() }}" alt="User Image" class="rounded-circle me-1" style="width: 30px; height: 30px; object-fit: cover;">
           {% else %}
-          <i class="bi bi-person-circle pe-1"></i>
+          <i class="bi bi-person-circle me-1" style="font-size: 30px;"></i>
           {% endif %}
 				<a hx-get="/user/{{ account.username }}" hx-target="#mainPage" hx-swap="innerHTML" hx-push-url="true">{{account.username}}</a>
 			</li>

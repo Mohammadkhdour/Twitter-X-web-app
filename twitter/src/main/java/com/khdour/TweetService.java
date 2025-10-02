@@ -16,6 +16,9 @@ public class TweetService {
         int generatedId = daoTweet.createTweet(tweet);
         tweet.setTid(generatedId);
     }
+    public void updateTweetContent(int Tid, String content) {
+        daoTweet.updateTweetContent(Tid, content);
+    }
 
     public String getUsernameById(int Aid) {
         return daoTweet.getUsernamebyID(Aid);

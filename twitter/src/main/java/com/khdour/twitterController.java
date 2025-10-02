@@ -264,12 +264,18 @@ public class twitterController {
                 ctx.status(403).html("You are not authorized to change these credentials.");
                 return;
             }
+            String currentPassword = ctx.formParam("currentPassword");
             String newPassword = ctx.formParam("password");
             String confirmPassword = ctx.formParam("confirmPassword");
-            if (newPassword == null || newPassword.isEmpty() || confirmPassword == null || confirmPassword.isEmpty()) {
+            if ( newPassword.isEmpty() || confirmPassword.isEmpty() || currentPassword.isEmpty() ) {
                 ctx.status(400).html("All fields are required.");
                 return;
             }
+            if (!currentUser.getPassword().equals(currentPassword)) {
+                ctx.status(400).html("Current password is incorrect.");
+                return;
+            }
+            
             if (!newPassword.equals(confirmPassword)) {
                 ctx.status(400).html("Passwords do not match.");
                 return;
@@ -326,6 +332,77 @@ public class twitterController {
             context.put("username", currentUser.getUsername());
             context.put("bio", currentUser.getBio());
             pebbleController pebble = new pebbleController("templates/pebble/userProfile.peb");
+            String output = pebble.render(context);
+            ctx.status(200);
+            ctx.html(output);
+        });
+
+        app.get("/tweet/update/{id}", ctx -> {
+            int tweetId = Integer.parseInt(ctx.pathParam("id"));
+            Account currentUser = ctx.sessionAttribute("currentUser");
+            if (currentUser == null) {
+                ctx.status(401).html("Please log in to update a tweet.");
+                return;
+            }
+            Tweet tweet = tweetService.getTweetById(tweetId);
+            if (tweet == null) {
+                ctx.status(404).html("Tweet not found.");
+                return;
+            }
+            if (tweet.getAid() != currentUser.getAid()) {
+                ctx.status(403).html("You are not authorized to update this tweet.");
+                return;
+            }
+            Map<String, Object> context = new HashMap<>();
+            DtoTweetResponse dtoTweetResponse = new DtoTweetResponse(
+                tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweet.getTid()),
+                tweetLikeService.likeCount(tweet.getTid()),
+                commentService.commentCount(tweet.getTid()),
+                tweetService.retweetCount(tweet.getTid())
+            );
+            DtoTweet dtoTweet = new DtoTweet(tweet, tweetMediaService.getTweetMediaByTweetId(tweet.getTid()),
+                    accountService.getAccountByUsername(currentUser.getUsername()), null, dtoTweetResponse);
+            context.put("dtoTweet", dtoTweet);
+            pebbleController pebble = new pebbleController("templates/pebble/updateTweet.peb");
+            String output = pebble.render(context);
+            ctx.status(200);
+            ctx.html(output);
+        });
+
+        app.post("/tweet/update/{id}", ctx -> {
+            int tweetId = Integer.parseInt(ctx.pathParam("id"));
+            String newContent = ctx.formParam("content");
+            Account currentUser = ctx.sessionAttribute("currentUser");
+            if (currentUser == null) {
+                ctx.status(401).html("Please log in to update a tweet.");
+                return;
+            }
+            Tweet tweet = tweetService.getTweetById(tweetId);
+            if (tweet == null) {
+                ctx.status(404).html("Tweet not found.");
+                return;
+            }
+            if (tweet.getAid() != currentUser.getAid()) {
+                ctx.status(403).html("You are not authorized to update this tweet.");
+                return;
+            }
+            if (newContent == null || newContent.isEmpty() || newContent.length() > 280) {
+                ctx.status(400).html("Content must be between 1 and 280 characters.");
+                return;
+            }
+            tweetService.updateTweetContent(tweetId, newContent);
+            Map<String, Object> context = new HashMap<>();
+            DtoTweetResponse dtoTweetResponse = new DtoTweetResponse(
+                tweetLikeService.hasUserLikedTweet(currentUser.getAid(), tweet.getTid()),
+                tweetLikeService.likeCount(tweet.getTid()),
+                commentService.commentCount(tweet.getTid()),
+                tweetService.retweetCount(tweet.getTid())
+            );
+            DtoTweet dtoTweet = new DtoTweet(tweetService.getTweetById(tweetId),
+                    tweetMediaService.getTweetMediaByTweetId(tweetId),
+                    currentUser, null, dtoTweetResponse);
+            context.put("DtoTweet", dtoTweet);
+            pebbleController pebble = new pebbleController("templates/pebble/newPost.peb");
             String output = pebble.render(context);
             ctx.status(200);
             ctx.html(output);
@@ -403,10 +480,15 @@ public class twitterController {
             if ((accountByUsername != null && accountByUsername.getPassword().equals(password))
                     || (accountByEmail != null && accountByEmail.getPassword().equals(password))) {
                 ctx.sessionAttribute("currentUser", accountByUsername != null ? accountByUsername : accountByEmail);
-                // ctx.redirect("/users/username?name=" + username);
-                ctx.redirect("/home.html");
+                ctx.header("HX-Redirect", "/home.html");
+                ctx.status(200);
             } else {
-                ctx.status(401).html("Invalid credentials");
+                Map <String, Object> context = new HashMap<>();
+                context.put("validusername","is-invalid");
+                context.put("validpassword","is-invalid");
+                pebbleController pebble = new pebbleController("templates/pebble/loginValidation.peb");
+                String output = pebble.render(context);
+                ctx.html(output);
             }
         });
 
