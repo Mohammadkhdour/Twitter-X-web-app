@@ -13,4 +13,5 @@ public class DtoTweet {
     private Account account;
     private DtoTweet reTweeted;
     private DtoTweetResponse tweetResponse;
+    private Account currentUser;
 }

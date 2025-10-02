@@ -2,21 +2,21 @@
 	<div  id="tweet-{{tweetCard.tweet.getTid()}}" class="card tweet border-4 my-3" hx-get="/tweet/showComments?tweetId={{tweetCard.tweet.getTid()}}" hx-target="#mainPage" hx-swap="innerHTML" hx-push-url="true">
 		<div class="card-body">
 			<div class="card-title">
-				{# {% if tweetCard.account.getUsername() == currentUser.getUsername() %} #}
+				{% if tweetCard.account.getAid() == tweetCard.currentUser.getAid() %}
         <div class="dropdown dropstart float-end d-inline me-2">
-          <button class="btn btn-sm dropdown-toggle" type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false" hx-trigger="click consume" hx-push-url="false">
+          <button class="btn btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" hx-trigger="click consume" hx-push-url="false">
             <i class="bi bi-three-dots"></i>
           </button>
-          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-            <li><a class="dropdown-item" hx-get="/tweet/update/{{tweetCard.tweet.getTid()}}" hx-target="next .card-text" hx-swap="innerHTML" hx-trigger="click consume" hx-push-url="false">Edit Tweet</a></li>
-            <li><a class="dropdown-item" hx-delete="/tweet/{{tweetCard.tweet.getTid()}}" hx-target="closest .tweet" hx-swap="outerHTML" hx-trigger="click consume" hx-confirm="Are you sure you want to delete this tweet?" hx-push-url="false">Delete Tweet</a></li>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" hx-get="/tweet/update/{{tweetCard.tweet.getTid()}}" hx-target="next .card-text" hx-swap="innerHTML" hx-trigger="click consume" hx-push-url="false">Edit Tweet<i class="bi bi-pencil-square float-end"></i></a></li>
+            <li><a class="dropdown-item link link-danger" hx-delete="/tweet/{{tweetCard.tweet.getTid()}}" hx-target="closest .tweet" hx-swap="outerHTML" hx-trigger="click consume" hx-confirm="Are you sure you want to delete this tweet?" hx-push-url="false">Delete Tweet<i class="bi bi-trash float-end"></i></a></li>
           </ul>
         </div>
         {# <span class="float-end d-inline justify-content-end">
           <button class="btn btn-sm bi bi-pencil-square me-2 fs-4 float-left" hx-get="/tweet/update/{{tweetCard.tweet.getTid()}}" hx-target="#mainPage" hx-swap="innerHTML" hx-trigger="click consume" hx-push-url="true" title="Edit Tweet"></button>
 					<button class="btn btn-sm btn-close float-end" hx-delete="/tweet/{{tweetCard.tweet.getTid()}}" hx-target="closest .tweet" hx-swap="outerHTML" hx-trigger="click consume" hx-confirm="Are you sure you want to delete this tweet?" hx-push-url="false"></button>
 				</span> #}
-        {# {% endif %} #}
+        {% endif %}
 				<h4 class="d-inline" hx-get="/user/{{tweetCard.account.getUsername()}}" hx-target="#mainPage" hx-swap="innerHTML show:top" hx-trigger="click consume" hx-disabled-elt=".tweet" hx-push-url="true">
           {% if tweetCard.account.getUserImage_url() %}
           <img src="{{ tweetCard.account.getUserImage_url() }}" alt="User Image" class="rounded-circle me-1" style="width: 30px; height: 30px; object-fit: cover;">

@@ -1,6 +1,7 @@
-<form hx-post="/tweet/update/{{dtoTweet.tweet.getTid()}}" hx-target="#tweet-{{dtoTweet.tweet.getTid()}}" hx-swap="outerHTML" hx-trigger="submit" hx-on:click="event.stopPropagation()" hx-confirm="Are you sure you want to update this tweet?">
+<form hx-post="/tweet/update/{{dtoTweet.tweet.getTid()}}" hx-target="closest .card-text" hx-swap="innerHTML" hx-trigger="submit" hx-on:click="event.stopPropagation()" hx-confirm="Are you sure you want to update this tweet?">
     <div class="mb-3">
         <textarea class="form-control" name="content" rows="2" autofocus required>{{dtoTweet.tweet.getContent()}}</textarea>
     </div>
     <button type="submit" class="btn btn-primary">Update Tweet</button>
 </form>
+<button type="button" class="btn btn-outline-warning mt-2" hx-get="/tweet/cancelUpdate/{{dtoTweet.tweet.getTid()}}" hx-target="closest .card-text" hx-swap="innerHTML" hx-trigger="click consume" hx-confirm="Are you sure you want to cancel the update?">Cancel</button>
