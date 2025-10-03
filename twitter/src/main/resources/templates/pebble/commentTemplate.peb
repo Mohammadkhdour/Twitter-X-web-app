@@ -6,7 +6,11 @@
 					<button class="btn btn-sm btn-close float-end" hx-delete="/comment/{{commentCard.comment.getCid()}}" hx-target="closest .tweet" hx-swap="outerHTML" hx-trigger="click consume" hx-confirm="Are you sure you want to delete this tweet?" hx-push-url="false"></button>
 				{# {% endif %} #}
 				<h4 class="d-inline" hx-get="/user/{{commentCard.account.getUsername()}}" hx-target="#mainPage" hx-swap="innerHTML show:top" hx-trigger="click consume" hx-disabled-elt=".tweet" hx-push-url="true">
-					<i class="bi bi-person-circle pe-1"></i>
+					{% if commentCard.account.getUserImage_url() %}
+          <img src="{{ commentCard.account.getUserImage_url() }}" alt="User Image" class="rounded-circle me-1" style="width: 30px; height: 30px; object-fit: cover;">
+          {% else %}
+          <i class="bi bi-person-circle fs-4 pe-1"></i>
+          {% endif %}
 					<a class="link-secondary text-decoration-none">{{commentCard.account.getUsername()}}</a>
 				</h4>
 				<p class="text-muted small">{{commentCard.comment.getCreatedAtAsString()}}</p>

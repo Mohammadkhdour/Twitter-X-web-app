@@ -15,6 +15,7 @@ import org.checkerframework.checker.units.qual.C;
 import com.google.inject.Inject;
 
 import io.javalin.Javalin;
+import io.javalin.http.Context;
 import io.javalin.http.UploadedFile;
 import io.javalin.http.staticfiles.Location;
 import io.javalin.util.FileUtil;
@@ -267,17 +268,29 @@ public class twitterController {
             String currentPassword = ctx.formParam("currentPassword");
             String newPassword = ctx.formParam("password");
             String confirmPassword = ctx.formParam("confirmPassword");
+            Map<String, Object> context = new HashMap<>();
+            pebbleController pebble = new pebbleController("templates/pebble/updatePassword.peb");
+            context.put("currentUser", currentUser);
+            context.put("isValidCurrent", "is-valid");
+            context.put("currentPassword", currentPassword);
+
             if ( newPassword.isEmpty() || confirmPassword.isEmpty() || currentPassword.isEmpty() ) {
                 ctx.status(400).html("All fields are required.");
                 return;
             }
             if (!currentUser.getPassword().equals(currentPassword)) {
-                ctx.status(400).html("Current password is incorrect.");
+                context.put("isValidCurrent", "is-invalid");
+                String output = pebble.render(context);
+                ctx.html(output);
                 return;
             }
-            
+
+            context.put("isValidNew", "is-valid");
+
             if (!newPassword.equals(confirmPassword)) {
-                ctx.status(400).html("Passwords do not match.");
+                context.put("isValidNew", "is-invalid");
+                String output = pebble.render(context);
+                ctx.html(output);
                 return;
             }
 
@@ -285,12 +298,11 @@ public class twitterController {
                     currentUser.getEmail());
             Account updatedUser = accountService.getAccountByUsername(currentUser.getUsername());
             ctx.sessionAttribute("currentUser", updatedUser);
-            Map<String, Object> context = new HashMap<>();
             context.put("currentUser", updatedUser);
             context.put("userImage_url", updatedUser.getUserImage_url());
             context.put("username", currentUser.getUsername());
-            pebbleController pebble = new pebbleController("templates/pebble/userProfile.peb");
-            String output = pebble.render(context);
+            pebbleController pebble2 = new pebbleController("templates/pebble/userProfile.peb");
+            String output = pebble2.render(context);
             ctx.status(200);
             ctx.html(output);
         });
@@ -478,26 +490,7 @@ public class twitterController {
             ctx.html(output);
         });
 
-        app.post("/login", ctx -> {
-            String usernameOrEmail = ctx.formParam("username");
-            String password = ctx.formParam("password");
-
-            Account accountByUsername = accountService.getAccountByUsername(usernameOrEmail);
-            Account accountByEmail = accountService.getAccountByEmail(usernameOrEmail);
-            if ((accountByUsername != null && accountByUsername.getPassword().equals(password))
-                    || (accountByEmail != null && accountByEmail.getPassword().equals(password))) {
-                ctx.sessionAttribute("currentUser", accountByUsername != null ? accountByUsername : accountByEmail);
-                ctx.header("HX-Redirect", "/home.html");
-                ctx.status(200);
-            } else {
-                Map <String, Object> context = new HashMap<>();
-                context.put("validusername","is-invalid");
-                context.put("validpassword","is-invalid");
-                pebbleController pebble = new pebbleController("templates/pebble/loginValidation.peb");
-                String output = pebble.render(context);
-                ctx.html(output);
-            }
-        });
+        app.post("/login", this::loginUser);
 
         app.post("/signup", ctx -> {
             String username = ctx.formParam("username");
@@ -799,4 +792,34 @@ public class twitterController {
 
         app.start(8080);
     }
+
+    public void loginUser(Context ctx) {
+            String usernameOrEmail = ctx.formParam("username");
+            String password = ctx.formParam("password");
+
+            Account accountByUsername = accountService.getAccountByUsername(usernameOrEmail);
+            Account accountByEmail = accountService.getAccountByEmail(usernameOrEmail);
+            Map <String, Object> context = new HashMap<>();
+
+            if ((accountByUsername != null && accountByUsername.getPassword().equals(password))
+                    || (accountByEmail != null && accountByEmail.getPassword().equals(password))) {
+                ctx.sessionAttribute("currentUser", accountByUsername != null ? accountByUsername : accountByEmail);
+                ctx.header("HX-Redirect", "/home.html");
+                ctx.status(200);
+                return;
+                
+            } else if(usernameOrEmail == null && password == null) {
+                pebbleController pebble = new pebbleController("templates/pebble/loginForm.peb");
+                String output = pebble.render(context);
+                ctx.html(output);
+            }
+            else {
+               
+                context.put("validusername","is-invalid");
+                context.put("validpassword","is-invalid");
+                pebbleController pebble = new pebbleController("templates/pebble/loginForm.peb");
+                String output = pebble.render(context);
+                ctx.html(output);
+            }
+        }
 }

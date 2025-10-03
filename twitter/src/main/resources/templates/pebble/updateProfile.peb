@@ -3,7 +3,10 @@
     		<input type="file" style="display: none;" name="userProfileImageInput" id="userProfileImageInput" accept="image/*" hx-encoding="multipart/form-data"/>
 
     	{% if currentUser.userImage_url %}
+      <div class="position-relative d-inline-block">
 			<img src="{{ currentUser.userImage_url }}" alt="User Image" id="userProfileImage" class="rounded-circle me-1" hx-patch="/user/{{currentUser.username}}/image" hx-target="closest div" hx-swap="outerHTML" hx-trigger="change from:#userProfileImageInput" hx-include="[name=userProfileImageInput]" hx-encoding="multipart/form-data" onclick="document.getElementById('userProfileImageInput').click()">
+      <i id="editImage" class="bi bi-pencil position-absolute p-1 fs-6 border bg-white rounded-circle" style="bottom: 0.5rem; right: 0.5rem;"></i>
+      </div>
 		{% else %}
 			<i class="bi bi-person-circle pe-1" hx-patch="/user/{{currentUser.username}}/image" hx-target="closest div" hx-swap="outerHTML" hx-trigger="change from:#userProfileImageInput" hx-include="[name=userProfileImageInput]" hx-encoding="multipart/form-data" onclick="document.getElementById('userProfileImageInput').click()"></i>
 		{% endif %}
