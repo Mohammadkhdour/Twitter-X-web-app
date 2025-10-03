@@ -1,4 +1,4 @@
-<form hx-post="/tweet/update/{{dtoTweet.tweet.getTid()}}" hx-target="closest .card-text" hx-swap="innerHTML" hx-trigger="submit" hx-on:click="event.stopPropagation()" hx-confirm="Are you sure you want to update this tweet?">
+<form hx-post="/tweet/update/{{dtoTweet.tweet.getTid()}}" hx-target="closest .card-text" hx-swap="innerHTML" hx-trigger="submit" hx-on:click="event.stopPropagation()" hx-push-url="false" hx-confirm="Are you sure you want to update this tweet?">
     <div class="mb-3">
         <textarea class="form-control" name="content" rows="2" autofocus required>{{dtoTweet.tweet.getContent()}}</textarea>
     </div>

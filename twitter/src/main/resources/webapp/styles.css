@@ -71,6 +71,5 @@
     }
 
     #editImage:hover {
-        cursor: progress;
         display: none;
     }

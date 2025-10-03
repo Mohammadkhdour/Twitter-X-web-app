@@ -20,7 +20,19 @@
 				{% if commentCard.medias is not empty %}
 					<div class="tweet-media mt-2">
 						{% for media in commentCard.medias %}
-							<img src="{{ media.getMedia_url() }}" class="img-fluid card-img-bottom postImage" alt="media">
+              {% if media.getMedia_type() == "IMAGE" %}
+                <img src="{{ media.getMedia_url() }}" class="img-fluid card-img-bottom postImage" alt="media">
+              {% elseif media.getMedia_type() == "VIDEO" %}
+                <video controls class="img-fluid card-img-bottom postVideo">
+                  <source src="{{ media.getMedia_url() }}" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+              {% elseif media.getMedia_type() == "AUDIO" %}
+                <audio controls class="w-100 mt-2">
+                  <source src="{{ media.getMedia_url() }}" type="audio/mpeg">
+                  Your browser does not support the audio element.
+                </audio>
+              {% endif %}
 						{% endfor %}
 					</div>
 				{% endif %}
