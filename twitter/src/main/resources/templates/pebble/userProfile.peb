@@ -1,5 +1,5 @@
 {% import "templates/pebble/postTemplate.peb" as post %}
-<div class="col border rounded-3 px-4 m-3">
+<div class="col border rounded-3 px-4 m-3 p-3">
 	<h4 class="d-inline">
       {% if userImage_url %}
       <img src="{{userImage_url}}" alt="User Image" class="rounded-circle me-1" id="userProfileImage" >
@@ -19,7 +19,7 @@
   </div>
   {% endif %}
 	</h4>
-	<p style="background-color: #f8f9fa;" class="m-2 p-2 rounded">{{ bio }}</p>
+	<p class="m-2 p-2 rounded bio">{{ bio }}</p>
 	{# {% for tweetCard in tweets %}
 			{{post.postView(tweetCard)}}
 	

@@ -1,0 +1,30 @@
+<form hx-post="/signup" hx-target="this" hx-swap="outerHTML" class="was-validation" novalidate>
+	<div class="mb-3">
+		<label for="signupUsername" class="form-label">Username</label>
+		<input type="text" class="form-control {{validUsername}}" id="signupUsername" name="username" value="{{username}}" required>
+    <div class="invalid-feedback">
+      Please enter a valid username.
+	</div>
+	<div class="mb-3">
+		<label for="signupEmail" class="form-label">Email</label>
+		<input type="email" class="form-control {{validEmail}}" id="signupEmail" name="email" value="{{email}}" required>
+		<div class="invalid-feedback">
+      Please enter a valid email.
+		</div>
+	</div>
+	<div class="mb-3">
+		<label for="signupPassword" class="form-label">Password</label>
+		<input type="password" class="form-control {{validPassword}}" id="signupPassword" name="password" value="{{password}}" required>
+    <div class="invalid-feedback">
+      Passwords do not match.
+	</div>
+	<div class="mb-3">
+		<label for="signupPasswordConfirm" class="form-label">Confirm Password</label>
+		<input type="password" class="form-control {{validPassword}}" id="signupPasswordConfirm" name="passwordConfirm" value="{{confirmPassword}}" required>
+		<div class="invalid-feedback">
+      Passwords do not match.
+		</div>
+	</div>
+	<div class="mb-3">
+		<button type="submit" class="btn btn-success w-100" hx-target="#authTabContent" hx-swap="innerHTML">Sign Up</button>
+	</form>

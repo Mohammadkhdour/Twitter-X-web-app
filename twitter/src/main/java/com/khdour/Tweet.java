@@ -15,7 +15,7 @@ public class Tweet {
     private int Aid;
     private String content;
     private ZonedDateTime created_at;
-    private Integer reTweetId; // Use Integer to allow null values
+    private Integer reTweetId;
 
     public String getCreatedAtAsString(){
         ZonedDateTime currentTime = ZonedDateTime.now();
