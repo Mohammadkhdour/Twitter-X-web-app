@@ -464,7 +464,8 @@ public class controllerMethod {
         context.put("password", password);
         context.put("confirmPassword", confirmPassword);
         if (username == null || username.isEmpty() || password == null || password.isEmpty() || email == null
-                || email.isEmpty() || confirmPassword == null || confirmPassword.isEmpty()) {
+                || email.isEmpty() || confirmPassword == null || confirmPassword.isEmpty() || !password.equals(confirmPassword) || accountService.getAccountByUsername(username) != null
+                || accountService.getAccountByEmail(email) != null) {
             context.put("validUsername", username == null || username.isEmpty() ? "is-invalid"
                     : accountService.getAccountByUsername(username) == null ? "is-valid" : "is-invalid");
             context.put("validEmail", email == null || email.isEmpty() ? "is-invalid"
@@ -476,13 +477,6 @@ public class controllerMethod {
             ctx.html(output);
             return;
                 }
-
-        if (!password.equals(confirmPassword)) {
-            context.put("validPassword", password.equals(confirmPassword) ? "is-valid" : "is-invalid");
-            output = template.render(context);
-            ctx.html(output);
-            return;
-        }
 
         Account newAccount = new Account(username, password, email, null);
         accountService.createAccount(newAccount);
