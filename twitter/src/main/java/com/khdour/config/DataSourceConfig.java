@@ -1,4 +1,4 @@
-package com.khdour;
+package com.khdour.config;
 
 import javax.sql.DataSource;
 

@@ -1,4 +1,4 @@
-package com.khdour;
+package com.khdour.models;
 
 import java.time.Duration;
 import java.time.ZonedDateTime;
@@ -10,13 +10,12 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class Comment {
-    private int Cid;
-    private int Aid;
+public class Tweet {
     private int Tid;
-    private Integer parentCid;
+    private int Aid;
     private String content;
     private ZonedDateTime created_at;
+    private Integer reTweetId;
 
     public String getCreatedAtAsString(){
         ZonedDateTime currentTime = ZonedDateTime.now();
@@ -34,8 +33,8 @@ public class Comment {
         } else if (duration.toDays() < 365) {
             return duration.toDays()/30 + "m";
         } else {
-            return duration.toDays()/365 + "y"; 
+            return duration.toDays()/365 + "y";
+        }
     }
 }
 
-}

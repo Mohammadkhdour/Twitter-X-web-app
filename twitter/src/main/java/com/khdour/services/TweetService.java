@@ -1,8 +1,10 @@
-package com.khdour;
+package com.khdour.services;
 
 import java.util.List;
 
 import com.google.inject.Inject;
+import com.khdour.dao.DaoTweet;
+import com.khdour.models.Tweet;
 
 public class TweetService {
     private final DaoTweet daoTweet;

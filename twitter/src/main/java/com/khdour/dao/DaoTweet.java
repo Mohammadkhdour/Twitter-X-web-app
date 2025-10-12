@@ -1,4 +1,4 @@
-package com.khdour;
+package com.khdour.dao;
 
 import java.util.List;
 
@@ -8,8 +8,10 @@ import org.jdbi.v3.sqlobject.customizer.BindBean;
 import org.jdbi.v3.sqlobject.statement.GetGeneratedKeys;
 import org.jdbi.v3.sqlobject.statement.SqlQuery;
 import org.jdbi.v3.sqlobject.statement.SqlUpdate;
+
+import com.khdour.models.Tweet;
 @RegisterBeanMapper(Tweet.class)
-interface DaoTweet {
+public interface DaoTweet {
     @SqlUpdate("INSERT INTO Tweet (content, Aid, created_at, reTweetId) VALUES (:content, :aid, :created_at, :reTweetId)")
     @GetGeneratedKeys("Tid")
     public int createTweet(@BindBean Tweet tweet);

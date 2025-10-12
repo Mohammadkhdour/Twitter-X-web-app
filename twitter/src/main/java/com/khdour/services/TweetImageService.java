@@ -1,6 +1,8 @@
-package com.khdour;
+package com.khdour.services;
 
 import com.google.inject.Inject;
+import com.khdour.dao.DaoTweetImage;
+import com.khdour.models.TweetImage;
 
 public class TweetImageService {
     private DaoTweetImage daoTweetImage;

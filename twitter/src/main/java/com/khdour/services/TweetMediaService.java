@@ -1,8 +1,10 @@
-package com.khdour;
+package com.khdour.services;
 
 import java.util.List;
 
 import com.google.inject.Inject;
+import com.khdour.dao.DaoTweetMedia;
+import com.khdour.models.TweetMedia;
 
 public class TweetMediaService {
     private final DaoTweetMedia daoTweetMedia;

@@ -1,8 +1,10 @@
-package com.khdour;
+package com.khdour.services;
 
 import java.util.List;
 
 import com.google.inject.Inject;
+import com.khdour.dao.DaoTweetLike;
+import com.khdour.models.TweetLike;
 
 public class TweetLikeService {
     private final DaoTweetLike daoLike;
@@ -23,7 +25,7 @@ public class TweetLikeService {
     public void deleteLike(int Aid, int Tid) {
         daoLike.deleteLike(Aid, Tid);
     }
-    
+
     public void createLike(int Aid, int Tid) {
         int generatedId = daoLike.createLike(Aid, Tid);
         TweetLike like = new TweetLike();

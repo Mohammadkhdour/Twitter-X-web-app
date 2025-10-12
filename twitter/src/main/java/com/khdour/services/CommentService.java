@@ -1,8 +1,10 @@
-package com.khdour;
+package com.khdour.services;
 
 import java.util.List;
 
 import com.google.inject.Inject;
+import com.khdour.dao.DaoComment;
+import com.khdour.models.Comment;
 
 public class CommentService {
     private final DaoComment daoComment;

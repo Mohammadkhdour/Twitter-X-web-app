@@ -1,8 +1,10 @@
-package com.khdour;
+package com.khdour.services;
 
 import java.util.List;
 
 import com.google.inject.Inject;
+import com.khdour.dao.DaoAccount;
+import com.khdour.models.Account;
 
 public class AccountService {
     private final DaoAccount daoAccount;

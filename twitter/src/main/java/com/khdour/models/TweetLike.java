@@ -1,4 +1,4 @@
-package com.khdour;
+package com.khdour.models;
 
 import lombok.Data;
 import lombok.AllArgsConstructor;
