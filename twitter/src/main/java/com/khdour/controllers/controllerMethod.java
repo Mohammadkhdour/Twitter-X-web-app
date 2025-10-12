@@ -6,19 +6,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import com.khdour.dto.DtoComment;
-import com.khdour.dto.DtoTweet;
-import com.khdour.dto.DtoTweetResponse;
-import com.khdour.models.Account;
-import com.khdour.models.Comment;
-import com.khdour.models.Tweet;
-import com.khdour.models.TweetMedia;
-import com.khdour.services.AccountService;
-import com.khdour.services.CommentService;
-import com.khdour.services.TweetImageService;
-import com.khdour.services.TweetLikeService;
-import com.khdour.services.TweetMediaService;
-import com.khdour.services.TweetService;
+
+import com.khdour.dto.*;
+import com.khdour.models.*;
+import com.khdour.services.*;
 
 import io.javalin.http.Context;
 import io.javalin.http.UploadedFile;

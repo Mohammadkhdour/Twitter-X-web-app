@@ -1,10 +1,5 @@
 package com.khdour.controllers;
 
-import java.time.ZonedDateTime;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 import com.google.inject.Inject;
 import com.khdour.services.AccountService;
@@ -15,10 +10,7 @@ import com.khdour.services.TweetMediaService;
 import com.khdour.services.TweetService;
 
 import io.javalin.Javalin;
-import io.javalin.http.Context;
-import io.javalin.http.UploadedFile;
 import io.javalin.http.staticfiles.Location;
-import io.javalin.util.FileUtil;
 
 public class twitterController {
     private AccountService accountService;
