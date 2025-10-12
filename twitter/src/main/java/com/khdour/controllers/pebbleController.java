@@ -1,4 +1,4 @@
-package com.khdour;
+package com.khdour.controllers;
 
 import java.io.StringWriter;
 import java.io.Writer;
