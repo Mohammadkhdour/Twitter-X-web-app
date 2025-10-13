@@ -174,8 +174,6 @@ TweetImage (iid, tid, name, media)
 2. **Set up MySQL Database**
    ```sql
    CREATE DATABASE twitter;
-   CREATE USER 'your_user'@'localhost' IDENTIFIED BY 'your_password';
-   GRANT ALL PRIVILEGES ON twitter.* TO 'your_user'@'localhost';
    ```
 
 3. **Configure Database Connection**
