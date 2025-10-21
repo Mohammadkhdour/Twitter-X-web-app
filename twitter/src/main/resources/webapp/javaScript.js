@@ -25,8 +25,13 @@ button.classList.toggle('btn-outline-secondary');
 }
 
 function toggleSearchBox2() {
+  if(window.getComputedStyle(document.getElementById('searchBox')).display!=='none'){
+    document.getElementById('searchBox').focus();
+  }
+  else{
   document.getElementById('searchBox2').classList.toggle('d-none');
    document.getElementById('searchBox2').focus();
+  }
 }
 
 document.addEventListener("DOMContentLoaded", function() {

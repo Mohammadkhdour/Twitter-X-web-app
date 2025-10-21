@@ -5,7 +5,7 @@
     	{% if currentUser.userImage_url %}
       <div class="position-relative d-inline-block">
 			<img src="{{ currentUser.userImage_url }}" alt="User Image" id="userProfileImage" class="rounded-circle me-1" hx-patch="/user/{{currentUser.username}}/image" hx-target="closest div" hx-swap="outerHTML" hx-trigger="change from:#userProfileImageInput" hx-include="[name=userProfileImageInput]" hx-encoding="multipart/form-data" onclick="document.getElementById('userProfileImageInput').click()">
-      <i id="editImage" class="bi bi-pencil position-absolute p-1 fs-2 border bg-white rounded-circle" style="bottom: 0.5rem; right: 0.5rem;"></i>
+      <i id="editImage" class="bi bi-pencil position-absolute p-1 fs-6 border bg-white rounded-circle" style="bottom: 0.5rem; right: 0.5rem;"></i>
       </div>
 		{% else %}
 			<i class="bi bi-person-circle fs-2 pe-1" hx-patch="/user/{{currentUser.username}}/image" hx-target="closest div" hx-swap="outerHTML" hx-trigger="change from:#userProfileImageInput" hx-include="[name=userProfileImageInput]" hx-encoding="multipart/form-data" onclick="document.getElementById('userProfileImageInput').click()"><span class="text-muted fs-6">click to change image</span></i>

@@ -15,7 +15,7 @@ A modern, feature-rich social media platform built with Java, inspired by Twitte
 
 ## 🚀 Overview
 
-This is a full-stack web application that replicates core Twitter functionality, including posting tweets, liking, retweeting, commenting, user profiles, and real-time interactions. Built with modern Java technologies and following clean architecture principles.
+This is a full-stack web application that replicates core Twitter functionality, including posting tweets, liking, retweeting, commenting, user profiles, and real-time interactions. Built with modern Java technologies and following clean architecture principles, this project implemented as a server side app.
 
 ## ✨ Features
 
